@@ -41,9 +41,15 @@ SETS = {
         "page": BASE + "/en/document-library/easy-access-rules/easy-access-rules-standardised-european-rules-air-sera",
         "link": "Easy Access Rules for Standardised European Rules of the Air (XML)",
         "source": "EASA Easy Access Rules for Standardised European Rules of the Air (SERA, Regulation (EU) No 923/2012, AMC & GM)",
-        "keep": re.compile(r"^((AMC|GM)\d* )?SERA\."),
+        "keep": re.compile(r"^((AMC|GM)\d* )?SERA[. ]"),
         # Sprechfunk-Phraseologie (Tabellen nach Abschnitt 1.1.1, 1.4.13 ...)
         "extra": {"Appendix 1 to AMC1 SERA.14001": "SERA App.1"},
+        # Anhänge der SERA (Signale, Ballone, Reiseflughöhen, Luftraumklassen, Meldungen, Flugplan) und ihre GM
+        "rx": [
+            (r"^Appendix 1 to AMC1 (SERA\.6005\(c\))", "AMC1 {0} App.1"),
+            (r"^Appendix (\d) (?!to )", "SERA Appendix {0}"),
+            (r"^(GM\d) to Appendix ?(\d) ?(\([^)]*\)\)?)?", "{0} SERA Appendix {1}{2}"),
+        ],
     },
     "aircrew": {
         "page": BASE + "/en/document-library/easy-access-rules/easy-access-rules-aircrew",
@@ -71,10 +77,21 @@ def find_release(cfg):
     return "Revision " + (rev.group(1) or "from ") + rev.group(2), BASE + xml.group(1)
 
 
+A = "{http://schemas.openxmlformats.org/drawingml/2006/main}"
+V = "{urn:schemas-microsoft-com:vml}"
+R = "{http://schemas.openxmlformats.org/officeDocument/2006/relationships}"
+PKG = "{http://schemas.microsoft.com/office/2006/xmlPackage}"
+IMGDIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "img", "rules")
+
+
 def ptext(p):
     out = []
     for el in p.iter():
-        if el.tag == W + "t":
+        if el.tag in (A + "blip", V + "imagedata"):
+            rid = el.get(R + "embed") or el.get(R + "id")
+            if rid:
+                out.append(f" [[img:{rid}]] ")
+        elif el.tag == W + "t":
             out.append(el.text or "")
         elif el.tag == W + "tab":
             out.append(" ")
@@ -106,6 +123,11 @@ def blocks(content):
 
 def keyof(title, cfg):
     """Schlüssel aus dem Titel, z. B. 'AMC1 NCO.OP.125(b) Fuel…' -> 'AMC1 NCO.OP.125(b)'."""
+    title = title.replace("\xa0", " ")
+    for rx, fmt in cfg.get("rx", []):
+        mm = re.match(rx, title)
+        if mm:
+            return fmt.format(*(g or "" for g in mm.groups())), title[mm.end():].strip()
     for pre, k in cfg["extra"].items():
         if title.startswith(pre):
             return k, title
@@ -117,7 +139,17 @@ def parse(src, cfg):
     """Liest alle Abschnitte. Zusätzlich: Kapitel-Pfad (er:heading über verschachtelten er:toc) und
     die Grundregel (ParentIR) zu AMC/GM."""
     meta, body, path, pending = {}, {}, [], [None]
+    rels, media = {}, {}
     for ev, el in ET.iterparse(src, events=("start", "end")):
+        if el.tag == PKG + "part" and ev == "end":
+            n = el.get(PKG + "name", "")
+            if n == "/word/_rels/document.xml.rels":
+                rels.update({r.get("Id"): r.get("Target") for r in el.iter() if r.get("Id")})
+            elif el.get(PKG + "contentType", "").startswith("image/"):
+                b = el.find(PKG + "binaryData")
+                media[n] = (el.get(PKG + "contentType"), b.text if b is not None else "")
+            el.clear()
+            continue
         if el.tag.endswith("}toc"):
             if ev == "start":
                 path.append(pending[-1])
@@ -130,10 +162,16 @@ def parse(src, cfg):
             continue
         if el.tag.endswith("}heading") and el.get("title"):
             pending[-1] = re.sub(r"\s+", " ", el.get("title")).strip()
-        elif el.tag.endswith("}topic") and el.get("source-title"):
+        elif el.tag.endswith("}topic") and el.get("source-title") is not None:
             m = el.attrib.copy()
             m["_path"] = [h for h in path if h]
-            meta[el.get("sdt-id")] = m
+            head = pending[-1] or ""
+            if not m["source-title"].strip() and re.match(r"Appendix \d ", head):
+                # Anhänge (z. B. Appendix 1 Signals) haben keinen eigenen Titel, nur die Überschrift davor
+                m["source-title"] = head
+                m["_path"] = m["_path"] + [head]
+            if m["source-title"].strip():
+                meta[el.get("sdt-id")] = m
         elif el.tag == W + "sdt":
             tag = el.find(W + "sdtPr/" + W + "tag")
             i = el.find(W + "sdtPr/" + W + "id")
@@ -143,9 +181,9 @@ def parse(src, cfg):
     rules = {}
     for sid, m in meta.items():
         title = m["source-title"].strip()
-        if not any(title.startswith(pre) for pre in cfg["extra"]) and not cfg["keep"].match(title):
-            continue
         key, name = keyof(title, cfg)
+        if not any(title.startswith(pre) for pre in cfg["extra"]) and not cfg["keep"].match(title) and not cfg["keep"].match(key):
+            continue
         text = body.get(sid, [])
         # Überschrift und Quellenzeile stehen schon in t / s
         while text and isinstance(text[0], str) and (text[0].strip() == title or text[0].strip() == m.get("RegulatorySource", "").strip()):
@@ -158,7 +196,82 @@ def parse(src, cfg):
         par = (m.get("ParentIR") or "").strip()
         if par:
             rules[key]["p"] = keyof(par, cfg)[0]
+        elif re.match(r"^(AMC|GM)\d+ SERA Appendix \d", key):
+            rules[key]["p"] = key.split(" ", 1)[1][:15]
+    save_images(rules, rels, media)
     return rules
+
+
+def save_images(rules, rels, media):
+    """Ersetzt [[img:rId]] durch [[img:datei.png]] und speichert die Bilder (PNG) unter img/rules/."""
+    import base64
+    import hashlib
+    done = {}
+
+    def fname(rid):
+        if rid in done:
+            return done[rid]
+        tgt = rels.get(rid, "")
+        typ, b64 = media.get("/word/" + tgt.lstrip("/"), (None, None))
+        name = None
+        if b64:
+            data = base64.b64decode(b64)
+            if typ != "image/png":
+                data = to_png(data, typ)
+            if data:
+                data = shrink(data)
+                name = hashlib.sha1(data).hexdigest()[:12] + ".png"
+                os.makedirs(IMGDIR, exist_ok=True)
+                with open(os.path.join(IMGDIR, name), "wb") as f:
+                    f.write(data)
+        done[rid] = name
+        return name
+
+    def fix(t):
+        return re.sub(r"\s*\[\[img:(rId\d+)\]\]\s*", lambda m: f" [[img:{fname(m.group(1))}]] " if fname(m.group(1)) else " ", t).strip()
+
+    for v in rules.values():
+        v["x"] = [fix(t) if isinstance(t, str) else [[fix(c) for c in row] for row in t] for t in v["x"]]
+        v["x"] = [t for t in v["x"] if t]
+
+
+def shrink(data, maxw=900):
+    """Verkleinert große Bilder (Handy-Ansicht) und speichert sie platzsparend als PNG."""
+    try:
+        from PIL import Image
+        im = Image.open(io.BytesIO(data))
+        if im.width > maxw:
+            im = im.resize((maxw, round(im.height * maxw / im.width)), Image.LANCZOS)
+        if im.mode not in ("RGB", "RGBA", "L", "P"):
+            im = im.convert("RGBA")
+        b = io.BytesIO()
+        im.save(b, "PNG", optimize=True)
+        return b.getvalue() if b.tell() < len(data) else data
+    except Exception:
+        return data
+
+
+def to_png(data, typ):
+    """TIFF/EMF nach PNG (TIFF mit Pillow, EMF mit LibreOffice, falls vorhanden)."""
+    try:
+        if "tif" in typ:
+            from PIL import Image
+            b = io.BytesIO()
+            Image.open(io.BytesIO(data)).save(b, "PNG")
+            return b.getvalue()
+        import shutil
+        import subprocess
+        lo = shutil.which("soffice") or shutil.which("libreoffice")
+        if lo and "emf" in typ:
+            with tempfile.TemporaryDirectory() as d:
+                p = os.path.join(d, "x.emf")
+                open(p, "wb").write(data)
+                subprocess.run([lo, "--headless", "--convert-to", "png", "--outdir", d, p], capture_output=True, timeout=120)
+                q = os.path.join(d, "x.png")
+                return open(q, "rb").read() if os.path.exists(q) else None
+    except Exception as e:  # Bild fehlt dann nur, Text bleibt
+        print("Bild nicht umgewandelt:", typ, e)
+    return None
 
 
 def load_xml(path_or_bytes, cfg):
@@ -172,6 +285,11 @@ def load_xml(path_or_bytes, cfg):
         with tempfile.TemporaryDirectory() as d:
             p = z.extract(name, d)
             return parse(p, cfg)
+
+
+def noimg(x):
+    """Text ohne Bildmarken (neue oder umbenannte Bilder zählen nicht als Regeländerung)."""
+    return re.sub(r"\s*\[\[img:[^\]]*\]\]\s*", " ", json.dumps(x, ensure_ascii=False)).replace(" \"", "\"").replace("\" ", "\"")
 
 
 def main(argv):
@@ -213,7 +331,7 @@ def main(argv):
     if oldr:
         for k, v in rules.items():
             # neue Abschnitte nur markieren, wenn ihre Sammlung schon vorher dabei war
-            if (k in oldr and oldr[k].get("x") != v["x"]) or (k not in oldr and setof[k] in oldsets):
+            if (k in oldr and noimg(oldr[k].get("x")) != noimg(v["x"])) or (k not in oldr and setof[k] in oldsets):
                 changed[k] = today
     changed = {k: d for k, d in changed.items() if k in rules}
     for v in rules.values():  # Grundregel nur behalten, wenn sie selbst gelesen wurde
@@ -238,6 +356,10 @@ def main(argv):
     }
     with open(OUT, "w", encoding="utf-8") as f:
         json.dump(out, f, ensure_ascii=False, separators=(",", ":"))
+    used = set(re.findall(r"\[\[img:([0-9a-f]{12}\.png)\]\]", json.dumps(rules)))
+    for n in os.listdir(IMGDIR) if os.path.isdir(IMGDIR) else []:
+        if n.endswith(".png") and n not in used:
+            os.remove(os.path.join(IMGDIR, n))  # Bilder, die kein Abschnitt mehr benutzt
     new = [k for k, d in changed.items() if d == today]
     print(f"{len(rules)} Abschnitte geschrieben, {len(new)} geändert")
     if new and os.environ.get("GITHUB_OUTPUT"):

@@ -23,16 +23,20 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Werkzeuge für die Abbildungen (PNG verkleinern, TIFF/EMF umwandeln)
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq --no-install-recommends python3-pil libreoffice-draw >/dev/null || true
       - name: Regeltext von der EASA holen
         id: fetch
         run: python3 tools/fetch_rules.py ${{ inputs.force && '--force' || '' }}
       - name: Speichern und Seite neu bauen
         id: commit
         run: |
-          if git diff --quiet -- data/rules.json; then echo "Keine Änderung"; exit 0; fi
+          if git diff --quiet -- data/rules.json && [ -z "$(git status --porcelain img/rules)" ]; then echo "Keine Änderung"; exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/rules.json
+          git add data/rules.json img/rules
           git commit -m "Regeltexte: $(python3 -c 'import json;print(json.load(open("data/rules.json"))["rev"])')"
           git push
           echo "pushed=1" >> "$GITHUB_OUTPUT"

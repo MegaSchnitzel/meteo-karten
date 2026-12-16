@@ -29,7 +29,7 @@ const COMPLETE = (process.env.LIB_COMPLETE || readFileSync(join(ROOT, "lib", "co
 const WORD = { ZERO: 0, ONE: 1, TWO: 2, THREE: 3, FOUR: 4, FIVE: 5, SIX: 6, SEVEN: 7, EIGHT: 8, NINE: 9, NINER: 9, TREE: 3, FIFE: 5 };
 const flat = x => x.map(t => typeof t == "string" ? t : t.map(r => r.join(" | ")).join("\n")).join("\n");
 const norm = s => s.replace(/(\d),(?=\d{3}(?!\d))/g, "$1")                  // 1,000 -> 1000 (englisch)
-  .replace(/(\d)[\s  ](?=\d{3}(?!\d))/g, "$1")                              // 1 000 -> 1000
+  .replace(/(\d)[  ](?=\d{3}(?!\d))/g, "$1")                              // 1 000 -> 1000
   .replace(/\b(?:ZERO|ONE|TWO|THREE|TREE|FOUR|FIVE|FIFE|SIX|SEVEN|EIGHT|NINE|NINER)(?:[- ](?:ZERO|ONE|TWO|THREE|TREE|FOUR|FIVE|FIFE|SIX|SEVEN|EIGHT|NINE|NINER))+\b/g,
     m => m.split(/[- ]/).map(w => WORD[w]).join(""));
 const nums = s => (norm(s).match(/\d+(?:[.,]\d+)?/g) || []).flatMap(n => [n.replace(",", "."), ...n.split(/[.,]/)]);
@@ -48,4 +48,20 @@ for (const [k, X] of Object.entries(LIBDE)) {
 for (const name of COMPLETE) test(`${name} ist vollständig auf Deutsch erklärt`, () => {
   const miss = Object.keys(R).filter(SETS[name]).filter(k => !LIBDE[k]);
   assert.deepEqual(miss, [], `${miss.length} Abschnitte ohne Erklärung`);
+});
+
+// Abbildungen: jedes [[img:…]] im Originaltext und in der deutschen Erklärung gibt es als Datei in img/rules,
+// und die deutsche Erklärung zeigt nur Bilder, die auch im Original dieses Abschnitts stehen.
+const IMG = /\[\[img:([0-9a-f]{12}\.png)\]\]/g;
+const imgs = s => [...s.matchAll(IMG)].map(m => m[1]);
+const IMGFILES = new Set(readdirSync(join(ROOT, "img", "rules")));
+test("Abbildungen im Originaltext sind vorhanden", () => {
+  const all = new Set(imgs(JSON.stringify(R)));
+  assert.ok(all.size > 0, "keine Abbildungen in rules.json");
+  assert.deepEqual([...all].filter(f => !IMGFILES.has(f)), []);
+  assert.deepEqual([...IMGFILES].filter(f => !all.has(f)), [], "Bilddateien, die kein Abschnitt benutzt");
+});
+test("Abbildungen in den deutschen Erklärungen stehen im Original", () => {
+  const bad = Object.entries(LIBDE).flatMap(([k, X]) => imgs(JSON.stringify(X)).filter(f => !R[k] || !JSON.stringify(R[k]).includes(f)).map(f => `${k}: ${f}`));
+  assert.deepEqual(bad, []);
 });
