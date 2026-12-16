@@ -1,4 +1,4 @@
-<!doctype html><html lang="de"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#04070b"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-180.png"><meta name="apple-mobile-web-app-title" content="Météo"><title>Météo-Karten</title><meta name="claude:search" content="Lern-App für Flugwetter: Karteikarten und Quiz zu Symbolen und Abkürzungen (TEMSI, WINTEM, METAR, TAF, SIGMET), METAR-Trainer mit echten Live-Meldungen weltweit nach Jahreszeit und TAF-Trainer, nach dem Météo-France Guide aviation.">
+<!doctype html><html lang="de"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#04070b"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-180.png"><meta name="apple-mobile-web-app-title" content="Météo"><title>Météo-Karten</title><meta name="claude:search" content="Lern-App für Flugwetter: Karteikarten und Quiz zu Symbolen und Abkürzungen (TEMSI, WINTEM, METAR, TAF, SIGMET), Training mit echten aktuellen METAR und TAF, Live-Quiz, TAF-Zeitleiste, VFR/IFR-Übersicht, Fehlerliste und Statistik, nach dem Météo-France Guide aviation.">
 <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">
 <style>
 *{touch-action:manipulation;box-sizing:border-box}
@@ -76,6 +76,43 @@ input[type=search]{width:100%}
 textarea{width:100%;min-height:90px;font:13px ui-monospace,Menlo,monospace;margin-top:8px}
 #toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:8px;font-weight:600;opacity:0;transition:opacity .2s;pointer-events:none;z-index:20}
 #toast.on{opacity:1}
+/* Flugwetter-Kategorie (Farben wie aviationweather.gov: grün, blau, rot, violett) */
+:root{--bl:#2463d6;--pu:#8a2be2}:root[data-theme=dark]{--bl:#4d8dff;--pu:#c77dff}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bl:#4d8dff;--pu:#c77dff}}
+.fc{display:inline-flex;align-items:center;gap:5px;font:700 13px/1 'Barlow Condensed',system-ui,sans-serif;letter-spacing:.03em;padding:3px 7px 3px 6px;border-radius:999px;border:1px solid var(--line);color:var(--mut);white-space:nowrap;flex:none}
+.fc::before{content:"";width:9px;height:9px;border-radius:50%;background:currentColor;box-shadow:0 0 6px currentColor}
+.fc-VFR{color:var(--gr);border-color:var(--gr)}.fc-MVFR{color:var(--bl);border-color:var(--bl)}.fc-IFR{color:var(--rd);border-color:var(--rd)}.fc-LIFR{color:var(--pu);border-color:var(--pu)}
+.fch summary small,.rw p small{display:inline;font-size:13px}.fch table td:first-child{width:1%}
+.rw p{color:var(--ink);font-weight:600}.rw table{margin-top:6px}
+.bdg{font-style:normal;font-size:12px;background:var(--rd);color:#fff;border-radius:9px;padding:0 6px;margin-left:4px}
+/* TAF-Zeitleiste */
+.tl{background:var(--p);border:1px solid var(--line);border-radius:12px;padding:12px;margin-top:10px}
+.tl .tr{display:flex;align-items:stretch;gap:8px;margin:4px 0}
+.tlab{flex:0 0 74px;font:700 13px/1.1 'Barlow Condensed',system-ui,sans-serif;color:var(--mut);align-self:center}.tlab small{font-size:11px;margin:0}
+.trk{position:relative;flex:1;height:30px;background:var(--p2);border-radius:5px;min-width:0}
+.trk.ax{height:16px;background:none}.trk.ax span{position:absolute;transform:translateX(-50%);font:12px ui-monospace,Menlo,monospace;color:var(--mut)}
+.bar{position:absolute;top:2px;bottom:2px;padding:0 4px;border-radius:4px;font:600 11px/26px ui-monospace,Menlo,monospace;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;text-align:left;border:1px solid currentColor;background:color-mix(in srgb,currentColor 18%,var(--p));color:var(--mut)}
+.bar.chg{border-style:dashed}.bar.fc-VFR{color:var(--gr)}.bar.fc-MVFR{color:var(--bl)}.bar.fc-IFR{color:var(--rd)}.bar.fc-LIFR{color:var(--pu)}
+.now{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--mg);z-index:2;pointer-events:none}
+#tld{margin-top:8px;line-height:1.5}#tld .fc{vertical-align:middle}
+/* Übersicht */
+.ov{display:grid;gap:6px}.ovr{display:flex;gap:10px;align-items:center;text-align:left;width:100%;padding:10px 12px}.ovn{min-width:0}.ovn small{font-size:12px;font-weight:400}
+.lqm{font-size:16px;display:block;word-break:break-word}
+/* Statistik */
+.sr{display:flex;gap:12px;align-items:center;margin:8px 0}.sl{flex:0 0 42%;font-weight:600;font-size:14px;min-width:0}.sl small{font-size:12px;margin-top:0}
+.sr.all{padding-bottom:8px;border-bottom:1px solid var(--line)}.sr.all .sl{color:var(--cy)}
+.sb{flex:1;height:12px;background:var(--p2);border-radius:6px;overflow:hidden;display:flex}.sb i,.lg i{display:block;height:100%}
+.s3,.lg i.s3{background:var(--gr)}.s1,.lg i.s1{background:var(--cy)}.sh,.lg i.sh{background:var(--rd)}
+#tr .ask .tx,#lqo .tx{text-align:left}
+.lg{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--mut);margin-bottom:6px}.lg span{display:flex;align-items:center;gap:5px}.lg i{width:10px;height:10px;border-radius:3px;background:var(--p2);border:1px solid var(--line)}
+.days{display:flex;gap:4px;height:120px;align-items:flex-end;position:relative;padding-bottom:18px}
+.days::after{content:"";position:absolute;left:0;right:0;bottom:calc(18px + var(--g));border-top:1px dashed var(--am)}
+.days div{flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;position:relative}
+.days i{display:block;background:var(--cy);border-radius:3px 3px 0 0;min-height:1px}.days i.hit{background:var(--gr)}
+.days span{position:absolute;bottom:-18px;left:0;right:0;text-align:center;font-size:11px;color:var(--mut)}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:8px}.tiles div{background:var(--p);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.tiles span{font-size:13px;color:var(--mut)}.tiles b{display:block;font:700 26px/1.1 'Barlow Condensed',system-ui,sans-serif;color:var(--cy)}.tiles b small{font:400 12px Barlow,system-ui,sans-serif}
+#sub button{padding:10px 2px;white-space:nowrap}#sub .bdg{margin-left:3px;padding:0 5px}
 
 /* iPad und große Bildschirme */
 @media (min-width:768px) and (min-height:600px){
@@ -84,8 +121,9 @@ main>header,#hud,#m{grid-column:1/-1}
 #hud{margin:14px 0}#hud div{padding:8px 14px}#hud b{font-size:30px}
 #m{margin-bottom:16px}#m button{padding:12px 4px;font-size:16px}
 #decks{grid-column:1;align-self:start;position:sticky;top:16px}
-#learn,#quiz,#train,#list,#set{grid-column:2;min-width:0}
-main:has(#decks[hidden]) #train,main:has(#decks[hidden]) #set{grid-column:1/-1}
+#learn,#quiz,#train,#list,#stat,#set{grid-column:2;min-width:0}
+main:has(#decks[hidden]) #train,main:has(#decks[hidden]) #stat,main:has(#decks[hidden]) #set{grid-column:1/-1}
+.ov{grid-template-columns:repeat(3,minmax(0,1fr))}#stat{max-width:900px;width:100%;justify-self:center}
 #d{flex-direction:column;overflow:visible;padding:0;gap:6px}
 #d button{display:flex;justify-content:space-between;align-items:center;text-align:left;white-space:normal;padding:11px 14px;font-size:15px}
 #tape{order:-1;margin:0 0 12px}
@@ -106,7 +144,7 @@ main:has(#decks[hidden]) #train,main:has(#decks[hidden]) #set{grid-column:1/-1}
 <main>
 <header><h1>Météo-Karten</h1><button id="gear" aria-label="Einstellungen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button></header>
 <div id="hud"><div id="hT"><b>0/20</b><span>heute</span><i></i></div><div id="hS"><b>0</b><span>Serie in Tagen</span></div><div id="hG"><b>0 %</b><span>Karten gelernt</span></div></div>
-<nav class="seg" id="m"><button data-m="learn" class="on">Lernen</button><button data-m="quiz">Quiz</button><button data-m="train">Training</button><button data-m="list">Liste</button></nav>
+<nav class="seg" id="m"><button data-m="learn" class="on">Lernen</button><button data-m="quiz">Quiz</button><button data-m="train">Training</button><button data-m="list">Liste</button><button data-m="stat">Statistik</button></nav>
 <div id="decks"><nav id="d"></nav><div id="tape"><div id="bar"></div></div></div>
 
 <section id="learn"><p class="n" id="ln"></p><button id="c" class="card"></button>
@@ -115,9 +153,11 @@ main:has(#decks[hidden]) #train,main:has(#decks[hidden]) #set{grid-column:1/-1}
 
 <section id="quiz" hidden><nav class="seg" id="qm"><button data-q="0" class="on">Symbol → Bedeutung</button><button data-q="1">Bedeutung → Symbol</button></nav><div id="qz"></div></section>
 
-<section id="train" hidden><nav class="seg" id="sub"><button data-t="metar" class="on">METAR</button><button data-t="taf">TAF</button></nav><div id="tr"></div></section>
+<section id="train" hidden><nav class="seg" id="sub"><button data-t="metar" class="on">METAR</button><button data-t="taf">TAF</button><button data-t="lq">Quiz</button><button data-t="ov">Übersicht</button><button data-t="err">Fehler</button></nav><div id="tr"></div></section>
 
 <section id="list" hidden><input type="search" id="f" placeholder="Symbol oder Abkürzung suchen"><div id="l"></div></section>
+
+<section id="stat" hidden></section>
 
 <section id="set" hidden>
 <h2>Darstellung</h2><nav class="seg" id="th"><button data-th="auto">Automatisch</button><button data-th="light">Hell</button><button data-th="dark">Dunkel</button></nav>
