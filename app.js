@@ -426,4 +426,12 @@ document.onkeydown=v=>{if(/INPUT|TEXTAREA/.test(v.target.tagName))return;if(!$("
 if(mode=="learn"){if(v.key=="ArrowLeft")mark(0);if(v.key=="ArrowRight"||v.key=="ArrowUp")mark(1);if(v.key==" "){v.preventDefault();cd.click()}}
 if(mode=="train"&&tmode=="lq"){if("1234".includes(v.key)&&$("lqo"))lqAnswer(+v.key-1);if(v.key=="Enter"&&$("lqn"))$("lqn").click()}
 if(mode=="quiz"){if("1234".includes(v.key)&&$("qo"))answer(+v.key-1);if(v.key=="Enter"&&$("qn"))$("qn").click()}};
-applyTheme();go();loadWx();
+/* Neue Version erkennen: beim Start merken, beim Zurückkehren in die App vergleichen und dann neu laden */
+let VER=null,VCHK=0;
+async function verGet(){let h=0,lm="";for(const f of["index.html","app.js","cards.js"]){const r=await fetch(f,{cache:"no-store"});if(!r.ok)throw 0;if(f=="app.js")lm=r.headers.get("last-modified")||"";const t=await r.text();for(let i=0;i<t.length;i++)h=(h*31+t.charCodeAt(i))|0}return{h:(h>>>0).toString(16).padStart(8,"0").slice(0,6),lm}}
+function verShow(){if(!VER)return;const d=new Date(VER.lm);$("ver").textContent=`Version ${isNaN(d)?"":d.toLocaleString("de-DE",{day:"numeric",month:"numeric",year:"numeric",hour:"2-digit",minute:"2-digit"})+" Uhr · "}${VER.h}`}
+async function verCheck(force){if(!/^https?:/.test(location.protocol)||(window.claude&&window.claude.use))return;if(!force&&Date.now()-VCHK<30000)return;VCHK=Date.now();
+try{const v=await verGet();if(!VER){VER=v;verShow();return}if(v.h!=VER.h){try{sessionStorage.setItem("upd","1")}catch(e){}location.reload()}}catch(e){}}
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)verCheck()});addEventListener("pageshow",v=>{if(v.persisted)verCheck(1)});
+try{if(sessionStorage.getItem("upd")){sessionStorage.removeItem("upd");setTimeout(()=>toast("Neue Version geladen"),400)}}catch(e){}
+applyTheme();go();loadWx();setTimeout(()=>verCheck(1),1500);
