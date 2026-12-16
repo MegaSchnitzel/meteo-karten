@@ -17,7 +17,7 @@ function sure(btn,msg,fn){if(btn.dataset.arm){clearTimeout(btn._t);btn.textConte
 btn.dataset.arm=btn.textContent;btn.textContent=msg;btn.classList.add("arm");btn._t=setTimeout(()=>{btn.textContent=btn.dataset.arm;delete btn.dataset.arm;btn.classList.remove("arm")},4000)}
 /* Karten-Grundlagen */
 const DECKS=[...new Set(C.map(c=>c[0]))],id=c=>c[0]+(isImg(c)?c[2]:c[1]),lv=c=>K[id(c)]||0,isImg=c=>c[1].startsWith("img/"),
-face=c=>isImg(c)?`<img src="${c[1]}" alt="Symbol">`:`<b>${esc(c[1])}</b>`,txt=c=>bi(c[3],c[2].split(" · ")[0]),
+face=c=>isImg(c)?`<img src="${c[1]}" alt="Symbol">`:c[1].includes("|")?`<b class="rule"><small>${esc(c[1].split("|")[0])}</small>${esc(c[1].split("|")[1])}</b>`:`<b>${esc(c[1])}</b>`,txt=c=>bi(c[3],c[2].split(" · ")[0]),
 inD=n=>n=="Alle"?C:n=="Schwierig"?C.filter(c=>W[id(c)]):C.filter(c=>c[0]==n),mine=()=>inD(deck);
 /* Tagesziel und Serie */
 const day=(o=0)=>{const d=new Date();d.setDate(d.getDate()-o);return d.toLocaleDateString("sv")};
@@ -36,9 +36,9 @@ $("d").onclick=v=>{const b=v.target.closest("button");if(!b||b.disabled)return;d
 const seg=(el,attr,val)=>[...el.children].forEach(b=>b.classList.toggle("on",b.dataset[attr]==String(val)));
 $("m").onclick=v=>{const b=v.target.closest("button");if(!b)return;mode=b.dataset.m;go()};
 $("gear").onclick=()=>{mode=mode=="set"?"learn":"set";go()};$("back").onclick=()=>{mode="learn";go()};
-function go(){seg($("m"),"m",mode);["learn","quiz","train","list","set"].forEach(s=>$(s).hidden=s!=mode);
+function go(){seg($("m"),"m",mode);["learn","quiz","train","list","stat","set"].forEach(s=>$(s).hidden=s!=mode);
 $("decks").hidden=!["learn","quiz","list"].includes(mode);
-if(mode=="learn")build();if(mode=="quiz")quiz();if(mode=="list")list();if(mode=="train")train();if(mode=="set")settings();hud();scrollTo(0,0)}
+if(mode=="learn")build();if(mode=="quiz")quiz();if(mode=="list")list();if(mode=="train")train();if(mode=="set")settings();if(mode=="stat")stats();hud();scrollTo(0,0)}
 /* ===== Lernen ===== */
 function build(){Q=shuf(mine().filter(c=>lv(c)<3)).sort((a,b)=>lv(a)-lv(b));flip=0;show()}
 function show(turn){const c=Q[0],e=$("c");$("ln").innerHTML=c?`<span>${esc(c[0])}</span><span>noch ${Q.length} im Stapel</span>`:"";
@@ -76,7 +76,8 @@ $("l").innerHTML=A.length?A.map(c=>`<div>${face(c)}${txt(c)}${lv(c)>0?'<span cla
 $("f").oninput=list;
 /* ===== Training ===== */
 $("sub").onclick=v=>{const b=v.target.closest("button");if(!b)return;tmode=b.dataset.t;train()};
-function train(){seg($("sub"),"t",tmode);MNOTE="";MSRC="";M=null;if(!WXLOAD&&Date.now()-WXT>120000){WXLOAD=1;noWx();return loadWx()}if(WXD)return realWx();noWx()}
+function train(){seg($("sub"),"t",tmode);subBadge();MNOTE="";MSRC="";MX="";M=null;TL=null;if(tmode=="err")return errView();if(!WXLOAD&&Date.now()-WXT>120000){WXLOAD=1;noWx();return loadWx()}
+if(WXD)return tmode=="lq"?liveQuiz():tmode=="ov"?overview():realWx();noWx()}
 /* Bausteine für METAR und TAF */
 const AP_DE=[["EDDF", "Frankfurt", ["25R", "25C", "07L"]], ["EDDM", "München", ["26R", "26L", "08L"]], ["EDDB", "Berlin Brandenburg", ["25R", "25L", "07L"]], ["EDDH", "Hamburg", ["23", "05", "33"]], ["EDDL", "Düsseldorf", ["23R", "23L", "05R"]], ["EDDK", "Köln/Bonn", ["14L", "32R", "24"]], ["EDDS", "Stuttgart", ["25", "07"]], ["EDDN", "Nürnberg", ["28", "10"]], ["EDDP", "Leipzig/Halle", ["26R", "26L", "08L"]], ["EDDV", "Hannover", ["27R", "27L", "09L"]], ["EDDW", "Bremen", ["27", "09"]], ["EDDC", "Dresden", ["22", "04"]], ["EDDE", "Erfurt-Weimar", ["28", "10"]], ["EDDG", "Münster/Osnabrück", ["25", "07"]], ["EDLW", "Dortmund", ["24", "06"]], ["EDDR", "Saarbrücken", ["27", "09"]], ["EDNY", "Friedrichshafen", ["24", "06"]], ["EDFH", "Frankfurt-Hahn", ["21", "03"]]],AP_FR=[["LFPG", "Paris-Charles de Gaulle", ["26L", "27R", "09L"]], ["LFPO", "Paris-Orly", ["24", "06"]], ["LFPB", "Paris-Le Bourget", ["27", "07"]], ["LFOB", "Beauvais", ["30", "12"]], ["LFMN", "Nice", ["04L", "22R"]], ["LFLL", "Lyon", ["35R", "17L"]], ["LFML", "Marseille", ["31R", "13L"]], ["LFBO", "Toulouse", ["32L", "14R"]], ["LFSB", "Basel-Mulhouse", ["15", "33"]], ["LFBD", "Bordeaux", ["23", "05"]], ["LFRS", "Nantes", ["21", "03"]], ["LFMT", "Montpellier", ["30R", "12L"]], ["LFQQ", "Lille", ["26", "08"]], ["LFST", "Strasbourg", ["23", "05"]], ["LFRB", "Brest", ["25", "07"]], ["LFRN", "Rennes", ["28", "10"]], ["LFBZ", "Biarritz", ["27", "09"]], ["LFBP", "Pau", ["31", "13"]], ["LFMP", "Perpignan", ["33", "15"]], ["LFLC", "Clermont-Ferrand", ["26", "08"]], ["LFKJ", "Ajaccio", ["02", "20"]], ["LFKB", "Bastia", ["34", "16"]]],AP=[...AP_FR,...AP_DE];
 const g=(code,en,de)=>({g:code,en,de}),ft=h=>[(h*100).toLocaleString("en-US")+" ft",h*100+" ft"],temp=n=>n<0?"M"+pad(-n,2):pad(n,2),deg=n=>(n<0?"−":"")+Math.abs(n)+" °C";
@@ -166,7 +167,7 @@ const w=wxDecode(t);if(w){add(t,...w);continue}
 add(t,"Group not decoded automatically, check it yourself","Gruppe nicht automatisch entschlüsselt, selbst prüfen")}
 return{title:kind,G}}
 /* Steuerung: nur echte Meldungen, keine Einstellungen */
-let MNOTE="",MSRC="",APT=S("apt","");try{localStorage.removeItem("dt")}catch(e){}const KIND=()=>tmode=="taf"?"TAF":"METAR";
+let MNOTE="",MSRC="",MX="",MCAT="",APT=S("apt","");try{localStorage.removeItem("dt")}catch(e){}const KIND=()=>tmode=="taf"?"TAF":"METAR";
 const aptSel=()=>`<select id="apt" aria-label="Flughafen" style="width:100%;margin-bottom:10px"><option value="">Zufälliger Flughafen</option>${[["Deutschland",AP_DE],["Frankreich",AP_FR]].map(([n,l])=>`<optgroup label="${n}">${l.map(a=>`<option value="${a[0]}" ${a[0]==APT?"selected":""}>${esc(a[1])} (${a[0]})</option>`).join("")}</optgroup>`).join("")}</select>`;
 const aptBind=()=>{$("apt").onchange=v=>{APT=v.target.value;P("apt",APT);train()}};
 function obsDate(raw){const m=raw.match(/\b(\d{2})(\d{2})(\d{2})Z\b/);if(!m)return null;const n=new Date();
@@ -182,12 +183,13 @@ async function loadWx(){WXT=Date.now();try{if(!/^https?:/.test(location.protocol
 const all=(await Promise.all(WXSRC.map(getWx))).filter(Boolean);if(WXD)all.push(WXD);
 if(all.length)WXD=all.reduce((a,b)=>new Date(b.updated)>new Date(a.updated)?b:a)}catch(e){}
 finally{WXLOAD=0;if(mode=="train"&&!M)train()}}
-function noWx(msg){$("tr").innerHTML=`<div class="twork">${aptSel()}<div class="ask">${msg||(WXLOAD?"Echte Wetterdaten werden geladen …":"Gerade keine echten Wetterdaten verfügbar. Bitte Internetverbindung prüfen.")}</div><button class="wide" id="nx">Erneut versuchen</button></div>`;
-$("nx").onclick=()=>{WXLOAD=1;M=null;noWx();loadWx()};aptBind()}
+function noWx(msg){$("tr").innerHTML=`<div class="twork">${tmode=="metar"||tmode=="taf"?aptSel():""}<div class="ask">${msg||(WXLOAD?"Echte Wetterdaten werden geladen …":"Gerade keine echten Wetterdaten verfügbar. Bitte Internetverbindung prüfen.")}</div><button class="wide" id="nx">Erneut versuchen</button></div>`;
+$("nx").onclick=()=>{WXLOAD=1;M=null;noWx();loadWx()};if($("apt"))aptBind()}
 function realWx(){const k=KIND(),L=k=="METAR"?WXD.metar:(WXD.taf||{}),has=i=>k=="METAR"?!!(L[i]||[]).length:!!L[i];let ic=APT;
 if(!ic){const all=AP.map(a=>a[0]).filter(has),wet=k=="METAR"?all.filter(i=>/\s(-|\+|VC)?(TS|SH|RA|SN|DZ|FG|BR|FZ)/.test(L[i][0])):[];ic=pick(wet.length&&Math.random()<.7?wet:all)}
 const raw=ic&&(k=="METAR"?(L[ic]||[])[0]:L[ic]);if(!raw){M=null;return noWx(`Für diesen Flughafen gibt es gerade keine echte ${k}.`)}
-const nm=(AP.find(a=>a[0]==ic)||[0,ic])[1];MNOTE=`Echte ${k} · ${esc(nm)} (${ic})${ago(obsDate(raw))}`;MSRC=ic;coded(parseMetar(raw,nm,k))}
+const nm=(AP.find(a=>a[0]==ic)||[0,ic])[1];MNOTE=`Echte ${k} · ${esc(nm)} (${ic})${ago(obsDate(raw))}`;MSRC=ic;MCAT=k=="METAR"?fcPill(metCat(raw)):"";
+MX=k=="METAR"?rwyBox(ic,raw)+FCHELP:tafTimeline(raw)+FCHELP;coded(parseMetar(raw,nm,k))}
 const srcLine=()=>{if(!MSRC||!WXD)return"";const u=new Date(WXD.updated),age=Math.round((Date.now()-u)/60000),t=isNaN(u)?"":u.toLocaleString("de-DE",{day:"numeric",month:"numeric",hour:"2-digit",minute:"2-digit"})+" Uhr";
 return`<p class="hint" style="margin:6px 0 0">Originaltext von aviationweather.gov (NOAA), abgerufen ${t} · <a href="https://aviationweather.gov/data/${KIND().toLowerCase()}/?ids=${MSRC}" target="_blank" rel="noopener" style="color:var(--cy)">selbst prüfen</a></p>${age>60?`<p class="hint" style="margin:6px 0 0;color:var(--rd)">Achtung: Diese Daten sind ${age<180?age+" min":Math.round(age/60)+" h"} alt. Normal sind 5 bis 15 min.</p>`:""}`};
 /* Entschlüsseln Schritt für Schritt */
@@ -195,22 +197,177 @@ let M=null,mi=0,mres={};
 function coded(msg){M=msg;mi=0;mres={};drawCoded()}
 function drawCoded(){const G=M.G,items=G.map((x,i)=>x.br?`<span class="br"></span>`:`<button data-i="${i}" class="${i==mi?"cur":""} ${i in mres?"k"+mres[i]:""}">${esc(x.g)}</button>`).join("");
 const real=G.filter(x=>!x.br),doneN=Object.keys(mres).length,okN=Object.values(mres).filter(Boolean).length,x=G[mi];
-$("tr").innerHTML=`<div class="twork">${aptSel()}${MNOTE?`<p class="n"><span style="color:var(--gr)">${MNOTE}</span></p>`:""}<p class="n"><span>${M.title} entschlüsseln</span><span>${doneN}/${real.length} · gewusst ${okN}</span></p><div class="msg" id="mg">${items}=</div>
+$("tr").innerHTML=`<div class="twork">${aptSel()}${MNOTE?`<p class="n"><span style="color:var(--gr)">${MNOTE}</span>${MCAT}</p>`:""}<p class="n"><span>${M.title} entschlüsseln</span><span>${doneN}/${real.length} · gewusst ${okN}</span></p><div class="msg" id="mg">${items}=</div>
 ${doneN==real.length?`<div class="ask">${bi(`Done: ${okN} of ${real.length} groups known`,`Fertig: ${okN} von ${real.length} Gruppen gewusst`)}</div>`:
 `<div class="ask"><div class="hint">Was bedeutet diese Gruppe?</div><code>${esc(x.g)}</code><div class="ans" id="an" hidden>${esc(x.en)}<small>${esc(x.de)}</small></div></div>
 <button class="wide" id="rv">Auflösen</button><div class="two" id="rt" hidden><button class="no" id="r0">Nicht gewusst</button><button class="ok" id="r1">Gewusst</button></div>`}
-<div class="row" style="margin-top:10px"><button id="all">Alles auflösen</button><button id="nx">${APT?"Aktualisieren":"Nächste Meldung"}</button></div>${srcLine()}<div id="tb"></div></div>`;
+<div class="row" style="margin-top:10px"><button id="all">Alles auflösen</button><button id="nx">${APT?"Aktualisieren":"Nächste Meldung"}</button></div><div id="tb"></div>${MX}${srcLine()}</div>`;tlBind();
 $("mg").onclick=v=>{const b=v.target.closest("button");if(b){mi=+b.dataset.i;drawCoded()}};
 $("nx").onclick=()=>{if(APT)WXT=0;train()};aptBind();$("all").onclick=()=>{$("tb").innerHTML=`<table>${G.filter(x=>!x.br).map(x=>`<tr><td>${esc(x.g)}</td><td>${esc(x.en)}<small>${esc(x.de)}</small></td></tr>`).join("")}</table>`};
 if($("rv")){$("rv").onclick=()=>{$("an").hidden=0;$("rv").hidden=1;$("rt").hidden=0};$("r0").onclick=()=>rate(0);$("r1").onclick=()=>rate(1)}}
-function rate(ok){mres[mi]=ok?1:0;buzz(ok?15:[30,40,30]);tick();const G=M.G;let n=-1;
+function rate(ok){mres[mi]=ok?1:0;if(!ok)errAdd(M.G[mi]);tstat(tmode=="taf"?"taf":"metar",ok);subBadge();buzz(ok?15:[30,40,30]);tick();const G=M.G;let n=-1;
 for(let k=1;k<=G.length;k++){const j=(mi+k)%G.length;if(!G[j].br&&!(j in mres)){n=j;break}}if(n>=0)mi=n;drawCoded()}
+/* ===== Flugwetter-Kategorie (VFR/MVFR/IFR/LIFR) =====
+   Einteilung wie bei aviationweather.gov (NOAA/FAA, https://aviationweather.gov/gfa/help/):
+   LIFR: Wolkenuntergrenze unter 500 ft und/oder Sicht unter 1 SM; IFR: 500 bis unter 1000 ft und/oder 1 bis unter 3 SM;
+   MVFR: 1000 bis 3000 ft und/oder 3 bis 5 SM; VFR: über 3000 ft und über 5 SM. Untergrenze = tiefste BKN-, OVC- oder VV-Schicht.
+   US-Einteilung, nicht die VFR-Mindestwerte nach EASA/SERA. */
+const SM_M=1609.344,FC=["VFR","MVFR","IFR","LIFR"];
+const FCT={VFR:["Visual flight rules","Sichtflugwetter"],MVFR:["Marginal VFR","Eingeschränktes Sichtflugwetter"],IFR:["Instrument flight rules","Instrumentenflugwetter"],LIFR:["Low IFR","Sehr schlechtes Instrumentenflugwetter"]};
+function tokKind(t){if(t=="CAVOK")return"cav";if(/^(\d{3}|VRB|\/\/\/)(\d{2,3}|\/\/)(G\d{2,3})?(KT|MPS|KMH)$/.test(t))return"wind";
+if(/^\d{4}(NDV)?$/.test(t)||/^[PM]?\d+(\/\d+)?SM$/.test(t))return"vis";if(/^(FEW|SCT|BKN|OVC)(\d{3}|\/\/\/)|^VV(\d{3}|\/\/\/)$|^(NSC|SKC|CLR|NCD)$/.test(t))return"cld";
+if(t=="NSW"||wxDecode(t))return"wx";return""}
+/* Sicht in m und Wolkenuntergrenze in ft aus einer Liste von Gruppen. ceil: Infinity = keine Untergrenze, undefined = unbekannt */
+function cond(toks){let vis=null,ceil,i=0;for(;i<toks.length;i++){const t=toks[i];let m;
+if(t=="CAVOK"){vis=10000;ceil=Infinity;continue}
+if(vis==null&&(m=t.match(/^(\d{4})(NDV)?$/))){vis=+m[1]==9999?10000:+m[1];continue}
+if(vis==null&&/^\d$/.test(t)&&/^\d\/\dSM$/.test(toks[i+1]||"")){vis=(+t+SMv(toks[i+1].replace("SM","")))*SM_M;i++;continue}
+if(vis==null&&(m=t.match(/^([PM])?(\d+(?:\/\d+)?)SM$/))){vis=SMv(m[2])*SM_M+(m[1]=="P"?1:m[1]=="M"?-1:0);continue}
+if(m=t.match(/^(BKN|OVC)(\d{3})/)||t.match(/^(VV)(\d{3})$/)){ceil=Math.min(ceil==null?Infinity:ceil,+m[2]*100);continue}
+if(/^(FEW|SCT)\d{3}|^(NSC|SKC|CLR|NCD)$/.test(t)&&ceil==null)ceil=Infinity}
+return{vis,ceil}}
+function fcat(c){if(!c)return null;const v=c.vis,h=c.ceil,cv=v==null?-1:v<SM_M?3:v<3*SM_M?2:v<=5*SM_M+1?1:0,ch=h==null?-1:h<500?3:h<1000?2:h<=3000?1:0;
+if(cv<0&&ch<0)return null;if(cv<0||ch<0){const k=Math.max(cv,ch);return k>0?FC[k]:null}return FC[Math.max(cv,ch)]}
+const mainToks=raw=>{const T=raw.replace(/=\s*$/,"").trim().split(/\s+/),o=[];for(const t of T){if(/^(TEMPO|BECMG|NOSIG|RMK)$/.test(t))break;o.push(t)}return o};
+const metCat=raw=>fcat(cond(mainToks(raw)));
+const fcPill=(c,big)=>c?`<span class="fc fc-${c}${big?" big":""}" title="${FCT[c][0]} · ${FCT[c][1]}">${c}</span>`:`<span class="fc" title="Keine Angabe möglich">n/a</span>`;
+const FCHELP=`<details class="box fch"><summary>VFR · MVFR · IFR · LIFR: what does the colour mean? <small>Was bedeutet die Farbe?</small></summary>
+<table><tr><td>${fcPill("VFR")}</td><td>Ceiling above 3,000 ft and visibility above 5 SM (8 km)<small>Wolkenuntergrenze über 3000 ft und Sicht über 8 km</small></td></tr>
+<tr><td>${fcPill("MVFR")}</td><td>Ceiling 1,000–3,000 ft and/or visibility 3–5 SM (4,8–8 km)<small>Untergrenze 1000–3000 ft und/oder Sicht 4,8–8 km</small></td></tr>
+<tr><td>${fcPill("IFR")}</td><td>Ceiling 500 to below 1,000 ft and/or visibility 1 to below 3 SM (1,6–4,8 km)<small>Untergrenze 500–999 ft und/oder Sicht 1,6–4,8 km</small></td></tr>
+<tr><td>${fcPill("LIFR")}</td><td>Ceiling below 500 ft and/or visibility below 1 SM (1,6 km)<small>Untergrenze unter 500 ft und/oder Sicht unter 1,6 km</small></td></tr></table>
+<p class="hint" style="margin:8px 0 0">Ceiling = lowest BKN, OVC or VV layer. US classification used by aviationweather.gov, not the EASA VFR minima. <small>Untergrenze = tiefste Schicht mit BKN, OVC oder VV. Das ist die US-Einteilung von aviationweather.gov, nicht die VFR-Mindestwerte nach EASA (SERA). Quelle: <a href="https://aviationweather.gov/gfa/help/" target="_blank" rel="noopener" style="color:var(--cy)">aviationweather.gov</a></small></p></details>`;
+/* ===== Wind auf der Piste ===== Gegenwind = Wind × cos(Winkel), Seitenwind = Wind × sin(Winkel).
+   Pistenrichtung = Pistennummer × 10° (missweisend), METAR-Wind ist rechtweisend: in DE/FR nur wenige Grad Unterschied, darum „etwa“. */
+function metWind(raw){for(const t of mainToks(raw)){const m=t.match(/^(\d{3}|VRB)(\d{2,3})(?:G(\d{2,3}))?KT$/);if(m)return{t,dir:m[1]=="VRB"?null:+m[1],spd:+m[2],gust:m[3]?+m[3]:0}}return null}
+function rwyComp(w,rw){const hd=+rw.slice(0,2)*10,a=((w.dir-hd)%360+540)%360-180,r=a*Math.PI/180;return{hd,a,head:Math.round(w.spd*Math.cos(r)),cross:Math.round(Math.abs(w.spd*Math.sin(r))),side:a>0?["right","rechts"]:["left","links"]}}
+function rwyBox(ic,raw){const ap=AP.find(a=>a[0]==ic),w=metWind(raw);if(!ap||!w)return"";
+if(w.dir==null||w.spd==0)return`<div class="box rw"><p>Runway wind <small>Wind auf der Piste: ${w.spd==0?"Windstille":"wechselnde Richtung, keine Zerlegung möglich"}</small></p></div>`;
+const rws=[...new Set(ap[2].flatMap(r=>{const n=+r.slice(0,2),o=(n+17)%36+1;return[pad(n,2),pad(o,2)]}))].sort();
+return`<div class="box rw"><p>Runway wind for ${esc(w.t)} <small>Wind auf der Piste (etwa, Pistenrichtung = Nummer × 10°)</small></p><table>${rws.map(r=>{const c=rwyComp(w,r);
+return`<tr><td>RWY ${r}</td><td><span class="${c.head<0?"no":"ok"}">${c.head<0?"Tailwind "+(-c.head):"Headwind "+c.head} kt</span> · Crosswind ${c.cross} kt ${c.cross?"from the "+c.side[0]:""}<small>${c.head<0?"Rückenwind "+(-c.head):"Gegenwind "+c.head} kt · Seitenwind ${c.cross} kt${c.cross?" von "+c.side[1]:""}</small></td></tr>`}).join("")}</table>
+<p class="hint" style="margin:8px 0 0">Headwind = wind × cos(angle), crosswind = wind × sin(angle)${w.gust?`. With gusts ${w.gust} kt the values can be higher`:""}. <small>Gegenwind = Wind × cos(Winkel), Seitenwind = Wind × sin(Winkel)${w.gust?`. Mit Böen ${w.gust} kt entsprechend mehr`:""}.</small></p></div>`}
+/* ===== TAF als Zeitleiste ===== */
+function tafTime(raw){const ref=obsDate(raw)||new Date();
+return(d,h,mm=0)=>{let o=Date.UTC(ref.getUTCFullYear(),ref.getUTCMonth(),+d,+h,+mm);if(o<ref-15*86400000)o=Date.UTC(ref.getUTCFullYear(),ref.getUTCMonth()+1,+d,+h,+mm);return o}}
+function tafParse(raw){const T=raw.replace(/=\s*$/,"").trim().split(/\s+/),at=tafTime(raw),vi=T.findIndex(t=>/^\d{4}\/\d{4}$/.test(t));if(vi<0)return null;
+const per=t=>{const m=t.match(/^(\d{2})(\d{2})\/(\d{2})(\d{2})$/);return m?[at(m[1],m[2]),at(m[3],m[4])]:null};
+const[a,b]=per(T[vi]),S=[{type:"BASE",from:a,to:b,toks:[]}];let cur=S[0],prob="";
+for(let i=vi+1;i<T.length;i++){const t=T[i];let m;if(t=="RMK")break;if(/^T[XN]M?\d{2}\/\d{4}Z$/.test(t))continue;
+if(m=t.match(/^FM(\d{2})(\d{2})(\d{2})$/)){const f=at(m[1],m[2],m[3]);cur={type:"FM",from:f,to:b,toks:[],code:t};S.push(cur);prob="";continue}
+if(m=t.match(/^PROB(30|40)$/)){prob=t;if(T[i+1]!="TEMPO"&&per(T[i+1]||"")){const p=per(T[++i]);cur={type:t,from:p[0],to:p[1],toks:[],code:t+" "+T[i]};S.push(cur);prob=""}continue}
+if((t=="BECMG"||t=="TEMPO")&&per(T[i+1]||"")){const p=per(T[++i]);cur={type:(prob?prob+" ":"")+t,from:p[0],to:p[1],toks:[],code:(prob?prob+" ":"")+t+" "+T[i]};S.push(cur);prob="";continue}
+cur.toks.push(t)}
+/* Hauptzustand: Grundvorhersage, FM ersetzt alles, BECMG gilt ab Ende des Zeitraums */
+const kinds=["wind","vis","wx","cld"],apply=(st,toks)=>{const n={...st},by={};toks.forEach(t=>{const k=tokKind(t);if(k)(by[k]=by[k]||[]).push(t)});
+if(by.cav){n.vis=["CAVOK"];n.cld=[];n.wx=[]}kinds.forEach(k=>{if(by[k])n[k]=by[k]});return n},flat=st=>kinds.flatMap(k=>st[k]||[]);
+const ev=S.filter(s=>s.type=="FM"||s.type=="BECMG").map(s=>({t:s.type=="FM"?s.from:s.to,s})).sort((x,y)=>x.t-y.t);
+let st=apply({},S[0].toks),t0=a;const base=[],state=[{t:a,st}];
+for(const e of ev){if(e.t>t0&&e.t<=b){base.push({from:t0,to:e.t,st});t0=e.t}st=e.s.type=="FM"?apply({},e.s.toks):apply(st,e.s.toks);state.push({t:e.t,st})}
+if(t0<b)base.push({from:t0,to:b,st});
+const stAt=t=>{let r=state[0].st;for(const x of state)if(x.t<=t)r=x.st;return r};
+return{from:a,to:b,base:base.map(x=>({...x,toks:flat(x.st),cat:fcat(cond(flat(x.st)))})),
+chg:S.filter(s=>s.type!="BASE"&&s.type!="FM").map(s=>({...s,cat:fcat(cond(flat(apply(stAt(s.from),s.toks))))}))}}
+const utcH=t=>{const d=new Date(t);return`${d.getUTCDate()}. ${pad(d.getUTCHours(),2)}:${pad(d.getUTCMinutes(),2)}`};
+let TL=null;
+function tafTimeline(raw){const P=tafParse(raw);TL=P;if(!P||P.to<=P.from)return"";const span=P.to-P.from,x=t=>Math.max(0,Math.min(100,100*(t-P.from)/span));
+const rows=[{lab:"Main",sub:"Hauptzustand",bars:P.base.map((s,i)=>({...s,k:"b"+i}))}];
+P.chg.forEach((s,i)=>{const lab=s.type;let r=rows.find(r=>r.lab==lab&&r.bars.every(o=>o.to<=s.from||o.from>=s.to));if(!r){r={lab,sub:{BECMG:"allmählich",TEMPO:"zeitweise"}[lab]||(/PROB/.test(lab)?"Wahrscheinl.":""),bars:[]};rows.push(r)}r.bars.push({...s,k:"c"+i})});
+const step=span/3600000>30?6:3,ticks=[];for(let t=Math.ceil(P.from/3600000/step)*step*3600000;t<=P.to;t+=step*3600000)ticks.push(t);
+const now=Date.now(),nowx=now>P.from&&now<P.to?`<i class="now" style="left:${x(now)}%"></i>`:"";
+return`<div class="tl" id="tl"><p class="n" style="margin:0 0 6px"><span>Timeline (UTC) <small style="display:inline;font-size:12px">Zeitleiste, tippe auf einen Balken</small></span></p>
+${rows.map(r=>`<div class="tr"><span class="tlab">${esc(r.lab)}<small>${r.sub}</small></span><div class="trk">${nowx}${r.bars.map(s=>`<button class="bar fc-${s.cat||"na"}${r.lab=="Main"?"":" chg"}" data-k="${s.k}" style="left:${x(s.from)}%;width:${Math.max(1.5,x(s.to)-x(s.from))}%" title="${esc(s.toks.join(" "))}">${esc(s.toks.join(" ")||"–")}</button>`).join("")}</div></div>`).join("")}
+<div class="tr"><span class="tlab"></span><div class="trk ax">${ticks.map(t=>`<span style="left:${x(t)}%">${pad(new Date(t).getUTCHours(),2)}</span>`).join("")}</div></div>
+<div id="tld" class="hint">${now>P.from&&now<P.to?"Pink line = now. ":""}Colours: flight category of the conditions in each bar. <small style="display:inline">${now>P.from&&now<P.to?"Pinke Linie = jetzt. ":""}Farbe = Flugwetter-Kategorie (siehe unten).</small></div></div>`}
+function tlBind(){const e=$("tl");if(!e||!TL)return;e.onclick=v=>{const b=v.target.closest(".bar");if(!b)return;const k=b.dataset.k,s=k[0]=="b"?TL.base[+k.slice(1)]:TL.chg[+k.slice(1)];
+const what=k[0]=="b"?["Main forecast (without TEMPO/PROB)","Hauptvorhersage (ohne TEMPO/PROB)"]:/BECMG/.test(s.type)?["Gradual change, valid after the period","Allmähliche Änderung, gilt nach dem Zeitraum weiter"]:/TEMPO/.test(s.type)?["Temporary, each under 1 h, less than half the period","Zeitweise, jeweils unter 1 h und weniger als die halbe Zeit"]:["Probability of the conditions","Wahrscheinlichkeit dieser Bedingungen"];
+$("tld").innerHTML=`<b style="color:var(--mg)">${esc(s.code||"")}</b> ${utcH(s.from)} – ${utcH(s.to)} UTC · ${fcPill(s.cat)}<br>${esc(s.toks.join(" ")||"–")}<br>${esc(what[0])}<small>${esc(what[1])}</small>`}}
+/* ===== Fehlerliste: im Training nicht gewusste Gruppen ===== */
+let ERR=S("err",{}),TS=S("ts",{});
+const errAdd=x=>{if(!x||!x.g||x.br)return;const e=ERR[x.g]||{en:x.en,de:x.de,n:0,s:0};e.n++;e.s=0;e.t=Date.now();ERR[x.g]=e;
+const ks=Object.keys(ERR);if(ks.length>150)ks.sort((a,b)=>ERR[a].t-ERR[b].t).slice(0,ks.length-150).forEach(k=>delete ERR[k]);P("err",ERR)};
+const tstat=(k,ok)=>{const s=TS[k]||[0,0];s[1]++;if(ok)s[0]++;TS[k]=s;P("ts",TS)};
+let EQ=[],eshow=0;
+function errView(){const ks=Object.keys(ERR);seg($("sub"),"t",tmode);
+if(!ks.length){$("tr").innerHTML=`<div class="ask">${bi("No mistakes saved","Keine Fehler gespeichert. Gruppen, die du im METAR- oder TAF-Training mit „Nicht gewusst“ bewertest, landen hier zum Wiederholen.")}</div>`;return}
+if(!EQ.length||!ERR[EQ[0]])EQ=shuf(ks.filter(k=>ERR[k])).sort((a,b)=>ERR[b].n-ERR[a].n);const k=EQ[0],e=ERR[k];
+$("tr").innerHTML=`<p class="n"><span>Mistakes to repeat <small style="display:inline;font-size:13px">Fehler wiederholen</small></span><span>${ks.length} offen</span></p>
+<div class="ask"><div class="hint">Was bedeutet diese Gruppe? (2× hintereinander gewusst = erledigt)</div><code>${esc(k)}</code>
+<div class="ans" id="an" ${eshow?"":"hidden"}>${esc(e.en)}<small>${esc(e.de)}</small></div><div class="hint" style="margin-top:8px">${e.n}× nicht gewusst${e.s?" · zuletzt gewusst":""}</div></div>
+<button class="wide" id="rv" ${eshow?"hidden":""}>Auflösen</button><div class="two" id="rt" ${eshow?"":"hidden"}><button class="no" id="r0">Nicht gewusst</button><button class="ok" id="r1">Gewusst</button></div>
+<details class="box"><summary>All mistakes <small style="display:inline">Alle Fehler (${ks.length})</small></summary><table>${ks.sort((a,b)=>ERR[b].n-ERR[a].n).map(k=>`<tr><td>${esc(k)}</td><td>${esc(ERR[k].en)}<small>${esc(ERR[k].de)} · ${ERR[k].n}×</small></td></tr>`).join("")}</table>
+<button class="no" id="eclr" style="margin-top:10px">Fehlerliste leeren</button></details>`;
+$("rv").onclick=()=>{eshow=1;errView()};
+const r=ok=>{const e=ERR[k];if(!e)return;if(ok){e.s++;if(e.s>=2)delete ERR[k]}else{e.s=0;e.n++}P("err",ERR);tstat("err",ok);buzz(ok?15:[30,40,30]);tick();EQ.shift();if(!ok)EQ.splice(Math.min(3,EQ.length),0,k);eshow=0;
+if(ok&&!ERR[k])toast("Erledigt, aus der Liste entfernt");errView();subBadge()};
+$("r0").onclick=()=>r(0);$("r1").onclick=()=>r(1);
+$("eclr").onclick=v=>sure(v.currentTarget,"Wirklich leeren? Nochmal tippen",()=>{ERR={};EQ=[];P("err",ERR);toast("Fehlerliste geleert");errView();subBadge()})}
+function subBadge(){const b=$("sub").querySelector('[data-t="err"]'),n=Object.keys(ERR).length;if(b)b.innerHTML=n?`Fehler <i class="bdg">${n>99?"99+":n}</i>`:"Fehler"}
+/* ===== Übersicht: alle Flughäfen mit Kategorie ===== */
+function overview(){const L=WXD.metar||{},rows=[["Deutschland",AP_DE],["Frankreich",AP_FR]].map(([n,l])=>{const it=l.filter(a=>(L[a[0]]||[]).length).map(a=>{const raw=L[a[0]][0],c=cond(mainToks(raw)),w=metWind(raw),cat=fcat(c);
+const vis=c.vis==null?"–":c.vis>=10000?"≥10 km":c.vis>=5000?Math.round(c.vis/100)/10+" km":Math.round(c.vis)+" m",ce=c.ceil==null?"–":c.ceil==Infinity?"keine":c.ceil+" ft";
+return`<button class="ovr" data-ic="${a[0]}">${fcPill(cat)}<span class="ovn"><b>${a[0]}</b> ${esc(a[1])}<small>Sicht ${vis} · Untergrenze ${ce}${w?` · Wind ${w.dir==null?"VRB":pad(w.dir,3)+"°"} ${w.spd}${w.gust?"G"+w.gust:""} kt`:""}${ago(obsDate(raw))}</small></span></button>`}).join("");
+return it?`<h2>${n}</h2><div class="ov">${it}</div>`:""}).join(""),cnt={};
+Object.keys(L).forEach(i=>{const c=metCat(L[i][0]||"")||"n/a";cnt[c]=(cnt[c]||0)+1});
+$("tr").innerHTML=`<p class="n"><span>Current weather at all airports <small style="display:inline;font-size:13px">Wetter an allen Flughäfen, tippe für die METAR</small></span></p>
+<div class="row" style="margin-bottom:6px">${[...FC,"n/a"].filter(c=>cnt[c]).map(c=>`<span class="hint">${fcPill(c=="n/a"?null:c)} ${cnt[c]}</span>`).join(" ")}</div>${rows}${FCHELP}${srcAll()}`;
+$("tr").querySelectorAll(".ovr").forEach(b=>b.onclick=()=>{APT=b.dataset.ic;P("apt",APT);tmode="metar";train()})}
+const srcAll=()=>{if(!WXD)return"";const u=new Date(WXD.updated);return`<p class="hint" style="margin:10px 0 0">Echte METAR von aviationweather.gov (NOAA)${isNaN(u)?"":", abgerufen "+u.toLocaleString("de-DE",{day:"numeric",month:"numeric",hour:"2-digit",minute:"2-digit"})+" Uhr"}</p>`};
+/* ===== Live-Quiz: Fragen zu echten aktuellen METAR ===== */
+const dec1=code=>{const G=parseMetar("METAR "+code).G;return G[1]&&!/not decoded/.test(G[1].en)?G[1]:null};
+let LQ=[],lqi=0,lqs=0,lql=0;
+function lqFacts(ic){const raw=(WXD.metar[ic]||[])[0];if(!raw)return null;const nm=(AP.find(a=>a[0]==ic)||[0,ic])[1],T=mainToks(raw),G=parseMetar(T.join(" "),nm).G,f={ic,nm,raw};
+for(const x of G){if(x.br)continue;const k=tokKind(x.g)||(/^M?\d{2}\/M?\d{2}$/.test(x.g)?"temp":/^Q\d{4}$/.test(x.g)?"qnh":"");if(k&&!f[k])f[k]=x;if(k=="cav"){f.vis=f.vis||x;f.cld=f.cld||x}}
+f.cat=metCat(raw);f.w=metWind(raw);return f}
+const LQT={wind:["What is the wind at","Wie ist der Wind in"],vis:["What is the visibility at","Wie ist die Sicht in"],cld:["What is the first cloud group at","Was sagt die erste Wolkengruppe in"],
+temp:["What are temperature and dew point at","Wie sind Temperatur und Taupunkt in"],qnh:["What is the QNH at","Welches QNH gilt in"],cat:["What is the flight category at","Welche Flugwetter-Kategorie hat"]};
+const ALT={wind:()=>`${pad(R(0,35)*10,3)}${pad(R(3,25),2)}KT`,vis:()=>pick(["9999","8000","6000","4500","3000","1500","0800","0400"]),cld:()=>pick(["FEW","SCT","BKN","OVC"])+pad(pick([3,5,8,12,15,20,25,30,40]),3),
+temp:()=>{const t=R(-5,18);return temp(t)+"/"+temp(t-R(0,8))},qnh:()=>"Q"+R(995,1035)};
+function lqMake(){const L=WXD.metar||{},ics=shuf(AP.map(a=>a[0]).filter(i=>(L[i]||[]).length)),all=ics.map(lqFacts).filter(Boolean),out=[];
+const types=["wind","vis","cld","temp","qnh","cat","xw"];let ti=R(0,types.length-1);
+for(const f of all){if(out.length>=10)break;for(let n=0;n<types.length;n++){const ty=types[(ti+n)%types.length],q=lqQ(f,ty,all);if(q){out.push(q);ti=(ti+n+1)%types.length;break}}}return out}
+function lqQ(f,ty,all){const ask=(en,de)=>[`${en} ${f.nm} (${f.ic})?`,`${de} ${f.nm} (${f.ic})?`];
+if(ty=="cat"){if(!f.cat)return null;return{f,ty,q:ask(...LQT.cat),opts:FC.map(c=>({k:c,en:c+" · "+FCT[c][0],de:FCT[c][1]})),ans:f.cat,why:[`Visibility and ceiling decide it (see table below).`,`Sicht und Wolkenuntergrenze entscheiden (siehe Tabelle unten).`]}}
+if(ty=="xw"){const ap=AP.find(a=>a[0]==f.ic),w=f.w;if(!ap||!w||w.dir==null||w.spd<6)return null;const rw=pick(ap[2]),c=rwyComp(w,rw);
+const vals=[c.cross,Math.abs(c.head),w.spd,Math.round(w.spd/2),c.cross+4,Math.max(0,c.cross-4),c.cross+8],o=[...new Set(vals)].filter(v=>v>=0).slice(0,8);
+const pickO=[c.cross,...shuf(o.filter(v=>v!=c.cross)).slice(0,3)];while(pickO.length<4)pickO.push(Math.max(...pickO)+3);
+return{f,ty,q:[`About how much crosswind on runway ${rw} at ${f.nm} (${f.ic})?`,`Etwa wie viel Seitenwind auf Piste ${rw} in ${f.nm} (${f.ic})?`],opts:pickO.map(v=>({k:String(v),en:v+" kt",de:v+" Knoten"})),ans:String(c.cross),code:w.t,
+why:[`Wind ${pad(w.dir,3)}° ${w.spd} kt, runway ${rw} ≈ ${pad(c.hd,3)}°: angle ${Math.abs(c.a)}°, crosswind = ${w.spd} × sin ${Math.abs(c.a)}° ≈ ${c.cross} kt.`,`Winkel zwischen Wind und Piste ${Math.abs(c.a)}°, Seitenwind = ${w.spd} × sin ${Math.abs(c.a)}° ≈ ${c.cross} kt (Gegenwind ${c.head} kt).`]}}
+const x=f[ty];if(!x)return null;const seen=new Set([x.en]),o=[];
+for(const g of shuf(all.map(a=>a[ty]).filter(Boolean))){if(o.length>=3)break;if(!seen.has(g.en)&&g.g!="CAVOK"){seen.add(g.en);o.push(g)}}
+for(let n=0;o.length<3&&n<40;n++){const d=dec1(ALT[ty]());if(d&&!seen.has(d.en)){seen.add(d.en);o.push(d)}}
+if(o.length<3)return null;return{f,ty,q:ask(...LQT[ty]),opts:shuf([x,...o]).map(g=>({k:g.en,en:g.en,de:g.de,g})),ans:x.en,code:x.g,grp:x}}
+function liveQuiz(){LQ=lqMake();lqi=0;lqs=0;lqAsk()}
+function lqAsk(){lql=0;seg($("sub"),"t",tmode);if(!LQ.length)return noWx("Gerade keine echten METAR für das Quiz verfügbar.");if(lqi>=LQ.length)return lqDone();const q=LQ[lqi];
+$("tr").innerHTML=`<p class="n"><span>Live quiz ${lqi+1}/${LQ.length} <small style="display:inline;font-size:13px">echte METAR von gerade eben</small></span><span>richtig ${lqs}</span></p>
+<div class="msg lqm">${esc(q.f.raw)}</div><div class="ask" style="min-height:0">${bi(q.q[0],q.q[1])}</div>
+<div class="opts" id="lqo">${q.opts.map((o,i)=>`<button class="o" data-i="${i}"><kbd>${i+1}</kbd>${q.ty=="cat"?fcPill(o.k):""}${bi(o.en,o.de)}</button>`).join("")}</div><div id="lqx"></div>`;
+$("lqo").onclick=v=>{const b=v.target.closest(".o");if(b)lqAnswer(+b.dataset.i)}}
+function lqAnswer(i){if(lql)return;lql=1;const q=LQ[lqi],ok=q.opts[i].k==q.ans,bs=[...$("lqo").children];bs[q.opts.findIndex(o=>o.k==q.ans)].classList.add("right");
+if(ok)lqs++;else{bs[i].classList.add("wrong");if(q.grp)errAdd(q.grp)}tstat("lq",ok);buzz(ok?15:[30,40,30]);tick();lqi++;
+const ex=q.why?bi(q.why[0],q.why[1]):`<code>${esc(q.code)}</code> = ${bi(q.grp.en,q.grp.de)}`;
+$("lqx").innerHTML=`<div class="ask" style="min-height:0">${ex}${q.ty=="cat"?FCHELP:""}</div><button class="wide" id="lqn">${lqi>=LQ.length?"Ergebnis":"Weiter"}</button>
+<p class="hint" style="margin:6px 0 0"><a href="https://aviationweather.gov/data/metar/?ids=${q.f.ic}" target="_blank" rel="noopener" style="color:var(--cy)">selbst prüfen auf aviationweather.gov</a></p>`;$("lqn").onclick=lqAsk;subBadge()}
+function lqDone(){const best=Math.max(B["Live-METAR"]||0,lqs);B["Live-METAR"]=best;P("best",B);
+$("tr").innerHTML=`<div class="card res"><b>${lqs} / ${LQ.length}</b>${bi(lqs==LQ.length?"Perfect, you read real METAR like a pro":lqs>=7?"Good, almost exam ready":"Keep practising",(lqs==LQ.length?"Perfekt":lqs>=7?"Gut, fast prüfungsreif":"Noch etwas üben")+` · Bestwert: ${best} / 10`)}</div><button class="wide" id="lqn">Neues Live-Quiz</button>`;$("lqn").onclick=liveQuiz}
+/* ===== Statistik ===== */
+function stats(){const t=LOG[day()]||0,rows=["Alle",...DECKS].map(n=>{const A=inD(n),s=A.filter(c=>lv(c)>=3).length,l=A.filter(c=>lv(c)>0&&lv(c)<3).length,h=A.filter(c=>W[id(c)]&&lv(c)==0).length,o=A.length-s-l-h,w=v=>100*v/A.length+"%";
+return`<div class="sr${n=="Alle"?" all":""}"><span class="sl">${esc(n)}<small>${s+l}/${A.length} gelernt${B[n]!=null?` · Quiz-Bestwert ${B[n]}/10`:""}</small></span><div class="sb"><i class="s3" style="width:${w(s)}"></i><i class="s1" style="width:${w(l)}"></i><i class="sh" style="width:${w(h)}"></i></div></div>`}).join("");
+const days=[...Array(14)].map((_,i)=>13-i).map(o=>({o,n:LOG[day(o)]||0})),mx=Math.max(GOAL,...days.map(d=>d.n));
+const pc=k=>{const s=TS[k];return s&&s[1]?`${Math.round(100*s[0]/s[1])} %<small>${s[0]} von ${s[1]}</small>`:`–<small>noch nichts</small>`};
+$("stat").innerHTML=`<h2>Progress by category <small style="display:inline;font-size:14px">Fortschritt pro Kategorie</small></h2>
+<div class="box"><div class="lg"><span><i class="s3"></i>sicher (3× gewusst)</span><span><i class="s1"></i>gelernt</span><span><i class="sh"></i>schwierig</span><span><i></i>offen</span></div>${rows}</div>
+<h2>Last 14 days <small style="display:inline;font-size:14px">Letzte 14 Tage</small></h2>
+<div class="box"><div class="days" style="--g:${102*GOAL/mx}px">${days.map(d=>`<div title="${day(d.o)}: ${d.n}"><i class="${d.n>=GOAL?"hit":""}" style="height:${100*d.n/mx}%"></i><span>${+day(d.o).slice(8)}.</span></div>`).join("")}</div>
+<p class="hint" style="margin:8px 0 0">Heute ${t} von ${GOAL} · Serie ${streak()} Tage · gestrichelte Linie = Tagesziel</p></div>
+<h2>Training <small style="display:inline;font-size:14px">Gruppen gewusst</small></h2>
+<div class="tiles"><div><span>METAR</span><b>${pc("metar")}</b></div><div><span>TAF</span><b>${pc("taf")}</b></div><div><span>Live-Quiz</span><b>${pc("lq")}</b></div><div><span>Fehlerliste</span><b>${Object.keys(ERR).length}<small>Gruppen offen${B["Live-METAR"]!=null?` · Live-Bestwert ${B["Live-METAR"]}/10`:""}</small></b></div></div>`}
 /* ===== Einstellungen ===== */
 function applyTheme(){const r=document.documentElement;if(THEME=="auto")delete r.dataset.theme;else r.dataset.theme=THEME}
 function settings(){seg($("th"),"th",THEME);seg($("gl"),"g",GOAL)}
 $("th").onclick=v=>{const b=v.target.closest("button");if(!b)return;THEME=b.dataset.th;P("theme",THEME);applyTheme();settings()};
 $("gl").onclick=v=>{const b=v.target.closest("button");if(!b)return;GOAL=+b.dataset.g;P("goal",GOAL);settings();hud()};
-const dump=()=>btoa(unescape(encodeURIComponent(JSON.stringify({v:1,k:K,w:W,best:B,log:LOG,goal:GOAL}))));
+const dump=()=>btoa(unescape(encodeURIComponent(JSON.stringify({v:1,k:K,w:W,best:B,log:LOG,goal:GOAL,err:ERR,ts:TS}))));
 $("exC").onclick=async()=>{const c=dump();try{await navigator.clipboard.writeText(c);toast("Code kopiert")}catch(e){$("imT").value=c;$("imT").select();toast("Code unten markiert, bitte kopieren")}};
 let DL=null;const inClaude=!!(window.claude&&window.claude.use);
 if(inClaude)window.claude.use("downloads").then(d=>{DL=d;$("exF").hidden=!d}).catch(()=>{$("exF").hidden=true});
@@ -219,13 +376,14 @@ if(inClaude){if(!DL)return toast("Speichern hier nicht möglich, nutze „Code k
 try{await DL.save({filename:name,data:dump()});toast("Datei gespeichert")}catch(e){toast(e&&e.code=="declined"?"Speichern abgebrochen":"Speichern hier nicht möglich, nutze „Code kopieren“")}return}
 try{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([dump()],{type:"text/plain"}));a.download=name;document.body.append(a);a.click();a.remove();toast("Datei gespeichert")}catch(e){toast("Speichern nicht möglich, nutze „Code kopieren“")}};
 function load(code){try{const d=JSON.parse(decodeURIComponent(escape(atob(code.trim()))));if(!d||d.v!=1)throw 0;
-K=d.k||{};W=d.w||{};B=d.best||{};LOG=d.log||{};GOAL=d.goal||20;
+K=d.k||{};W=d.w||{};B=d.best||{};LOG=d.log||{};GOAL=d.goal||20;ERR=d.err||{};TS=d.ts||{};P("err",ERR);P("ts",TS);
 P("k",K);P("w",W);P("best",B);P("log",LOG);P("goal",GOAL);$("imT").value="";toast("Lernstand geladen");settings();hud()}catch(e){toast("Code ungültig, bitte vollständig einfügen")}}
 $("imC").onclick=v=>{if(!$("imT").value.trim())return toast("Bitte zuerst einen Code einfügen");sure(v.currentTarget,"Aktuellen Lernstand ersetzen? Nochmal tippen",()=>load($("imT").value))};$("imF").onclick=()=>$("imFile").click();
 $("imFile").onchange=v=>{const f=v.target.files[0];if(!f)return;f.text().then(s=>{$("imT").value=s.trim();toast("Datei geladen, jetzt „Code laden“ tippen")});v.target.value=""};
-$("wipe").onclick=v=>sure(v.currentTarget,"Wirklich alles löschen? Nochmal tippen",()=>{K={};W={};B={};LOG={};["k","w","best","log"].forEach(k=>P(k,{}));toast("Lernstand gelöscht");hud()});
+$("wipe").onclick=v=>sure(v.currentTarget,"Wirklich alles löschen? Nochmal tippen",()=>{K={};W={};B={};LOG={};ERR={};TS={};["k","w","best","log","err","ts"].forEach(k=>P(k,{}));toast("Lernstand gelöscht");hud()});
 /* Tastatur */
 document.onkeydown=v=>{if(/INPUT|TEXTAREA/.test(v.target.tagName))return;
 if(mode=="learn"){if(v.key=="ArrowLeft")mark(0);if(v.key=="ArrowRight"||v.key=="ArrowUp")mark(1);if(v.key==" "){v.preventDefault();cd.click()}}
+if(mode=="train"&&tmode=="lq"){if("1234".includes(v.key)&&$("lqo"))lqAnswer(+v.key-1);if(v.key=="Enter"&&$("lqn"))$("lqn").click()}
 if(mode=="quiz"){if("1234".includes(v.key)&&$("qo"))answer(+v.key-1);if(v.key=="Enter"&&$("qn"))$("qn").click()}};
 applyTheme();go();loadWx();
