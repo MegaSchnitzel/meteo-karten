@@ -1,0 +1,162 @@
+[
+ {
+  "icao": "EDDF",
+  "name": "Frankfurt"
+ },
+ {
+  "icao": "EDDM",
+  "name": "München"
+ },
+ {
+  "icao": "EDDB",
+  "name": "Berlin Brandenburg"
+ },
+ {
+  "icao": "EDDH",
+  "name": "Hamburg"
+ },
+ {
+  "icao": "EDDL",
+  "name": "Düsseldorf"
+ },
+ {
+  "icao": "EDDK",
+  "name": "Köln/Bonn"
+ },
+ {
+  "icao": "EDDS",
+  "name": "Stuttgart"
+ },
+ {
+  "icao": "EDDN",
+  "name": "Nürnberg"
+ },
+ {
+  "icao": "EDDP",
+  "name": "Leipzig/Halle"
+ },
+ {
+  "icao": "EDDV",
+  "name": "Hannover"
+ },
+ {
+  "icao": "EDDW",
+  "name": "Bremen"
+ },
+ {
+  "icao": "EDDC",
+  "name": "Dresden"
+ },
+ {
+  "icao": "EDDE",
+  "name": "Erfurt-Weimar"
+ },
+ {
+  "icao": "EDDG",
+  "name": "Münster/Osnabrück"
+ },
+ {
+  "icao": "EDLW",
+  "name": "Dortmund"
+ },
+ {
+  "icao": "EDDR",
+  "name": "Saarbrücken"
+ },
+ {
+  "icao": "EDNY",
+  "name": "Friedrichshafen"
+ },
+ {
+  "icao": "EDFH",
+  "name": "Frankfurt-Hahn"
+ },
+ {
+  "icao": "LFPG",
+  "name": "Paris-Charles de Gaulle"
+ },
+ {
+  "icao": "LFPO",
+  "name": "Paris-Orly"
+ },
+ {
+  "icao": "LFPB",
+  "name": "Paris-Le Bourget"
+ },
+ {
+  "icao": "LFOB",
+  "name": "Beauvais"
+ },
+ {
+  "icao": "LFMN",
+  "name": "Nice"
+ },
+ {
+  "icao": "LFLL",
+  "name": "Lyon"
+ },
+ {
+  "icao": "LFML",
+  "name": "Marseille"
+ },
+ {
+  "icao": "LFBO",
+  "name": "Toulouse"
+ },
+ {
+  "icao": "LFSB",
+  "name": "Basel-Mulhouse"
+ },
+ {
+  "icao": "LFBD",
+  "name": "Bordeaux"
+ },
+ {
+  "icao": "LFRS",
+  "name": "Nantes"
+ },
+ {
+  "icao": "LFMT",
+  "name": "Montpellier"
+ },
+ {
+  "icao": "LFQQ",
+  "name": "Lille"
+ },
+ {
+  "icao": "LFST",
+  "name": "Strasbourg"
+ },
+ {
+  "icao": "LFRB",
+  "name": "Brest"
+ },
+ {
+  "icao": "LFRN",
+  "name": "Rennes"
+ },
+ {
+  "icao": "LFBZ",
+  "name": "Biarritz"
+ },
+ {
+  "icao": "LFBP",
+  "name": "Pau"
+ },
+ {
+  "icao": "LFMP",
+  "name": "Perpignan"
+ },
+ {
+  "icao": "LFLC",
+  "name": "Clermont-Ferrand"
+ },
+ {
+  "icao": "LFKJ",
+  "name": "Ajaccio"
+ },
+ {
+  "icao": "LFKB",
+  "name": "Bastia"
+ }
+]
