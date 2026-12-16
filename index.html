@@ -174,19 +174,21 @@ b.rule small{font:600 13px/1.2 system-ui,sans-serif;letter-spacing:.06em;color:v
 .rt{overflow-x:auto}.rt table{border-collapse:collapse;font-size:14px;margin:8px 0}.rt td{border:1px solid var(--line);padding:6px 8px;vertical-align:top;min-width:70px;font:400 14px/1.4 Barlow,system-ui,sans-serif;color:var(--ink)}
 #rd h3{margin:20px 0 4px;font-size:15px;color:var(--mut)}.rsrc{color:var(--mut);font-size:13px!important;line-height:1.5}.rsrc a{color:var(--cy)}
 @media (min-width:768px){#rdh{font-size:26px}.rs p{font-size:16px}}
+#rd .rexp h3{margin:0 0 6px;font-size:15px;color:var(--cy)}.rexp h3+p{margin-top:0}#rd .rexp p{line-height:1.55;font-size:15.5px;margin:8px 0;color:var(--ink)}#rd .rexp h3:not(:first-child){margin-top:16px}
+.rval{display:grid;grid-template-columns:minmax(90px,max-content) 1fr;gap:6px 12px;margin:6px 0 0}.rval dt{font:700 15px/1.35 'Barlow Condensed',Barlow,system-ui,sans-serif;color:var(--mg)}.rval dd{margin:0;font-size:14.5px;line-height:1.4;overflow-wrap:anywhere}
+.orig{margin-top:14px}.orig>summary{cursor:pointer;list-style:none;border:1px solid var(--cy);border-radius:10px;padding:12px 14px;color:var(--cy);background:var(--p)}.orig>summary::-webkit-details-marker{display:none}.orig>summary .tx{font-size:16px;text-align:left}.orig[open]>summary{margin-bottom:6px}
+@media (min-width:768px){.rexp p{font-size:16.5px}.rval dd{font-size:15.5px}}
 </style>
 <main>
 <header><h1>Météo-Karten</h1><button id="gear" aria-label="Einstellungen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button></header>
 <div id="hud"><div id="hT"><b>0/20</b><span>heute</span><i></i></div><div id="hS"><b>0</b><span>Serie in Tagen</span></div><div id="hG"><b>0 %</b><span>Karten gelernt</span></div></div>
-<nav class="seg" id="m"><button data-m="learn" class="on">Lernen</button><button data-m="quiz">Quiz</button><button data-m="train">Training</button><button data-m="list">Liste</button><button data-m="stat">Statistik</button></nav>
+<nav class="seg" id="m"><button data-m="learn" class="on">Lernen</button><button data-m="train">Training</button><button data-m="list">Liste</button><button data-m="stat">Statistik</button></nav>
 <div id="decks"><nav class="seg" id="tp"></nav><nav id="d"></nav><div id="tape"><div id="bar"></div></div></div>
 
 <section id="learn"><p class="n" id="ln"></p><button id="c" class="card"></button>
-<button id="det" class="wide dtl" hidden><span class="tx">Full rule text<small>Ganzer Regeltext</small></span></button>
+<button id="det" class="wide dtl" hidden><span class="tx">Details<small>Erklärung mit allen Werten · Originaltext</small></span></button>
 <div class="two"><button class="no" id="no">← Nochmal</button><button class="ok" id="ok">Kann ich ↑ →</button></div>
 <nav class="row"><button id="s">Mischen</button><button id="r">Bedeutung zuerst</button><button id="z">Kategorie zurücksetzen</button></nav></section>
-
-<section id="quiz" hidden><nav class="seg" id="qm"><button data-q="0" class="on">Symbol → Bedeutung</button><button data-q="1">Bedeutung → Symbol</button></nav><div id="qz"></div></section>
 
 <section id="train" hidden><nav class="seg" id="sub"><button data-t="metar" class="on">METAR</button><button data-t="taf">TAF</button><button data-t="vfr">VFR</button><button data-t="lq">Quiz</button><button data-t="ov">Übersicht</button><button data-t="err">Fehler</button></nav><div id="tr"></div></section>
 
@@ -198,7 +200,7 @@ b.rule small{font:600 13px/1.2 system-ui,sans-serif;letter-spacing:.06em;color:v
 <h2>Darstellung</h2><nav class="seg" id="th"><button data-th="auto">Automatisch</button><button data-th="light">Hell</button><button data-th="dark">Dunkel</button></nav>
 <h2>Tagesziel</h2><nav class="seg" id="gl"><button data-g="10">10</button><button data-g="20">20</button><button data-g="30">30</button><button data-g="50">50</button></nav>
 <div class="box"><p>Jede bewertete Karte, Quiz-Antwort und Trainingsaufgabe zählt. Die Serie wächst an jedem Tag, an dem du dein Ziel erreichst.</p></div>
-<h2>Regeltexte Part-NCO / Part-CAT</h2><div class="box"><p id="rst">Offizieller Text von der EASA (Easy Access Rules for Air Operations). Er wird jede Woche automatisch auf eine neue Fassung geprüft.</p></div>
+<h2>Regeltexte Part-NCO, Part-CAT, SERA</h2><div class="box"><p id="rst">Offizieller Text von der EASA (Easy Access Rules for Air Operations). Er wird jede Woche automatisch auf eine neue Fassung geprüft.</p></div>
 <h2>Lernstand sichern</h2>
 <div class="box"><p>Dein Fortschritt liegt nur in diesem Browser. Speichere ihn als Datei oder kopiere den Code, um ihn auf ein anderes Gerät zu übertragen.</p>
 <div class="row"><button id="exF">Als Datei speichern</button><button id="exC">Code kopieren</button></div></div>
@@ -212,7 +214,7 @@ b.rule small{font:600 13px/1.2 system-ui,sans-serif;letter-spacing:.06em;color:v
 </main>
 <div id="rd" hidden role="dialog" aria-modal="true" aria-labelledby="rdh"><div class="rdi"><header class="rdt"><h2 id="rdh"></h2><button id="rdx">Schließen</button></header><div id="rdb"></div></div></div>
 <div id="toast" role="status"></div>
-<script src="cards.js"></script>
+<script src="cards.js"></script><script src="explain.js"></script>
 <script src="app.js"></script>
 <script>/* Neue Version sofort laden: wenn ein neuer Offline-Speicher übernimmt, Seite einmal neu laden */
 if("serviceWorker" in navigator){const had=!!navigator.serviceWorker.controller;let done=0;

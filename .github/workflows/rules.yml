@@ -1,4 +1,4 @@
-# Prüft jede Woche, ob die EASA eine neue Fassung der Regeln (Part-NCO / Part-CAT) veröffentlicht hat.
+# Prüft jede Woche, ob die EASA eine neue Fassung der Regeln (Part-NCO, Part-CAT, SERA) veröffentlicht hat.
 # Wenn ja: data/rules.json neu bauen, geänderte Regeln markieren, Seite neu veröffentlichen
 # und ein Issue mit der Liste der geänderten Regeln anlegen (Karten-Zusammenfassungen prüfen).
 name: Regeltexte aktualisieren
@@ -45,7 +45,7 @@ jobs:
           {
             echo "Die EASA hat eine neue Fassung veröffentlicht. Der Originaltext in der App ist schon aktuell."
             echo
-            echo "Bitte die Zusammenfassungen dieser Karten mit dem neuen Text vergleichen:"
+            echo "Bitte die Karten und die deutschen Erklärungen (explain.js) zu diesen Regeln mit dem neuen Text vergleichen:"
             echo
             cat "$RUNNER_TEMP/rules-changed.txt"
           } > body.md
