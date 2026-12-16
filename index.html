@@ -137,8 +137,8 @@ main>header,#hud,#m{grid-column:1/-1}
 #hud{margin:14px 0}#hud div{padding:8px 14px}#hud b{font-size:30px}
 #m{margin-bottom:16px}#m button{padding:12px 4px;font-size:16px}
 #decks{grid-column:1;align-self:start;position:sticky;top:16px}
-#learn,#quiz,#train,#list,#stat,#set{grid-column:2;min-width:0}
-main:has(#decks[hidden]) #train,main:has(#decks[hidden]) #stat,main:has(#decks[hidden]) #set{grid-column:1/-1}
+#learn,#quiz,#train,#prep,#list,#stat,#set{grid-column:2;min-width:0}
+main:has(#decks[hidden]) #train,main:has(#decks[hidden]) #prep,main:has(#decks[hidden]) #stat,main:has(#decks[hidden]) #set{grid-column:1/-1}
 .ov{grid-template-columns:repeat(3,minmax(0,1fr))}#stat{max-width:900px;width:100%;justify-self:center}
 #d{flex-direction:column;overflow:visible;padding:0;gap:6px}
 #d button{display:flex;justify-content:space-between;align-items:center;text-align:left;white-space:normal;padding:11px 14px;font-size:15px}
@@ -182,11 +182,36 @@ b.rule small{font:600 13px/1.2 system-ui,sans-serif;letter-spacing:.06em;color:v
 .orig{margin-top:14px}.orig>summary{cursor:pointer;list-style:none;border:1px solid var(--cy);border-radius:10px;padding:12px 14px;color:var(--cy);background:var(--p)}.orig>summary::-webkit-details-marker{display:none}.orig>summary .tx{font-size:16px;text-align:left}.orig[open]>summary{margin-bottom:6px}
 @media (min-width:768px){.rexp p{font-size:16.5px}.rval dd{font-size:15.5px}}
 #rd .rnat h3{margin:0 0 4px;font-size:15px;color:var(--cy)}.rnat .nc{border-top:1px solid var(--line);padding-top:10px;margin-top:10px}.rnat h4{margin:0 0 4px;font-size:16px;color:var(--ink);display:flex;align-items:center;gap:8px}.ncc{font:700 12px/1 'Barlow Condensed',Barlow,system-ui,sans-serif;color:var(--bg);background:var(--mg);border-radius:5px;padding:3px 6px}#rd .rnat p{line-height:1.55;font-size:15px;margin:6px 0;color:var(--ink)}#rd .rnat p.none,#rd .rnat .same p:first-child{color:var(--gr)}.rnat .ne+.ne{margin-top:12px}.rnat a{color:var(--cy)}
+/* Flugvorbereitung */
+#psub{margin-bottom:10px}#psub button{padding:8px 4px;line-height:1.15}#psub small{font-size:11px;margin-top:2px}
+.pslots{display:grid;gap:8px}.pslot{display:flex;gap:8px;align-items:stretch}
+.prole{flex:0 0 96px;align-self:center;font:700 16px/1.1 'Barlow Condensed',Barlow,system-ui,sans-serif;color:var(--mg)}.prole small{font:400 12px Barlow,system-ui,sans-serif;margin-top:2px}
+.pap{flex:1;min-width:0;text-align:left;padding:12px;font-size:16px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pap b{color:var(--cy);font-family:ui-monospace,Menlo,monospace;margin-left:4px}.pap.on{border-color:var(--cy)}
+.px{flex:none;color:var(--mut);padding:10px 14px}.ppick{background:var(--p);border:1px solid var(--cy);border-radius:10px;padding:10px;margin:0}.ppick input,.ppick select{font-size:16px}
+.prow{display:flex;gap:10px;align-items:center;justify-content:space-between;margin-top:12px}.prow .n{display:block}.prow .n small{font-size:12px}#prf{flex:none;color:var(--cy);border-color:var(--cy);line-height:1.15}#prf small{font-size:11px;margin-top:2px}
+.pgh{margin:0 0 6px;font-weight:600;font-size:15px}.pgh small{font-size:12px}.pgl td:first-child b{font:700 14px ui-monospace,Menlo,monospace;color:var(--cy)}.pgl td:first-child small{font-size:11px;margin-top:1px}
+.pgl .vc,.pvfr .vc{position:relative;display:inline-flex;align-items:center;justify-content:center}.pn{position:absolute;top:-2px;right:1px;font-style:normal;font-size:10px;color:var(--pu)}
+.pcard h3{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;margin:0 0 8px;font-size:18px}.prl{flex-basis:100%;font:700 14px/1 'Barlow Condensed',Barlow,system-ui,sans-serif;color:var(--mg);letter-spacing:.04em;text-transform:uppercase}.prl small{display:inline;font-size:12px;text-transform:none;letter-spacing:0}
+.pnm{color:var(--ink)}.pnm b{color:var(--cy);font-family:ui-monospace,Menlo,monospace}
+.psh{margin:12px 0 4px!important;font-weight:700;color:var(--cy)!important;font-size:14px!important;display:flex;flex-wrap:wrap;gap:2px 8px;align-items:baseline}.psh small{display:inline;font-weight:400;font-size:12px;margin:0}
+.praw{font:600 15px/1.35 ui-monospace,Menlo,Consolas,monospace;background:var(--p2);border-radius:8px;padding:8px 10px;overflow-wrap:anywhere}
+.pvfr{margin-top:8px}.pvfr .vr small{font-size:12px;margin-top:1px}.pcard .rw{margin-top:10px;padding:10px;background:var(--p2)}
+.psun table,.pft{margin-top:4px}.psun td:first-child{font-size:16px}.psun td small,.pft td small{font-size:12px}.pnight,.pday{margin-left:auto;font:700 12px/1 'Barlow Condensed',system-ui,sans-serif;border:1px solid currentColor;border-radius:999px;padding:3px 8px}.pnight{color:var(--pu)}.pday{color:var(--am)}
+.plinks{display:flex;flex-wrap:wrap;gap:6px}.plinks .lnk{line-height:1.15}.plinks .lnk small{font-size:11px;margin-top:2px;font-weight:400}.pcp{font-family:inherit}
+.pcal h3{margin:0 0 8px;font-size:19px;color:var(--cy)}.pcal h3 small{display:inline;font-size:13px;margin-left:6px}.pfill{width:100%;text-align:left;margin-bottom:8px}.pfill small{font-size:12px;font-weight:400;margin-top:2px}
+.pgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.pin{display:flex;flex-direction:column;gap:4px;font-weight:600;font-size:14px}.pin small{font-size:11.5px;margin-top:1px}.pin select{font-size:15px;width:100%;margin-bottom:8px}
+.pin .piu{margin-top:auto}.piu{display:flex;align-items:center;border:1px solid var(--line);border-radius:6px;background:var(--p2);min-width:0}.piu input{flex:1;min-width:0;width:100%;border:0;background:none;font:600 18px ui-monospace,Menlo,monospace;padding:9px 8px}.piu i{font-style:normal;color:var(--mut);font-size:13px;padding-right:8px;white-space:nowrap}
+.prws{margin-top:8px}.prws button{padding:6px 10px;font-size:14px}
+.pouts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}.pout{background:var(--p2);border-radius:8px;padding:8px 10px;display:flex;flex-direction:column;gap:2px;color:var(--ink)}.pout span{font-size:13px;font-weight:600}.pout small{font-size:11.5px;margin-top:1px}.pout b{font:700 24px/1.1 'Barlow Condensed',system-ui,sans-serif}.pout.v-ok b{color:var(--gr)}.pout.v-no b{color:var(--rd)}.pout.v-sv b{color:var(--am)}.pout.big b{font-size:30px;color:var(--cy)}.pout.big.v-sv b{color:var(--am)}
+.pft .ptot td{font-weight:700;color:var(--gr)}.pft .ptot td:first-child{color:var(--gr)}
+.pcv{display:grid;grid-template-columns:1fr auto 1fr;gap:6px 8px;align-items:center;margin:8px 0}.pcl{grid-column:1/-1;font-size:13px;font-weight:600;color:var(--mut);margin-bottom:-4px}.peq{color:var(--mut);font-weight:700}
+.pcal .hint{margin:10px 0 0}.pcal .hint small{font-size:11.5px}
+@media (min-width:768px) and (min-height:600px){#pr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 18px;align-items:start}#pr>.pslots,#pr>.prow,#pr>.pgl,#pr>.ask,#pr>p.hint{grid-column:1/-1}.pslots{grid-template-columns:repeat(3,minmax(0,1fr))}.pslot{flex-wrap:wrap}.prole{flex-basis:100%}.ppick{grid-column:1/-1;grid-row:2}}
 </style>
 <main>
 <header><h1>Flugausbildung</h1><button id="gear" aria-label="Einstellungen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button></header>
 <div id="hud"><div id="hT"><b>0/20</b><span>heute</span><i></i></div><div id="hS"><b>0</b><span>Serie in Tagen</span></div><div id="hG"><b>0 %</b><span>Karten gelernt</span></div></div>
-<nav class="seg" id="m"><button data-m="learn" class="on">Lernen</button><button data-m="train">Training</button><button data-m="list">Liste</button><button data-m="stat">Statistik</button></nav>
+<nav class="seg" id="m"><button data-m="learn" class="on">Lernen</button><button data-m="train">Training</button><button data-m="prep">Flug</button><button data-m="list">Liste</button><button data-m="stat">Statistik</button></nav>
 <div id="decks"><nav class="seg" id="tp"></nav><nav id="d"></nav><div id="tape"><div id="bar"></div></div></div>
 
 <section id="learn"><p class="n" id="ln"></p><button id="c" class="card"></button>
@@ -195,6 +220,8 @@ b.rule small{font:600 13px/1.2 system-ui,sans-serif;letter-spacing:.06em;color:v
 <nav class="row"><button id="s">Mischen</button><button id="r">Bedeutung zuerst</button><button id="z">Kategorie zurücksetzen</button></nav></section>
 
 <section id="train" hidden><nav class="seg" id="sub"><button data-t="metar" class="on">METAR</button><button data-t="taf">TAF</button><button data-t="vfr">VFR</button><button data-t="lq">Quiz</button><button data-t="ov">Übersicht</button><button data-t="err">Fehler</button></nav><div id="tr"></div></section>
+
+<section id="prep" hidden><nav class="seg" id="psub"><button data-p="route" class="on">Route<small>Streckenwetter</small></button><button data-p="calc">Calculators<small>Rechner</small></button></nav><div id="pr"></div></section>
 
 <section id="list" hidden><input type="search" id="f" placeholder="Symbol oder Abkürzung suchen"><div id="l"></div></section>
 
@@ -219,7 +246,7 @@ b.rule small{font:600 13px/1.2 system-ui,sans-serif;letter-spacing:.06em;color:v
 <div id="rd" hidden role="dialog" aria-modal="true" aria-labelledby="rdh"><div class="rdi"><header class="rdt"><h2 id="rdh"></h2><button id="rdx">Schließen</button></header><div id="rdb"></div></div></div>
 <div id="toast" role="status"></div>
 <script src="cards.js"></script><script src="explain.js"></script><script src="national.js"></script>
-<script src="app.js"></script>
+<script src="app.js"></script><script src="prep.js"></script>
 <script>/* Neue Version sofort laden: wenn ein neuer Offline-Speicher übernimmt, Seite einmal neu laden */
 if("serviceWorker" in navigator){const had=!!navigator.serviceWorker.controller;let done=0;
 navigator.serviceWorker.addEventListener("controllerchange",()=>{if(had&&!done){done=1;location.reload()}});
