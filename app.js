@@ -50,9 +50,9 @@ $("d").onclick=v=>{const b=v.target.closest("button");if(!b||b.disabled)return;d
 const seg=(el,attr,val)=>[...el.children].forEach(b=>b.classList.toggle("on",b.dataset[attr]==String(val)));
 $("m").onclick=v=>{const b=v.target.closest("button");if(!b)return;mode=b.dataset.m;go()};
 $("gear").onclick=()=>{mode=mode=="set"?"learn":"set";go()};$("back").onclick=()=>{mode="learn";go()};
-function go(){seg($("m"),"m",mode);["learn","train","list","stat","set"].forEach(s=>$(s).hidden=s!=mode);
+function go(){seg($("m"),"m",mode);["learn","train","prep","list","stat","set"].forEach(s=>$(s).hidden=s!=mode);
 $("decks").hidden=!["learn","list"].includes(mode);
-if(mode=="learn")build();if(mode=="list")list();if(mode=="train")train(1);if(mode=="set")settings();if(mode=="stat")stats();hud();scrollTo(0,0)}
+if(mode=="learn")build();if(mode=="list")list();if(mode=="train")train(1);if(mode=="set")settings();if(mode=="stat")stats();if(mode=="prep")prep();hud();scrollTo(0,0)}
 /* ===== Lernen ===== */
 function build(){Q=shuf(mine().filter(c=>lv(c)<3)).sort((a,b)=>lv(a)-lv(b));flip=0;show()}
 function show(turn){const c=Q[0],e=$("c");$("ln").innerHTML=c?`<span>${esc(c[0])}</span><span>noch ${Q.length} im Stapel</span>`:"";
