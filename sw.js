@@ -1,4 +1,4 @@
-/* Offline-Speicher: App-Dateien aus dem Speicher, Wetterdaten immer frisch aus dem Netz
+/* Offline-Speicher: App-Seite und Code immer zuerst frisch aus dem Netz (offline aus dem Speicher), Bilder aus dem Speicher
    V wird beim Deploy automatisch auf den Commit gesetzt (.github/workflows/pages.yml), nicht von Hand ändern */
 const V="meteo-dev",F=["./","index.html","app.js","cards.js","manifest.json","icon-180.png","icon-192.png","icon-512.png",
 "img/01-rain.png",
@@ -74,8 +74,13 @@ const V="meteo-dev",F=["./","index.html","app.js","cards.js","manifest.json","ic
 "img/71-radar-precipitation-below-115-mm.png",
 "img/72-radar-precipitation-above-115-mm.png",
 "img/73-radar-precipitation-no-data-avai.png"];
-self.addEventListener("install",e=>e.waitUntil(caches.open(V).then(c=>c.addAll(F)).then(()=>self.skipWaiting())));
-self.addEventListener("activate",e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==V).map(x=>caches.delete(x)))).then(()=>clients.claim())));
-self.addEventListener("fetch",e=>{const u=new URL(e.request.url);
-if(u.pathname.includes("/data/"))return e.respondWith(fetch(e.request).then(r=>{const c=r.clone();caches.open(V).then(x=>x.put(e.request,c));return r}).catch(()=>caches.match(e.request)));
-e.respondWith(caches.open(V).then(c=>c.match(e.request)).then(r=>r||fetch(e.request)))});
+// cache:"reload" umgeht den Browser-Zwischenspeicher, damit nie eine alte app.js im neuen Speicher landet
+self.addEventListener("install",e=>e.waitUntil(caches.open(V).then(c=>c.addAll(F.map(u=>new Request(u,{cache:"reload"})))).then(()=>self.skipWaiting())));
+// Nach einem Update alte Speicher löschen und offene Fenster (auch eine alte App-Version) einmal neu laden
+self.addEventListener("activate",e=>e.waitUntil(caches.keys().then(async k=>{const old=k.filter(x=>x!==V);await Promise.all(old.map(x=>caches.delete(x)));await clients.claim();
+if(old.length)clients.matchAll({type:"window"}).then(ws=>ws.forEach(w=>w.navigate(w.url).catch(()=>{})))})));  // nicht abwarten, sonst blockiert das Neuladen
+const fresh=(req,key)=>fetch(req.mode=="navigate"?req.url:req,{cache:"no-cache"}).then(r=>{if(r.ok){const c=r.clone();caches.open(V).then(x=>x.put(key||req,c))}return r})
+.catch(()=>caches.open(V).then(c=>c.match(key||req,{ignoreSearch:true}).then(r=>r||(req.mode=="navigate"?c.match("./"):undefined))));
+self.addEventListener("fetch",e=>{const q=e.request,u=new URL(q.url);if(q.method!="GET"||u.origin!=location.origin)return;
+if(q.mode=="navigate"||/\.(html|js|json)$/.test(u.pathname)||u.pathname.endsWith("/"))return e.respondWith(fresh(q));
+e.respondWith(caches.open(V).then(c=>c.match(q)).then(r=>r||fetch(q)))});
