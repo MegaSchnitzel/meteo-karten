@@ -76,7 +76,7 @@ $("l").innerHTML=A.length?A.map(c=>`<div>${face(c)}${txt(c)}${lv(c)>0?'<span cla
 $("f").oninput=list;
 /* ===== Training ===== */
 $("sub").onclick=v=>{const b=v.target.closest("button");if(!b)return;tmode=b.dataset.t;train()};
-function train(){seg($("sub"),"t",tmode);MNOTE="";coded(KIND()=="TAF"?taf():metar())}
+function train(){seg($("sub"),"t",tmode);MNOTE="";MSRC="";if(WXD)return realWx();M=null;noWx()}
 /* Bausteine für METAR und TAF */
 const AP_DE=[["EDDF", "Frankfurt", ["25R", "25C", "07L"]], ["EDDM", "München", ["26R", "26L", "08L"]], ["EDDB", "Berlin Brandenburg", ["25R", "25L", "07L"]], ["EDDH", "Hamburg", ["23", "05", "33"]], ["EDDL", "Düsseldorf", ["23R", "23L", "05R"]], ["EDDK", "Köln/Bonn", ["14L", "32R", "24"]], ["EDDS", "Stuttgart", ["25", "07"]], ["EDDN", "Nürnberg", ["28", "10"]], ["EDDP", "Leipzig/Halle", ["26R", "26L", "08L"]], ["EDDV", "Hannover", ["27R", "27L", "09L"]], ["EDDW", "Bremen", ["27", "09"]], ["EDDC", "Dresden", ["22", "04"]], ["EDDE", "Erfurt-Weimar", ["28", "10"]], ["EDDG", "Münster/Osnabrück", ["25", "07"]], ["EDLW", "Dortmund", ["24", "06"]], ["EDDR", "Saarbrücken", ["27", "09"]], ["EDNY", "Friedrichshafen", ["24", "06"]], ["EDFH", "Frankfurt-Hahn", ["21", "03"]]],AP_FR=[["LFPG", "Paris-Charles de Gaulle", ["26L", "27R", "09L"]], ["LFPO", "Paris-Orly", ["24", "06"]], ["LFPB", "Paris-Le Bourget", ["27", "07"]], ["LFOB", "Beauvais", ["30", "12"]], ["LFMN", "Nice", ["04L", "22R"]], ["LFLL", "Lyon", ["35R", "17L"]], ["LFML", "Marseille", ["31R", "13L"]], ["LFBO", "Toulouse", ["32L", "14R"]], ["LFSB", "Basel-Mulhouse", ["15", "33"]], ["LFBD", "Bordeaux", ["23", "05"]], ["LFRS", "Nantes", ["21", "03"]], ["LFMT", "Montpellier", ["30R", "12L"]], ["LFQQ", "Lille", ["26", "08"]], ["LFST", "Strasbourg", ["23", "05"]], ["LFRB", "Brest", ["25", "07"]], ["LFRN", "Rennes", ["28", "10"]], ["LFBZ", "Biarritz", ["27", "09"]], ["LFBP", "Pau", ["31", "13"]], ["LFMP", "Perpignan", ["33", "15"]], ["LFLC", "Clermont-Ferrand", ["26", "08"]], ["LFKJ", "Ajaccio", ["02", "20"]], ["LFKB", "Bastia", ["34", "16"]]],AP=[...AP_FR,...AP_DE];let APT=S("apt","");const apt=()=>AP.find(a=>a[0]==APT)||pick(AP_FR);
 const g=(code,en,de)=>({g:code,en,de}),ft=h=>[(h*100).toLocaleString("en-US")+" ft",h*100+" ft"],temp=n=>n<0?"M"+pad(-n,2):pad(n,2),deg=n=>(n<0?"−":"")+Math.abs(n)+" °C";
@@ -88,67 +88,8 @@ const WX={"-RA":["Light rain","Leichter Regen"],"RA":["Moderate rain","Mäßiger
 "BR":["Mist (visibility 1,000–5,000 m)","Feuchter Dunst (Sicht 1000–5000 m)"],"HZ":["Haze","Trockener Dunst"],"-SN":["Light snow","Leichter Schneefall"],"SN":["Moderate snow","Mäßiger Schneefall"],
 "-RASN":["Light rain and snow","Leichter Schneeregen"],"NSW":["No significant weather","Kein signifikantes Wetter"]};
 const AMT={FEW:["Few (1–2 oktas)","Wenige (1–2 Achtel)"],SCT:["Scattered (3–4 oktas)","Aufgelockert (3–4 Achtel)"],BKN:["Broken (5–7 oktas)","Durchbrochen (5–7 Achtel)"],OVC:["Overcast (8 oktas)","Bedeckt (8 Achtel)"]};
-function windG(min,max,gp,novar){let s=R(min,max);if(s==0)return[g("00000KT","Calm","Windstille")];
-if(s<=3&&Math.random()<.5)return[g(`VRB${pad(s,2)}KT`,`Variable direction, ${s} kt`,`Wechselnde Richtung, ${s} kt`)];
-const d=R(1,36)*10,G=Math.random()<gp?s+R(10,18):0,out=[g(`${pad(d,3)}${pad(s,2)}${G?"G"+pad(G,2):""}KT`,`From ${pad(d,3)}° at ${s} kt${G?`, gusts ${G} kt`:""}`,`Aus ${pad(d,3)}° mit ${s} kt${G?`, Böen ${G} kt`:""}`)];
-if(!novar&&s>=4&&Math.random()<.18){const a=(d-R(3,5)*10+360)%360||360,b=(d+R(3,5)*10)%360||360;out.push(g(`${pad(a,3)}V${pad(b,3)}`,`Direction varying between ${pad(a,3)}° and ${pad(b,3)}°`,`Richtung schwankt zwischen ${pad(a,3)}° und ${pad(b,3)}°`))}return out}
-function visG(v){if(v>=9999)return g("9999","Visibility 10 km or more","Sicht 10 km oder mehr");return g(pad(v,4),`Visibility ${v.toLocaleString("en-US")} m`,`Sicht ${v} m`)}
-const vis=(a,b)=>{const v=R(a,b);return v<800?Math.round(v/50)*50:v<5000?Math.round(v/100)*100:Math.min(9000,Math.round(v/1000)*1000)};
-function wxG(c){return g(c,...WX[c])}
-function cloudG(a,h,t){const[e,d]=ft(h),te=t=="CB"?" cumulonimbus":t=="TCU"?" towering cumulus":"",td=t=="CB"?" Cumulonimbus":t=="TCU"?" Towering Cumulus":"";
-return g(`${a}${pad(h,3)}${t||""}`,`${AMT[a][0]}${te}, base ${e} above the aerodrome`,`${AMT[a][1]}${td}, Untergrenze ${d} über Platz`)}
-function clouds(list){let last=0;return list.sort((x,y)=>x[1]-y[1]).filter(x=>{const okk=x[1]>last;last=x[1];return okk}).map(x=>cloudG(...x))}
 const CAVOK=g("CAVOK","Ceiling and visibility OK: visibility 10 km or more, no cloud below 5,000 ft or sector altitude, no CB/TCU, no significant weather","Sicht 10 km oder mehr, keine Wolken unter 5000 ft bzw. Sektormindesthöhe, kein CB/TCU, kein signifikantes Wetter");
 const NSC=g("NSC","No significant cloud","Keine signifikanten Wolken");
-/* Wetterlagen: liefern Wind, Sicht, Wetter, Wolken, Temperatur, Trend */
-const SCN=[
-()=>{const T=R(12,30),cav=Math.random()<.5;return{w:windG(3,14,.1),cav,v:9999,wx:Math.random()<.15?["HZ"]:[],cl:cav?[]:[["FEW",R(25,50)],...(Math.random()<.5?[["SCT",R(40,80)]]:[])],T,Td:T-R(5,14),tr:"NOSIG",nice:1}},
-()=>{const T=R(5,17);return{w:windG(8,22,.35),v:vis(4000,9999),wx:[pick(["-RA","RA","-DZ"])],cl:[["BKN",R(8,20)],["OVC",R(30,70)]],T,Td:T-R(1,3),tr:Math.random()<.5?"NOSIG":["TEMPO",pick(["+RA","3000"])]}},
-()=>{const T=R(20,31);return{w:windG(8,18,.6),v:vis(5000,9999),wx:[pick(["TSRA","+TSRA","+SHRA","VCTS","-SHRA"])],cl:[["FEW",R(20,40),"CB"],["SCT",R(40,60)],["BKN",R(80,120)]],T,Td:T-R(3,8),tr:["TEMPO",pick(["TSRA","+SHRA"])]}},
-()=>{const T=R(1,9),v=vis(100,700);return{w:windG(0,4,0),v,rvr:1,wx:["FG"],cl:Math.random()<.5?[["VV",R(1,2)]]:[["OVC",R(1,3)]],T,Td:T-R(0,1),tr:["BECMG","3000","BR"]}},
-()=>{const T=R(-4,0),v=vis(150,800);return{w:windG(0,3,0),v,rvr:1,wx:["FZFG"],cl:[["VV",R(1,2)]],T,Td:T-R(0,1),tr:"NOSIG"}},
-()=>{const T=R(4,12);return{w:windG(2,8,0),v:vis(1500,4500),wx:["BR"],cl:[["BKN",R(3,7)],["OVC",R(10,25)]],T,Td:T-R(0,2),tr:Math.random()<.5?"NOSIG":["BECMG","9999","NSW"]}},
-()=>{const T=R(-5,1);return{w:windG(5,15,.2),v:vis(1000,5000),wx:[pick(["-SN","SN","-RASN"])],cl:[["BKN",R(6,15)],["OVC",R(20,40)]],T,Td:T-R(0,2),tr:Math.random()<.5?"NOSIG":["TEMPO","SN"]}},
-()=>{const T=R(10,24);return{w:windG(10,25,.5),v:9999,wx:Math.random()<.4?["VCSH"]:[],cl:[["SCT",R(25,40)],["BKN",R(40,60),Math.random()<.3?"TCU":""]],T,Td:T-R(4,9),tr:"NOSIG"}}];
-function wxGroups(sc){const out=[];if(sc.cav)return[CAVOK];out.push(visG(sc.v));return out}
-function cloudGroups(cl){if(!cl.length)return[NSC];if(cl[0][0]=="VV")return[g("VV"+pad(cl[0][1],3),`Sky obscured, vertical visibility ${ft(cl[0][1])[0]}`,`Himmel nicht erkennbar, Vertikalsicht ${ft(cl[0][1])[1]}`)];return clouds(cl)}
-function trendG(tr,hh,mm){if(tr=="NOSIG")return[g("NOSIG","No significant change expected in the next 2 hours","Keine wesentliche Änderung in den nächsten 2 Stunden")];
-const[ind,...rest]=tr,out=[ind=="TEMPO"?g("TEMPO","Trend: temporary fluctuations in the next 2 h (each under 1 h)","Trend: zeitweise Schwankungen in den nächsten 2 h (jeweils unter 1 h)"):g("BECMG","Trend: becoming, gradual change in the next 2 h","Trend: allmähliche Änderung in den nächsten 2 h")];
-if(ind=="BECMG"){const t=(hh*60+mm+R(1,3)*30)%1440,H=pad(t/60|0,2),M=pad(t%60,2);out.push(g(`FM${H}${M}`,`From ${H}:${M} UTC`,`Ab ${H}:${M} UTC`))}
-rest.forEach(x=>out.push(/^\d{4}$/.test(x)?visG(+x):wxG(x)));return out}
-function metar(){const[icao,name,rw]=apt(),sc=pickSc(),D=dtD(),dd=D?D.getUTCDate():R(1,28),hh=D?D.getUTCHours():R(0,23),mm=D?(D.getUTCMinutes()<30?0:30):pick([0,30]),auto=Math.random()<.2,G=[];
-G.push(g("METAR","Routine aerodrome weather report","Regelmäßige Flugplatzwettermeldung"),g(icao,`${name} aerodrome`,`Flugplatz ${name}`),
-g(`${pad(dd,2)}${pad(hh,2)}${pad(mm,2)}Z`,`Day ${dd} of the month, ${pad(hh,2)}:${pad(mm,2)} UTC`,`${dd}. des Monats, ${pad(hh,2)}:${pad(mm,2)} UTC`));
-if(auto)G.push(g("AUTO","Fully automated observation","Vollautomatische Beobachtung"));
-G.push(...sc.w,...wxGroups(sc));
-if(sc.rvr&&!sc.cav){const r=pick(rw),v=Math.max(150,Math.min(1500,Math.round((sc.v+R(-50,250))/25)*25)),t=pick(["N","U","D"]),te={N:["no change","unverändert"],U:["increasing","zunehmend"],D:["decreasing","abnehmend"]}[t];
-G.push(g(`R${r}/${pad(v,4)}${t}`,`Runway visual range runway ${r}: ${v} m, ${te[0]}`,`Pistensichtweite Piste ${r}: ${v} m, ${te[1]}`))}
-if(!sc.cav){sc.wx.forEach(x=>G.push(wxG(x)));G.push(...cloudGroups(sc.cl))}
-G.push(g(`${temp(sc.T)}/${temp(sc.Td)}`,`Temperature ${deg(sc.T)}, dew point ${deg(sc.Td)}`,`Temperatur ${deg(sc.T)}, Taupunkt ${deg(sc.Td)}`));
-const q=sc.T<5?R(1012,1036):R(998,1028);G.push(g(`Q${pad(q,4)}`,`QNH ${q} hPa`,`QNH ${q} hPa`));G.push(...trendG(sc.tr,hh,mm));return{title:"METAR",G}}
-function taf(){const[icao,name]=apt(),len=pick([24,30]),base=pickSc(),G=[],D=dtD()||new Date(Date.UTC(2026,R(0,11),R(1,28),R(0,23)));
-let I=new Date(D);I.setUTCMinutes(0);const hs=[5,11,17,23].filter(h=>h<=I.getUTCHours());if(hs.length)I.setUTCHours(hs.pop());else{I.setUTCDate(I.getUTCDate()-1);I.setUTCHours(23)}
-const dd=I.getUTCDate(),ih=I.getUTCHours();
-const at=o=>{const x=new Date(I.getTime()+(o+1)*3600000);return[x.getUTCDate(),x.getUTCHours()]},tg=o=>{const[d,h]=at(o);return pad(d,2)+pad(h,2)},
-tt=o=>{const[d,h]=at(o);return[`day ${d} ${pad(h,2)} UTC`,`${d}. ${pad(h,2)} UTC`]};
-G.push(g("TAF",`Aerodrome forecast (${len} h)`,`Flugplatzvorhersage (${len} h)`),g(icao,`${name} aerodrome`,`Flugplatz ${name}`),
-g(`${pad(dd,2)}${pad(ih,2)}00Z`,`Issued day ${dd} at ${pad(ih,2)}:00 UTC`,`Ausgegeben am ${dd}. um ${pad(ih,2)}:00 UTC`),
-g(`${tg(0)}/${tg(len)}`,`Valid from ${tt(0)[0]} to ${tt(len)[0]}`,`Gültig vom ${tt(0)[1]} bis ${tt(len)[1]}`));
-G.push(...base.w.filter(x=>!/V\d/.test(x.g)),...wxGroups(base));if(!base.cav){base.wx.forEach(x=>G.push(wxG(x)));G.push(...cloudGroups(base.cl))}
-if(len==30&&Math.random()<.6){const a=R(2,10),b=R(14,24),hi=base.T+R(2,6),lo=base.T-R(3,8),[d1,h1]=at(a),[d2,h2]=at(b);
-G.push(g(`TX${temp(hi)}/${pad(d1,2)}${pad(h1,2)}Z`,`Maximum temperature ${deg(hi)} on day ${d1} at ${pad(h1,2)} UTC`,`Höchsttemperatur ${deg(hi)} am ${d1}. um ${pad(h1,2)} UTC`),
-g(`TN${temp(lo)}/${pad(d2,2)}${pad(h2,2)}Z`,`Minimum temperature ${deg(lo)} on day ${d2} at ${pad(h2,2)} UTC`,`Tiefsttemperatur ${deg(lo)} am ${d2}. um ${pad(h2,2)} UTC`))}
-let o=R(2,6);const n=R(2,3);
-for(let i=0;i<n&&o<len-3;i++){const kind=pick(["BECMG","TEMPO","PROB30","PROB40","PROBT"]),dur=kind=="BECMG"?2:R(3,6),e=Math.min(len,o+dur),tm=g(`${tg(o)}/${tg(e)}`,`Between ${tt(o)[0]} and ${tt(e)[0]}`,`Zwischen ${tt(o)[1]} und ${tt(e)[1]}`);
-G.push({br:1});
-if(kind=="BECMG"){G.push(g("BECMG","Becoming: gradual change within this period","Allmähliche Änderung in diesem Zeitraum"),tm,...windG(3,20,.2,1))}
-else{if(kind=="PROBT")G.push(g("PROB30","30 % probability","30 % Wahrscheinlichkeit"));
-if(kind=="PROB30"||kind=="PROB40")G.push(g(kind,`${kind.slice(4)} % probability`,`${kind.slice(4)} % Wahrscheinlichkeit`));
-else G.push(g("TEMPO","Temporary fluctuations, each under 1 h and less than half the period","Zeitweise Schwankungen, jeweils unter 1 h und weniger als die halbe Zeit"));
-G.splice(G.length,0,tm);const ev=pick(base.T<=2?[["1500","SN",["OVC",R(6,10)]],["4000","-SN",["BKN",R(8,15)]],["0300","FZFG",["VV",1]],["2000","BR",["OVC",R(3,6)]]]:base.T>=18?[["5000","TSRA",["SCT",R(25,40),"CB"]],["3000","SHRA",["BKN",R(15,25),"TCU"]],["4000","-RA",["BKN",R(10,15)]]]:[["4000","-RA",["BKN",R(10,15)]],["3000","SHRA",["BKN",R(15,25),"TCU"]],["0300","FG",["VV",1]],["2000","BR",["OVC",R(3,6)]]]);
-G.push(visG(+ev[0]),wxG(ev[1]),...cloudGroups([ev[2]]))}o=e+R(1,5)}
-return{title:"TAF",G}}
-const pickSc=()=>pick(SCN)();
 /* Eingefügte METAR und TAF entschlüsseln */
 const DESC={MI:["shallow","flacher"],BC:["patches of","Schwaden:"],PR:["partial","teilweise"],DR:["low drifting","niedrig treibender"],BL:["blowing","hoch treibender"],SH:["showers of","Schauer mit"],TS:["thunderstorm with","Gewitter mit"],FZ:["freezing","gefrierender"]};
 const PH={DZ:["drizzle","Sprühregen"],RA:["rain","Regen"],SN:["snow","Schnee"],SG:["snow grains","Schneegriesel"],PL:["ice pellets","Eiskörner"],GR:["hail","Hagel"],GS:["small hail","Graupel"],UP:["unknown precipitation","unbekannter Niederschlag"],IC:["ice crystals","Eiskristalle"],
@@ -224,30 +165,29 @@ if(t=="NSW"){add(t,...WX.NSW);continue}
 const w=wxDecode(t);if(w){add(t,...w);continue}
 add(t,"Group not decoded automatically, check it yourself","Gruppe nicht automatisch entschlüsselt, selbst prüfen")}
 return{title:kind,G}}
-/* Steuerung: Flughafen, Datum, eigene Meldung */
-let DT=S("dt",""),MNOTE="",PASTE=0;const dtD=()=>DT?new Date(DT+":00Z"):null,KIND=()=>tmode=="taf"?"TAF":"METAR";
+/* Steuerung: Flughafen, eigene Meldung */
+let MNOTE="",MSRC="",PASTE=0;try{localStorage.removeItem("dt")}catch(e){}const KIND=()=>tmode=="taf"?"TAF":"METAR";
 const aptSel=()=>`<select id="apt" aria-label="Flughafen" style="width:100%;margin-top:10px"><option value="">Zufälliger Flughafen</option><optgroup label="Deutschland">${AP_DE.map(a=>`<option value="${a[0]}" ${a[0]==APT?"selected":""}>${a[1]} (${a[0]})</option>`).join("")}</optgroup><optgroup label="Frankreich">${AP_FR.map(a=>`<option value="${a[0]}" ${a[0]==APT?"selected":""}>${a[1]} (${a[0]})</option>`).join("")}</optgroup></select>`;
-const dtSel=()=>`<label class="hint" for="dt" style="display:block;margin-top:10px">Datum und Uhrzeit (UTC), leer für zufällige Zeit</label><div class="inp" style="margin-top:4px"><input type="datetime-local" id="dt" value="${DT}" style="font-size:16px;text-align:left"><button id="dtnow">${DT?"Löschen":"Jetzt"}</button></div>`;
 const pasteBox=()=>{const k=KIND(),url=`https://aviationweather.gov/data/${k.toLowerCase()}/${APT?"?ids="+APT:""}`;
 return`<details class="box" id="pbx" ${PASTE?"open":""}><summary>Eigene ${k} einfügen</summary><p class="hint" style="margin:10px 0">Kostenlos holen, kopieren und hier einfügen:</p><a class="lnk" href="${url}" target="_blank" rel="noopener">aviationweather.gov${APT?" · "+APT:""}</a>
 <textarea id="pm" placeholder="${k=="TAF"?"TAF ":""}${APT||"EDDF"} 161100Z ${k=="TAF"?"1612/1718 24010KT 9999 BKN030 TEMPO 1614/1618 SHRA":"24009KT 9999 -RA BKN012 07/05 Q1009 NOSIG"}" style="font-size:16px;margin-top:10px"></textarea><p class="hint" id="pe" style="margin:6px 0 0"></p><button class="wide" id="pg">Entschlüsseln</button></details>`};
-const ctl=()=>aptSel()+dtSel()+pasteBox();
+const ctl=()=>aptSel()+pasteBox();
 function obsDate(raw){const m=raw.match(/\b(\d{2})(\d{2})(\d{2})Z\b/);if(!m)return null;const n=new Date();
 let o=new Date(Date.UTC(n.getUTCFullYear(),n.getUTCMonth(),+m[1],+m[2],+m[3]));if(o-n>86400000)o=new Date(Date.UTC(n.getUTCFullYear(),n.getUTCMonth()-1,+m[1],+m[2],+m[3]));return o}
 const ago=o=>{const a=Math.round((Date.now()-o)/60000);return a<0||a>4320?"":` · vor ${a<120?a+" min":Math.round(a/60)+" h"}`};
 /* Echte Wetterdaten aus data/wx.json (von GitHub automatisch alle 30 min aktualisiert) */
-let WXD=null;
-async function loadWx(){if(!/^https?:/.test(location.protocol)||(window.claude&&window.claude.use))return;
-try{const r=await fetch("data/wx.json",{cache:"no-store"});if(!r.ok)return;const j=await r.json();if(j&&j.metar&&Object.keys(j.metar).length){WXD=j;if(mode=="train"&&M)drawCoded()}}catch(e){}}
-function realWx(){const k=KIND(),D=dtD();let ic=APT;
-if(k=="METAR"){const has=i=>(WXD.metar[i]||[]).length;
-if(!ic){const all=AP.map(a=>a[0]).filter(has),wet=all.filter(i=>/\s(-|\+|VC)?(TS|SH|RA|SN|DZ|FG|BR|FZ)/.test(WXD.metar[i][0]));ic=pick(wet.length&&Math.random()<.7?wet:all)}
-const L=WXD.metar[ic]||[];let raw=L[0];if(D){raw=L.find(x=>{const o=obsDate(x);return o&&o<=D})}
-if(!raw)return toast(D?"Für diesen Zeitpunkt gibt es keine echte Meldung. Die Daten reichen etwa 2 Tage zurück.":"Für diesen Flughafen gibt es gerade keine Meldung.");
-const nm=(AP.find(a=>a[0]==ic)||[0,ic])[1];MNOTE=`Echte METAR · ${esc(nm)}${ago(obsDate(raw))}`;return coded(parseMetar(raw,nm,"METAR"))}
-if(!ic){const all=AP.map(a=>a[0]).filter(i=>WXD.taf&&WXD.taf[i]);ic=pick(all)}
-const raw=WXD.taf&&WXD.taf[ic];if(!raw)return toast("Für diesen Flughafen gibt es gerade keine TAF.");
-const nm=(AP.find(a=>a[0]==ic)||[0,ic])[1];MNOTE=`Echte TAF · ${esc(nm)}${ago(obsDate(raw))}${D?" · aktuellste TAF, Datum gilt nur für Übungsmeldungen":""}`;coded(parseMetar(raw,nm,"TAF"))}
+let WXD=null,WXLOAD=1;
+async function loadWx(){try{if(!/^https?:/.test(location.protocol)||(window.claude&&window.claude.use))return;
+const r=await fetch("data/wx.json",{cache:"no-store"});if(!r.ok)return;const j=await r.json();if(j&&j.metar&&Object.keys(j.metar).length)WXD=j}catch(e){}
+finally{WXLOAD=0;if(mode=="train"&&!M)train()}}
+function noWx(msg){$("tr").innerHTML=`<div class="tgrid"><div class="tctl">${ctl()}</div><div class="twork"><div class="ask">${msg||(WXLOAD?"Echte Wetterdaten werden geladen …":"Gerade keine echten Wetterdaten verfügbar. Prüfe die Internetverbindung oder füge eine echte Meldung von aviationweather.gov ein.")}</div>${WXD?`<button class="wide" id="nx">Zufälliger Flughafen</button>`:""}</div></div>`;
+if($("nx"))$("nx").onclick=()=>{APT="";P("apt","");train()};bindAll()}
+function realWx(){const k=KIND(),L=k=="METAR"?WXD.metar:(WXD.taf||{}),has=i=>k=="METAR"?!!(L[i]||[]).length:!!L[i];let ic=APT;
+if(!ic){const all=AP.map(a=>a[0]).filter(has),wet=k=="METAR"?all.filter(i=>/\s(-|\+|VC)?(TS|SH|RA|SN|DZ|FG|BR|FZ)/.test(L[i][0])):[];ic=pick(wet.length&&Math.random()<.7?wet:all)}
+const raw=ic&&(k=="METAR"?(L[ic]||[])[0]:L[ic]);if(!raw){M=null;return noWx(`Für diesen Flughafen gibt es gerade keine echte ${k}.`)}
+const nm=(AP.find(a=>a[0]==ic)||[0,ic])[1];MNOTE=`Echte ${k} · ${esc(nm)} (${ic})${ago(obsDate(raw))}`;MSRC=ic;coded(parseMetar(raw,nm,k))}
+const srcLine=()=>{if(!MSRC||!WXD)return"";const u=new Date(WXD.updated),age=Math.round((Date.now()-u)/60000),t=isNaN(u)?"":u.toLocaleString("de-DE",{day:"numeric",month:"numeric",hour:"2-digit",minute:"2-digit"})+" Uhr";
+return`<p class="hint" style="margin:6px 0 0">Originaltext von aviationweather.gov (NOAA), abgerufen ${t} · <a href="https://aviationweather.gov/data/${KIND().toLowerCase()}/?ids=${MSRC}" target="_blank" rel="noopener" style="color:var(--cy)">selbst prüfen</a></p>${age>90?`<p class="hint" style="margin:6px 0 0;color:var(--rd)">Achtung: Diese Daten sind ${age<180?age+" min":Math.round(age/60)+" h"} alt. Normal sind höchstens 30 min.</p>`:""}`};
 function pasted(){const k=KIND(),raw=$("pm").value.trim().replace(/\s*=$/,"").replace(/\s+/g," "),
 tm=raw.match(/^(?:(METAR|SPECI|TAF)\s+)?(?:(AMD|COR)\s+)?([A-Z][A-Z0-9]{3}) (\d{2})(\d{2})(\d{2})Z/);
 if(!tm){$("pe").textContent=`Das sieht nicht nach einer ${k} aus. Sie beginnt mit dem Flugplatzkürzel und der Zeit, z. B. ${APT||"EDDF"} 161100Z.`;return}
@@ -255,9 +195,8 @@ const isTaf=tm[1]=="TAF"||/^\S+(\s+(AMD|COR))?\s+\S+\s+\d{6}Z\s+\d{4}\/\d{4}/.te
 if(isTaf!=(k=="TAF")){$("pe").textContent=isTaf?"Das ist eine TAF. Wechsle oben zu TAF und füge sie dort ein.":"Das ist eine METAR. Wechsle oben zu METAR und füge sie dort ein.";return}
 const now=new Date();let o=new Date(Date.UTC(now.getUTCFullYear(),now.getUTCMonth(),+tm[4],+tm[5],+tm[6]));if(o-now>86400000)o=new Date(Date.UTC(now.getUTCFullYear(),now.getUTCMonth()-1,+tm[4],+tm[5],+tm[6]));
 const age=Math.round((now-o)/60000),nm=(AP.find(x=>x[0]==tm[3])||[0,tm[3]])[1];
-MNOTE=`Eingefügte ${k} · ${esc(nm)}${age>=0&&age<2880?` · vor ${age<120?age+" min":Math.round(age/60)+" h"}`:""}`;PASTE=0;coded(parseMetar(raw,nm,k))}
+MSRC="";MNOTE=`Eingefügte ${k} · ${esc(nm)}${age>=0&&age<2880?` · vor ${age<120?age+" min":Math.round(age/60)+" h"}`:""}`;PASTE=0;coded(parseMetar(raw,nm,k))}
 function bindAll(){if($("apt"))$("apt").onchange=v=>{APT=v.target.value;P("apt",APT);train()};
-if($("dt")){$("dt").onchange=v=>{DT=v.target.value;P("dt",DT);train()};$("dtnow").onclick=()=>{if(DT)DT="";else{const n=new Date();n.setUTCMinutes(n.getUTCMinutes()<30?0:30);DT=n.toISOString().slice(0,16)}P("dt",DT);train()}}
 if($("pbx")){$("pbx").ontoggle=()=>{PASTE=$("pbx").open?1:0};$("pg").onclick=pasted}}
 /* Entschlüsseln Schritt für Schritt */
 let M=null,mi=0,mres={};
@@ -268,9 +207,9 @@ $("tr").innerHTML=`<div class="tgrid"><div class="tctl">${ctl()}</div><div class
 ${doneN==real.length?`<div class="ask">${bi(`Done: ${okN} of ${real.length} groups known`,`Fertig: ${okN} von ${real.length} Gruppen gewusst`)}</div>`:
 `<div class="ask"><div class="hint">Was bedeutet diese Gruppe?</div><code>${esc(x.g)}</code><div class="ans" id="an" hidden>${esc(x.en)}<small>${esc(x.de)}</small></div></div>
 <button class="wide" id="rv">Auflösen</button><div class="two" id="rt" hidden><button class="no" id="r0">Nicht gewusst</button><button class="ok" id="r1">Gewusst</button></div>`}
-<div class="row" style="margin-top:10px"><button id="all">Alles auflösen</button><button id="nx">Neue Meldung</button>${WXD?`<button id="rw" class="okb">Echte ${M.title}</button>`:""}</div>${WXD&&WXD.updated?`<p class="hint" style="margin:6px 0 0">Echte Wetterdaten: Stand ${esc(String(WXD.updated).slice(11,16))} UTC</p>`:""}<div id="tb"></div></div></div>`;
+<div class="row" style="margin-top:10px"><button id="all">Alles auflösen</button><button id="nx">${MSRC?(APT?"Aktualisieren":"Anderer Flughafen"):"Echte Meldung"}</button></div>${srcLine()}<div id="tb"></div></div></div>`;
 $("mg").onclick=v=>{const b=v.target.closest("button");if(b){mi=+b.dataset.i;drawCoded()}};
-$("nx").onclick=train;if($("rw"))$("rw").onclick=realWx;bindAll();$("all").onclick=()=>{$("tb").innerHTML=`<table>${G.filter(x=>!x.br).map(x=>`<tr><td>${esc(x.g)}</td><td>${esc(x.en)}<small>${esc(x.de)}</small></td></tr>`).join("")}</table>`};
+$("nx").onclick=()=>{if(MSRC&&APT){WXLOAD=1;M=null;loadWx()}else train()};bindAll();$("all").onclick=()=>{$("tb").innerHTML=`<table>${G.filter(x=>!x.br).map(x=>`<tr><td>${esc(x.g)}</td><td>${esc(x.en)}<small>${esc(x.de)}</small></td></tr>`).join("")}</table>`};
 if($("rv")){$("rv").onclick=()=>{$("an").hidden=0;$("rv").hidden=1;$("rt").hidden=0};$("r0").onclick=()=>rate(0);$("r1").onclick=()=>rate(1)}}
 function rate(ok){mres[mi]=ok?1:0;buzz(ok?15:[30,40,30]);tick();const G=M.G;let n=-1;
 for(let k=1;k<=G.length;k++){const j=(mi+k)%G.length;if(!G[j].br&&!(j in mres)){n=j;break}}if(n>=0)mi=n;drawCoded()}
