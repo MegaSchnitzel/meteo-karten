@@ -76,7 +76,7 @@ $("l").innerHTML=A.length?A.map(c=>`<div>${face(c)}${txt(c)}${lv(c)>0?'<span cla
 $("f").oninput=list;
 /* ===== Training ===== */
 $("sub").onclick=v=>{const b=v.target.closest("button");if(!b)return;tmode=b.dataset.t;train()};
-function train(){seg($("sub"),"t",tmode);MNOTE="";MSRC="";M=null;if(!WXLOAD&&Date.now()-WXT>300000){WXLOAD=1;noWx();return loadWx()}if(WXD)return realWx();noWx()}
+function train(){seg($("sub"),"t",tmode);MNOTE="";MSRC="";M=null;if(!WXLOAD&&Date.now()-WXT>120000){WXLOAD=1;noWx();return loadWx()}if(WXD)return realWx();noWx()}
 /* Bausteine für METAR und TAF */
 const AP_DE=[["EDDF", "Frankfurt", ["25R", "25C", "07L"]], ["EDDM", "München", ["26R", "26L", "08L"]], ["EDDB", "Berlin Brandenburg", ["25R", "25L", "07L"]], ["EDDH", "Hamburg", ["23", "05", "33"]], ["EDDL", "Düsseldorf", ["23R", "23L", "05R"]], ["EDDK", "Köln/Bonn", ["14L", "32R", "24"]], ["EDDS", "Stuttgart", ["25", "07"]], ["EDDN", "Nürnberg", ["28", "10"]], ["EDDP", "Leipzig/Halle", ["26R", "26L", "08L"]], ["EDDV", "Hannover", ["27R", "27L", "09L"]], ["EDDW", "Bremen", ["27", "09"]], ["EDDC", "Dresden", ["22", "04"]], ["EDDE", "Erfurt-Weimar", ["28", "10"]], ["EDDG", "Münster/Osnabrück", ["25", "07"]], ["EDLW", "Dortmund", ["24", "06"]], ["EDDR", "Saarbrücken", ["27", "09"]], ["EDNY", "Friedrichshafen", ["24", "06"]], ["EDFH", "Frankfurt-Hahn", ["21", "03"]]],AP_FR=[["LFPG", "Paris-Charles de Gaulle", ["26L", "27R", "09L"]], ["LFPO", "Paris-Orly", ["24", "06"]], ["LFPB", "Paris-Le Bourget", ["27", "07"]], ["LFOB", "Beauvais", ["30", "12"]], ["LFMN", "Nice", ["04L", "22R"]], ["LFLL", "Lyon", ["35R", "17L"]], ["LFML", "Marseille", ["31R", "13L"]], ["LFBO", "Toulouse", ["32L", "14R"]], ["LFSB", "Basel-Mulhouse", ["15", "33"]], ["LFBD", "Bordeaux", ["23", "05"]], ["LFRS", "Nantes", ["21", "03"]], ["LFMT", "Montpellier", ["30R", "12L"]], ["LFQQ", "Lille", ["26", "08"]], ["LFST", "Strasbourg", ["23", "05"]], ["LFRB", "Brest", ["25", "07"]], ["LFRN", "Rennes", ["28", "10"]], ["LFBZ", "Biarritz", ["27", "09"]], ["LFBP", "Pau", ["31", "13"]], ["LFMP", "Perpignan", ["33", "15"]], ["LFLC", "Clermont-Ferrand", ["26", "08"]], ["LFKJ", "Ajaccio", ["02", "20"]], ["LFKB", "Bastia", ["34", "16"]]],AP=[...AP_FR,...AP_DE];
 const g=(code,en,de)=>({g:code,en,de}),ft=h=>[(h*100).toLocaleString("en-US")+" ft",h*100+" ft"],temp=n=>n<0?"M"+pad(-n,2):pad(n,2),deg=n=>(n<0?"−":"")+Math.abs(n)+" °C";
@@ -170,10 +170,15 @@ let MNOTE="",MSRC="";try{["dt","apt"].forEach(k=>localStorage.removeItem(k))}cat
 function obsDate(raw){const m=raw.match(/\b(\d{2})(\d{2})(\d{2})Z\b/);if(!m)return null;const n=new Date();
 let o=new Date(Date.UTC(n.getUTCFullYear(),n.getUTCMonth(),+m[1],+m[2],+m[3]));if(o-n>86400000)o=new Date(Date.UTC(n.getUTCFullYear(),n.getUTCMonth()-1,+m[1],+m[2],+m[3]));return o}
 const ago=o=>{const a=Math.round((Date.now()-o)/60000);return a<0||a>4320?"":` · vor ${a<120?a+" min":Math.round(a/60)+" h"}`};
-/* Echte Wetterdaten aus data/wx.json (von GitHub alle 15 min bei aviationweather.gov geholt), in der App nach 5 min neu geladen */
+/* Echte Wetterdaten, alle von aviationweather.gov: WXLIVE (eigener Cloudflare-Worker, falls eingerichtet) holt live,
+   wx-data ist ein Zweig, den GitHub alle 5 min neu befüllt, data/wx.json kommt mit jedem Deploy (auch offline). Die neueste gewinnt. */
+const WXLIVE="",WXSRC=[WXLIVE,"https://raw.githubusercontent.com/MegaSchnitzel/meteo-karten/wx-data/wx.json","data/wx.json"].filter(Boolean);
 let WXD=null,WXLOAD=1,WXT=0;
+async function getWx(u){try{const c=new AbortController(),t=setTimeout(()=>c.abort(),8000);const r=await fetch(u,{cache:"no-store",signal:c.signal});clearTimeout(t);
+if(!r.ok)return null;const j=await r.json();return j&&j.metar&&Object.keys(j.metar).length&&!isNaN(new Date(j.updated))?j:null}catch(e){return null}}
 async function loadWx(){WXT=Date.now();try{if(!/^https?:/.test(location.protocol)||(window.claude&&window.claude.use))return;
-const r=await fetch("data/wx.json",{cache:"no-store"});if(!r.ok)return;const j=await r.json();if(j&&j.metar&&Object.keys(j.metar).length)WXD=j}catch(e){}
+const all=(await Promise.all(WXSRC.map(getWx))).filter(Boolean);if(WXD)all.push(WXD);
+if(all.length)WXD=all.reduce((a,b)=>new Date(b.updated)>new Date(a.updated)?b:a)}catch(e){}
 finally{WXLOAD=0;if(mode=="train"&&!M)train()}}
 function noWx(msg){$("tr").innerHTML=`<div class="twork"><div class="ask">${msg||(WXLOAD?"Echte Wetterdaten werden geladen …":"Gerade keine echten Wetterdaten verfügbar. Bitte Internetverbindung prüfen.")}</div><button class="wide" id="nx">Erneut versuchen</button></div>`;
 $("nx").onclick=()=>{WXLOAD=1;M=null;noWx();loadWx()}}
@@ -182,7 +187,7 @@ function realWx(){const k=KIND(),L=k=="METAR"?WXD.metar:(WXD.taf||{}),has=i=>k==
 const raw=ic&&(k=="METAR"?(L[ic]||[])[0]:L[ic]);if(!raw){M=null;return noWx(`Gerade gibt es keine echte ${k}.`)}
 const nm=(AP.find(a=>a[0]==ic)||[0,ic])[1];MNOTE=`Echte ${k} · ${esc(nm)} (${ic})${ago(obsDate(raw))}`;MSRC=ic;coded(parseMetar(raw,nm,k))}
 const srcLine=()=>{if(!MSRC||!WXD)return"";const u=new Date(WXD.updated),age=Math.round((Date.now()-u)/60000),t=isNaN(u)?"":u.toLocaleString("de-DE",{day:"numeric",month:"numeric",hour:"2-digit",minute:"2-digit"})+" Uhr";
-return`<p class="hint" style="margin:6px 0 0">Originaltext von aviationweather.gov (NOAA), abgerufen ${t} · <a href="https://aviationweather.gov/data/${KIND().toLowerCase()}/?ids=${MSRC}" target="_blank" rel="noopener" style="color:var(--cy)">selbst prüfen</a></p>${age>60?`<p class="hint" style="margin:6px 0 0;color:var(--rd)">Achtung: Diese Daten sind ${age<180?age+" min":Math.round(age/60)+" h"} alt. Normal sind 15 bis 30 min.</p>`:""}`};
+return`<p class="hint" style="margin:6px 0 0">Originaltext von aviationweather.gov (NOAA), abgerufen ${t} · <a href="https://aviationweather.gov/data/${KIND().toLowerCase()}/?ids=${MSRC}" target="_blank" rel="noopener" style="color:var(--cy)">selbst prüfen</a></p>${age>60?`<p class="hint" style="margin:6px 0 0;color:var(--rd)">Achtung: Diese Daten sind ${age<180?age+" min":Math.round(age/60)+" h"} alt. Normal sind 5 bis 15 min.</p>`:""}`};
 /* Entschlüsseln Schritt für Schritt */
 let M=null,mi=0,mres={};
 function coded(msg){M=msg;mi=0;mres={};drawCoded()}

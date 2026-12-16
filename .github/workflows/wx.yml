@@ -1,0 +1,27 @@
+# Holt alle 5 Minuten die aktuellen METAR/TAF bei aviationweather.gov und legt sie in den Zweig wx-data.
+# Die App liest sie von dort (raw.githubusercontent.com), ohne dass die Seite neu gebaut werden muss.
+name: Wetterdaten live
+on:
+  schedule:
+    - cron: "*/5 * * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: wx
+  cancel-in-progress: true
+jobs:
+  wx:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Wetterdaten holen
+        run: python3 tools/fetch_wx.py
+      - name: In Zweig wx-data legen
+        run: |
+          python3 -c "import json,sys; j=json.load(open('data/wx.json')); sys.exit(0 if j.get('metar') else 1)" || { echo "Keine Daten, nichts geändert"; exit 0; }
+          mkdir /tmp/out && cp data/wx.json /tmp/out/wx.json && cd /tmp/out
+          git init -q -b wx-data && git add wx.json
+          git -c user.name="github-actions[bot]" -c user.email="41898273+github-actions[bot]@users.noreply.github.com" commit -q -m "Wetterdaten $(date -u +%H:%M) UTC"
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" wx-data
