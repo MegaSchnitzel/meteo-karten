@@ -175,7 +175,7 @@ let o=new Date(Date.UTC(n.getUTCFullYear(),n.getUTCMonth(),+m[1],+m[2],+m[3]));i
 const ago=o=>{const a=Math.round((Date.now()-o)/60000);return a<0||a>4320?"":` · vor ${a<120?a+" min":Math.round(a/60)+" h"}`};
 /* Echte Wetterdaten, alle von aviationweather.gov: WXLIVE (eigener Cloudflare-Worker, falls eingerichtet) holt live,
    wx-data ist ein Zweig, den GitHub alle 5 min neu befüllt, data/wx.json kommt mit jedem Deploy (auch offline). Die neueste gewinnt. */
-const WXLIVE="",WXSRC=[WXLIVE,"https://raw.githubusercontent.com/MegaSchnitzel/meteo-karten/wx-data/wx.json","data/wx.json"].filter(Boolean);
+const WXLIVE="https://meteo-wx.meteo-karten.workers.dev/",WXSRC=[WXLIVE,"https://raw.githubusercontent.com/MegaSchnitzel/meteo-karten/wx-data/wx.json","data/wx.json"].filter(Boolean);
 let WXD=null,WXLOAD=1,WXT=0;
 async function getWx(u){try{const c=new AbortController(),t=setTimeout(()=>c.abort(),8000);const r=await fetch(u,{cache:"no-store",signal:c.signal});clearTimeout(t);
 if(!r.ok)return null;const j=await r.json();return j&&j.metar&&Object.keys(j.metar).length&&!isNaN(new Date(j.updated))?j:null}catch(e){return null}}

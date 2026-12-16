@@ -1,4 +1,4 @@
-// Optionaler Cloudflare-Worker (kostenlos): holt METAR/TAF live bei aviationweather.gov,
+// Cloudflare-Worker (kostenlos, läuft als meteo-wx.meteo-karten.workers.dev): holt METAR/TAF live bei aviationweather.gov,
 // im selben Format wie data/wx.json, und erlaubt der App den Abruf (CORS).
 // Einrichten: Cloudflare-Konto (gratis) -> Workers -> neuen Worker anlegen -> diesen Code einfügen -> Deploy.
 // Danach in app.js bei WXLIVE die Worker-Adresse eintragen.
