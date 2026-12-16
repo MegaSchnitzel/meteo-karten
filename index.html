@@ -148,6 +148,19 @@ main:has(#decks[hidden]) #train,main:has(#decks[hidden]) #stat,main:has(#decks[h
 .o b.rule{font-size:17px;line-height:1.25;text-align:left}
 b.rule small{font:600 13px/1.2 system-ui,sans-serif;letter-spacing:.06em;color:var(--mg);margin:0 0 6px}
 @media (min-width:768px) and (min-height:600px){.card b.rule,#qp b.rule{font-size:36px}b.rule small{font-size:15px}}
+#det{margin-top:10px;padding:12px}#det .tx,.dtl .tx{font-size:17px}.dtl small{font-size:13px;margin-top:2px}
+#l .dl{align-self:flex-start;color:var(--cy);border-color:var(--cy);font-size:14px;padding:6px 12px}
+#rd{position:fixed;inset:0;z-index:50;background:var(--bg);overflow:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}#rd[hidden]{display:none}body.noscroll{overflow:hidden}
+.rdi{max-width:780px;margin:0 auto;padding:env(safe-area-inset-top) 16px calc(40px + env(safe-area-inset-bottom))}
+.rdt{position:sticky;top:0;z-index:1;background:var(--bg);display:flex;gap:12px;align-items:flex-start;justify-content:space-between;padding:12px 0 10px;border-bottom:1px solid var(--line)}
+#rdh{font:700 21px/1.2 'Barlow Condensed',Barlow,system-ui,sans-serif;margin:0;color:var(--ink);min-width:0}#rdh small{font:600 13px/1.2 system-ui,sans-serif;letter-spacing:.06em;color:var(--mg);margin:0 0 4px}
+#rdx{flex:none;color:var(--cy);border-color:var(--cy)}
+.rsum .tx{font-size:18px;text-align:left}.rsum .tx small{font-size:14px}.rchg{border-color:var(--am)}.rchg .tx{color:var(--am);font-size:15px;text-align:left}
+.rs{background:var(--p);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-top:10px}.rs summary{cursor:pointer;color:var(--cy);font-weight:600;line-height:1.35}.rs summary b{color:var(--mg)}
+.rs p{margin:8px 0;line-height:1.5;font-size:15px;overflow-wrap:anywhere}.rs .l2{padding-left:18px}.rs .l3{padding-left:36px}
+.rt{overflow-x:auto}.rt table{border-collapse:collapse;font-size:14px;margin:8px 0}.rt td{border:1px solid var(--line);padding:6px 8px;vertical-align:top;min-width:70px;font:400 14px/1.4 Barlow,system-ui,sans-serif;color:var(--ink)}
+#rd h3{margin:20px 0 4px;font-size:15px;color:var(--mut)}.rsrc{color:var(--mut);font-size:13px!important;line-height:1.5}.rsrc a{color:var(--cy)}
+@media (min-width:768px){#rdh{font-size:26px}.rs p{font-size:16px}}
 </style>
 <main>
 <header><h1>Météo-Karten</h1><button id="gear" aria-label="Einstellungen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button></header>
@@ -156,6 +169,7 @@ b.rule small{font:600 13px/1.2 system-ui,sans-serif;letter-spacing:.06em;color:v
 <div id="decks"><nav class="seg" id="tp"></nav><nav id="d"></nav><div id="tape"><div id="bar"></div></div></div>
 
 <section id="learn"><p class="n" id="ln"></p><button id="c" class="card"></button>
+<button id="det" class="wide dtl" hidden><span class="tx">Full rule text<small>Ganzer Regeltext</small></span></button>
 <div class="two"><button class="no" id="no">← Nochmal</button><button class="ok" id="ok">Kann ich ↑ →</button></div>
 <nav class="row"><button id="s">Mischen</button><button id="r">Bedeutung zuerst</button><button id="z">Kategorie zurücksetzen</button></nav></section>
 
@@ -171,6 +185,7 @@ b.rule small{font:600 13px/1.2 system-ui,sans-serif;letter-spacing:.06em;color:v
 <h2>Darstellung</h2><nav class="seg" id="th"><button data-th="auto">Automatisch</button><button data-th="light">Hell</button><button data-th="dark">Dunkel</button></nav>
 <h2>Tagesziel</h2><nav class="seg" id="gl"><button data-g="10">10</button><button data-g="20">20</button><button data-g="30">30</button><button data-g="50">50</button></nav>
 <div class="box"><p>Jede bewertete Karte, Quiz-Antwort und Trainingsaufgabe zählt. Die Serie wächst an jedem Tag, an dem du dein Ziel erreichst.</p></div>
+<h2>Regeltexte Part-NCO / Part-CAT</h2><div class="box"><p id="rst">Offizieller Text von der EASA (Easy Access Rules for Air Operations). Er wird jede Woche automatisch auf eine neue Fassung geprüft.</p></div>
 <h2>Lernstand sichern</h2>
 <div class="box"><p>Dein Fortschritt liegt nur in diesem Browser. Speichere ihn als Datei oder kopiere den Code, um ihn auf ein anderes Gerät zu übertragen.</p>
 <div class="row"><button id="exF">Als Datei speichern</button><button id="exC">Code kopieren</button></div></div>
@@ -182,6 +197,7 @@ b.rule small{font:600 13px/1.2 system-ui,sans-serif;letter-spacing:.06em;color:v
 <button class="wide" id="back">Zurück zum Lernen</button>
 </section>
 </main>
+<div id="rd" hidden role="dialog" aria-modal="true" aria-labelledby="rdh"><div class="rdi"><header class="rdt"><h2 id="rdh"></h2><button id="rdx">Schließen</button></header><div id="rdb"></div></div></div>
 <div id="toast" role="status"></div>
 <script src="cards.js"></script>
 <script src="app.js"></script>
