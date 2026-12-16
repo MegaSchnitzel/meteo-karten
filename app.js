@@ -95,8 +95,11 @@ const re=new RegExp("^(AMC|GM)\\d+ "+e(base)+"($|\\()");return{main:R[ref]?[ref]
 function rLvl(t,p){if(/^\((i|ii|iii|iv|v|vi|vii|viii|ix|x|xi|xii)\)/.test(t)&&(p>=2||!/^\((i|v|x)\)/.test(t)))return 3;if(/^\([a-z]{1,2}\)/.test(t))return 1;if(/^\(\d+\)/.test(t))return 2;return 0}
 function rBody(x,only){if(only&&/^\d+(\.\d+)+$/.test(only)){const out=[];for(const t of x){if(typeof t=="string")continue;const i=t.findIndex(r=>r[0]==only);if(i<0)continue;let j=i+1;while(j<t.length&&!(t[j][0]||"").trim())j++;out.push([t[0],...t.slice(i,j)])}x=out}
 else if(only){const i=x.findIndex(t=>typeof t=="string"&&t.startsWith(only+" "));if(i<0)return"";let j=i+1;while(j<x.length&&!(typeof x[j]=="string"&&/^\(\d+[a-z]*\) ['‘’]/.test(x[j])))j++;x=x.slice(i,j)}
-let p=0;return x.map(t=>{if(typeof t!="string")return`<div class="rt"><table>${t.map(r=>`<tr>${r.map(d=>`<td>${esc(d)}</td>`).join("")}</tr>`).join("")}</table></div>`;
-const l=rLvl(t,p);if(l)p=l;return`<p class="l${l}">${esc(t)}</p>`}).join("")}
+let p=0;return x.map(t=>{if(typeof t!="string")return`<div class="rt"><table>${t.map(r=>`<tr>${r.map(d=>`<td>${escI(d)}</td>`).join("")}</tr>`).join("")}</table></div>`;
+const l=rLvl(t,p);if(l)p=l;return`<p class="l${l}">${escI(t)}</p>`}).join("")}
+/* Abbildungen aus dem Originaltext: [[img:datei.png]] -> Bild aus img/rules/ */
+const IMGRX=/\[\[img:([0-9a-f]{12}\.png)\]\]/g,escI=t=>esc(t).replace(IMGRX,(m,f)=>`<img class="rimg" src="img/rules/${f}" loading="lazy" alt="Abbildung aus dem Originaltext">`);
+const rImgs=x=>[...new Set(JSON.stringify(x).match(IMGRX)||[])];
 function rSec(k,R,open,only){const r=R[k];return`<details class="rs"${open?" open":""}><summary><b>${esc(k)}</b> ${esc(r.t)}</summary>${rBody(r.x,null)}<p class="rsrc">${esc(r.s)}${r.d?" · applicable from "+esc(r.d):""}</p></details>`}
 /* Erklärung auf Deutsch (explain.js) zuerst, Originaltext (rules.json) zum Aufklappen am Ende */
 function rExp(ref){const X=(window.EXPLAIN||{})[ref];if(!X)return`<p class="n">Zu dieser Regel gibt es noch keine Erklärung. Der Originaltext steht unten.</p>`;
@@ -640,12 +643,14 @@ $("lq").oninput=v=>{LBQ=v.target.value.trim().toLowerCase();libBody()};libBody()
 function libBody(){const T=LIBTABS.find(x=>x.id==LTAB);if(T.kind=="aip"){$("lbody").innerHTML=libAip(T.cc);return}
 loadR().then(J=>{if(LTAB==T.id)$("lbody").innerHTML=libRules(T,J)||`<p class="n">Nichts gefunden.</p>`}).catch(()=>{$("lbody").innerHTML=`<p class="n">Die Regeltexte konnten nicht geladen werden. Öffne die App einmal mit Internet, danach geht es auch offline.</p>`})}
 /* Text mit Absätzen (Leerzeile) und Listen (Zeilen mit "- " oder "1. ") */
-function libTxt(t){return t.split("\n\n").map(p=>{let h="",L=null;for(const l of p.split("\n")){const m=l.match(/^(- |\d+\. )(.*)/),g=m?(m[1]=="- "?"ul":"ol"):null;if(g!=L){if(L)h+=`</${L}>`;if(g)h+=`<${g}>`;L=g}h+=m?`<li>${esc(m[2])}</li>`:`<p>${esc(l)}</p>`}return h+(L?`</${L}>`:"")}).join("")}
+function libTxt(t){return t.split("\n\n").map(p=>{let h="",L=null;for(const l of p.split("\n")){const m=l.match(/^(- |\d+\. )(.*)/),g=m?(m[1]=="- "?"ul":"ol"):null;if(g!=L){if(L)h+=`</${L}>`;if(g)h+=`<${g}>`;L=g}h+=m?`<li>${escI(m[2])}</li>`:`<p>${escI(l)}</p>`}return h+(L?`</${L}>`:"")}).join("")}
 /* Ein Abschnitt: deutsche Erklärung mit Werten, darunter der Originaltext zum Aufklappen */
 function libSec(k,J,main){const R=J.rules,r=R[k],X=libDE(k),ch=J.changed[k];
 return`<div class="box lsec${main?" main":""}" data-k="${esc(k)}"><h3><small>${esc(k)}</small>${esc(r.t)}</h3>${ch?`<p class="rchg">${bi("Changed on "+ch+": the explanation may be outdated, compare with the original","Am "+ch+" geändert: Erklärung kann veraltet sein, mit dem Original vergleichen")}</p>`:""}
-${X?`<div class="rexp">${libTxt(X[0])}${X[1].length?`<dl class="rval">${X[1].map(v=>`<dt>${esc(v[0])}</dt><dd>${esc(v[1])}</dd>`).join("")}</dl>`:""}</div>`:`<p class="n">Die deutsche Erklärung zu diesem Abschnitt folgt. Bis dahin steht unten der Originaltext.</p>`}
+${X?`<div class="rexp">${libTxt(X[0])}${libFig(r.x,X[0])}${X[1].length?`<dl class="rval">${X[1].map(v=>`<dt>${esc(v[0])}</dt><dd>${esc(v[1])}</dd>`).join("")}</dl>`:""}</div>`:`<p class="n">Die deutsche Erklärung zu diesem Abschnitt folgt. Bis dahin steht unten der Originaltext.</p>`}
 <details class="orig"><summary>${bi("Show original text","Originaltext anzeigen (Englisch)")}</summary>${rBody(r.x,null)}<p class="rsrc">${esc(r.s)}${r.d?" · applicable from "+esc(r.d):""}</p></details></div>`}
+/* Bilder des Originals, die die deutsche Erklärung nicht selbst zeigt */
+function libFig(x,de){const f=rImgs(x).filter(i=>!de.includes(i));return f.length?`<div class="rfig"><h4>${bi("Figures","Abbildungen aus dem Original")}</h4>${f.map(escI).join("")}</div>`:""}
 function libOpen(k){const P=$("rd");P.hidden=false;document.body.classList.add("noscroll");$("rdh").innerHTML=`<small>${esc(k)}</small>`;$("rdb").innerHTML=`<p class="n">Lädt …</p>`;$("rdx").focus();$("rd").scrollTop=0;
 loadR().then(J=>{const R=J.rules;if(!R[k]){$("rdb").innerHTML=`<p class="n">Abschnitt ${esc(k)} nicht gefunden.</p>`;return}
 const kids=Object.keys(R).filter(x=>R[x].p==k&&x!=k),st=rSet(J,k);$("rdh").innerHTML=`<small>${esc(k)}</small>${esc(R[k].t)}`;

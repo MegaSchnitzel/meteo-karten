@@ -83,4 +83,5 @@ const fresh=(req,key)=>fetch(req.mode=="navigate"?req.url:req,{cache:"no-cache"}
 .catch(()=>caches.open(V).then(c=>c.match(key||req,{ignoreSearch:true}).then(r=>r||(req.mode=="navigate"?c.match("./"):undefined))));
 self.addEventListener("fetch",e=>{const q=e.request,u=new URL(q.url);if(q.method!="GET"||u.origin!=location.origin)return;
 if(q.mode=="navigate"||/\.(html|js|json)$/.test(u.pathname)||u.pathname.endsWith("/"))return e.respondWith(fresh(q));
-e.respondWith(caches.open(V).then(c=>c.match(q)).then(r=>r||fetch(q)))});
+// Abbildungen der Bibliothek: beim ersten Ansehen speichern, danach auch offline
+e.respondWith(caches.open(V).then(c=>c.match(q).then(r=>r||fetch(q).then(n=>{if(n.ok&&u.pathname.includes("/img/rules/"))c.put(q,n.clone());return n}))))});
