@@ -166,7 +166,9 @@ const w=wxDecode(t);if(w){add(t,...w);continue}
 add(t,"Group not decoded automatically, check it yourself","Gruppe nicht automatisch entschlüsselt, selbst prüfen")}
 return{title:kind,G}}
 /* Steuerung: nur echte Meldungen, keine Einstellungen */
-let MNOTE="",MSRC="";try{["dt","apt"].forEach(k=>localStorage.removeItem(k))}catch(e){}const KIND=()=>tmode=="taf"?"TAF":"METAR";
+let MNOTE="",MSRC="",APT=S("apt","");try{localStorage.removeItem("dt")}catch(e){}const KIND=()=>tmode=="taf"?"TAF":"METAR";
+const aptSel=()=>`<select id="apt" aria-label="Flughafen" style="width:100%;margin-bottom:10px"><option value="">Zufälliger Flughafen</option>${[["Deutschland",AP_DE],["Frankreich",AP_FR]].map(([n,l])=>`<optgroup label="${n}">${l.map(a=>`<option value="${a[0]}" ${a[0]==APT?"selected":""}>${esc(a[1])} (${a[0]})</option>`).join("")}</optgroup>`).join("")}</select>`;
+const aptBind=()=>{$("apt").onchange=v=>{APT=v.target.value;P("apt",APT);train()}};
 function obsDate(raw){const m=raw.match(/\b(\d{2})(\d{2})(\d{2})Z\b/);if(!m)return null;const n=new Date();
 let o=new Date(Date.UTC(n.getUTCFullYear(),n.getUTCMonth(),+m[1],+m[2],+m[3]));if(o-n>86400000)o=new Date(Date.UTC(n.getUTCFullYear(),n.getUTCMonth()-1,+m[1],+m[2],+m[3]));return o}
 const ago=o=>{const a=Math.round((Date.now()-o)/60000);return a<0||a>4320?"":` · vor ${a<120?a+" min":Math.round(a/60)+" h"}`};
@@ -180,11 +182,11 @@ async function loadWx(){WXT=Date.now();try{if(!/^https?:/.test(location.protocol
 const all=(await Promise.all(WXSRC.map(getWx))).filter(Boolean);if(WXD)all.push(WXD);
 if(all.length)WXD=all.reduce((a,b)=>new Date(b.updated)>new Date(a.updated)?b:a)}catch(e){}
 finally{WXLOAD=0;if(mode=="train"&&!M)train()}}
-function noWx(msg){$("tr").innerHTML=`<div class="twork"><div class="ask">${msg||(WXLOAD?"Echte Wetterdaten werden geladen …":"Gerade keine echten Wetterdaten verfügbar. Bitte Internetverbindung prüfen.")}</div><button class="wide" id="nx">Erneut versuchen</button></div>`;
-$("nx").onclick=()=>{WXLOAD=1;M=null;noWx();loadWx()}}
-function realWx(){const k=KIND(),L=k=="METAR"?WXD.metar:(WXD.taf||{}),has=i=>k=="METAR"?!!(L[i]||[]).length:!!L[i];let ic;
-{const all=AP.map(a=>a[0]).filter(has),wet=k=="METAR"?all.filter(i=>/\s(-|\+|VC)?(TS|SH|RA|SN|DZ|FG|BR|FZ)/.test(L[i][0])):[];ic=pick(wet.length&&Math.random()<.7?wet:all)}
-const raw=ic&&(k=="METAR"?(L[ic]||[])[0]:L[ic]);if(!raw){M=null;return noWx(`Gerade gibt es keine echte ${k}.`)}
+function noWx(msg){$("tr").innerHTML=`<div class="twork">${aptSel()}<div class="ask">${msg||(WXLOAD?"Echte Wetterdaten werden geladen …":"Gerade keine echten Wetterdaten verfügbar. Bitte Internetverbindung prüfen.")}</div><button class="wide" id="nx">Erneut versuchen</button></div>`;
+$("nx").onclick=()=>{WXLOAD=1;M=null;noWx();loadWx()};aptBind()}
+function realWx(){const k=KIND(),L=k=="METAR"?WXD.metar:(WXD.taf||{}),has=i=>k=="METAR"?!!(L[i]||[]).length:!!L[i];let ic=APT;
+if(!ic){const all=AP.map(a=>a[0]).filter(has),wet=k=="METAR"?all.filter(i=>/\s(-|\+|VC)?(TS|SH|RA|SN|DZ|FG|BR|FZ)/.test(L[i][0])):[];ic=pick(wet.length&&Math.random()<.7?wet:all)}
+const raw=ic&&(k=="METAR"?(L[ic]||[])[0]:L[ic]);if(!raw){M=null;return noWx(`Für diesen Flughafen gibt es gerade keine echte ${k}.`)}
 const nm=(AP.find(a=>a[0]==ic)||[0,ic])[1];MNOTE=`Echte ${k} · ${esc(nm)} (${ic})${ago(obsDate(raw))}`;MSRC=ic;coded(parseMetar(raw,nm,k))}
 const srcLine=()=>{if(!MSRC||!WXD)return"";const u=new Date(WXD.updated),age=Math.round((Date.now()-u)/60000),t=isNaN(u)?"":u.toLocaleString("de-DE",{day:"numeric",month:"numeric",hour:"2-digit",minute:"2-digit"})+" Uhr";
 return`<p class="hint" style="margin:6px 0 0">Originaltext von aviationweather.gov (NOAA), abgerufen ${t} · <a href="https://aviationweather.gov/data/${KIND().toLowerCase()}/?ids=${MSRC}" target="_blank" rel="noopener" style="color:var(--cy)">selbst prüfen</a></p>${age>60?`<p class="hint" style="margin:6px 0 0;color:var(--rd)">Achtung: Diese Daten sind ${age<180?age+" min":Math.round(age/60)+" h"} alt. Normal sind 5 bis 15 min.</p>`:""}`};
@@ -193,13 +195,13 @@ let M=null,mi=0,mres={};
 function coded(msg){M=msg;mi=0;mres={};drawCoded()}
 function drawCoded(){const G=M.G,items=G.map((x,i)=>x.br?`<span class="br"></span>`:`<button data-i="${i}" class="${i==mi?"cur":""} ${i in mres?"k"+mres[i]:""}">${esc(x.g)}</button>`).join("");
 const real=G.filter(x=>!x.br),doneN=Object.keys(mres).length,okN=Object.values(mres).filter(Boolean).length,x=G[mi];
-$("tr").innerHTML=`<div class="twork">${MNOTE?`<p class="n"><span style="color:var(--gr)">${MNOTE}</span></p>`:""}<p class="n"><span>${M.title} entschlüsseln</span><span>${doneN}/${real.length} · gewusst ${okN}</span></p><div class="msg" id="mg">${items}=</div>
+$("tr").innerHTML=`<div class="twork">${aptSel()}${MNOTE?`<p class="n"><span style="color:var(--gr)">${MNOTE}</span></p>`:""}<p class="n"><span>${M.title} entschlüsseln</span><span>${doneN}/${real.length} · gewusst ${okN}</span></p><div class="msg" id="mg">${items}=</div>
 ${doneN==real.length?`<div class="ask">${bi(`Done: ${okN} of ${real.length} groups known`,`Fertig: ${okN} von ${real.length} Gruppen gewusst`)}</div>`:
 `<div class="ask"><div class="hint">Was bedeutet diese Gruppe?</div><code>${esc(x.g)}</code><div class="ans" id="an" hidden>${esc(x.en)}<small>${esc(x.de)}</small></div></div>
 <button class="wide" id="rv">Auflösen</button><div class="two" id="rt" hidden><button class="no" id="r0">Nicht gewusst</button><button class="ok" id="r1">Gewusst</button></div>`}
-<div class="row" style="margin-top:10px"><button id="all">Alles auflösen</button><button id="nx">Nächste Meldung</button></div>${srcLine()}<div id="tb"></div></div>`;
+<div class="row" style="margin-top:10px"><button id="all">Alles auflösen</button><button id="nx">${APT?"Aktualisieren":"Nächste Meldung"}</button></div>${srcLine()}<div id="tb"></div></div>`;
 $("mg").onclick=v=>{const b=v.target.closest("button");if(b){mi=+b.dataset.i;drawCoded()}};
-$("nx").onclick=train;$("all").onclick=()=>{$("tb").innerHTML=`<table>${G.filter(x=>!x.br).map(x=>`<tr><td>${esc(x.g)}</td><td>${esc(x.en)}<small>${esc(x.de)}</small></td></tr>`).join("")}</table>`};
+$("nx").onclick=()=>{if(APT)WXT=0;train()};aptBind();$("all").onclick=()=>{$("tb").innerHTML=`<table>${G.filter(x=>!x.br).map(x=>`<tr><td>${esc(x.g)}</td><td>${esc(x.en)}<small>${esc(x.de)}</small></td></tr>`).join("")}</table>`};
 if($("rv")){$("rv").onclick=()=>{$("an").hidden=0;$("rv").hidden=1;$("rt").hidden=0};$("r0").onclick=()=>rate(0);$("r1").onclick=()=>rate(1)}}
 function rate(ok){mres[mi]=ok?1:0;buzz(ok?15:[30,40,30]);tick();const G=M.G;let n=-1;
 for(let k=1;k<=G.length;k++){const j=(mi+k)%G.length;if(!G[j].br&&!(j in mres)){n=j;break}}if(n>=0)mi=n;drawCoded()}
