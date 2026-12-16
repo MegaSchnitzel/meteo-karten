@@ -104,11 +104,36 @@ def blocks(content):
     return res
 
 
+def keyof(title, cfg):
+    """Schlüssel aus dem Titel, z. B. 'AMC1 NCO.OP.125(b) Fuel…' -> 'AMC1 NCO.OP.125(b)'."""
+    for pre, k in cfg["extra"].items():
+        if title.startswith(pre):
+            return k, title
+    mm = re.match(r"^((?:AMC|GM)\d* )?(\S+)\s*(.*)$", title)
+    return (mm.group(1) or "") + mm.group(2), mm.group(3)
+
+
 def parse(src, cfg):
-    meta, body = {}, {}
-    for _, el in ET.iterparse(src, events=("end",)):
-        if el.tag.endswith("}topic") and el.get("source-title"):
-            meta[el.get("sdt-id")] = el.attrib.copy()
+    """Liest alle Abschnitte. Zusätzlich: Kapitel-Pfad (er:heading über verschachtelten er:toc) und
+    die Grundregel (ParentIR) zu AMC/GM."""
+    meta, body, path, pending = {}, {}, [], [None]
+    for ev, el in ET.iterparse(src, events=("start", "end")):
+        if el.tag.endswith("}toc"):
+            if ev == "start":
+                path.append(pending[-1])
+                pending.append(None)
+            else:
+                path.pop()
+                pending.pop()
+            continue
+        if ev == "start":
+            continue
+        if el.tag.endswith("}heading") and el.get("title"):
+            pending[-1] = re.sub(r"\s+", " ", el.get("title")).strip()
+        elif el.tag.endswith("}topic") and el.get("source-title"):
+            m = el.attrib.copy()
+            m["_path"] = [h for h in path if h]
+            meta[el.get("sdt-id")] = m
         elif el.tag == W + "sdt":
             tag = el.find(W + "sdtPr/" + W + "tag")
             i = el.find(W + "sdtPr/" + W + "id")
@@ -118,15 +143,9 @@ def parse(src, cfg):
     rules = {}
     for sid, m in meta.items():
         title = m["source-title"].strip()
-        key = None
-        for pre, k in cfg["extra"].items():
-            if title.startswith(pre):
-                key, name = k, title
-        if key is None:
-            if not cfg["keep"].match(title):
-                continue
-            mm = re.match(r"^((?:AMC|GM)\d* )?(\S+)\s*(.*)$", title)
-            key, name = (mm.group(1) or "") + mm.group(2), mm.group(3)
+        if not any(title.startswith(pre) for pre in cfg["extra"]) and not cfg["keep"].match(title):
+            continue
+        key, name = keyof(title, cfg)
         text = body.get(sid, [])
         # Überschrift und Quellenzeile stehen schon in t / s
         while text and isinstance(text[0], str) and (text[0].strip() == title or text[0].strip() == m.get("RegulatorySource", "").strip()):
@@ -134,7 +153,11 @@ def parse(src, cfg):
         if key in rules:  # gleicher Schlüssel zweimal (selten): Text anhängen
             rules[key]["x"] += text
             continue
-        rules[key] = {"t": name.strip(" -—–"), "s": m.get("RegulatorySource", "").strip(), "d": m.get("ApplicabilityDate", "").strip(), "x": text}
+        rules[key] = {"t": name.strip(" -—–"), "s": m.get("RegulatorySource", "").strip(), "d": m.get("ApplicabilityDate", "").strip(), "x": text,
+                      "h": m["_path"]}
+        par = (m.get("ParentIR") or "").strip()
+        if par:
+            rules[key]["p"] = keyof(par, cfg)[0]
     return rules
 
 
@@ -193,6 +216,16 @@ def main(argv):
             if (k in oldr and oldr[k].get("x") != v["x"]) or (k not in oldr and setof[k] in oldsets):
                 changed[k] = today
     changed = {k: d for k, d in changed.items() if k in rules}
+    for v in rules.values():  # Grundregel nur behalten, wenn sie selbst gelesen wurde
+        if v.get("p") not in rules:
+            v.pop("p", None)
+    # Kapitel-Pfade einmal speichern, je Abschnitt nur die Nummer (h)
+    toc = []
+    for v in rules.values():
+        h = " › ".join(v.pop("h", []))
+        if h not in toc:
+            toc.append(h)
+        v["h"] = toc.index(h)
     out = {
         "sets": sets,
         "rev": sets["air-ops"]["rev"],
@@ -200,6 +233,7 @@ def main(argv):
         "url": sets["air-ops"]["url"],
         "built": today,
         "changed": changed,
+        "toc": toc,
         "rules": rules,
     }
     with open(OUT, "w", encoding="utf-8") as f:
