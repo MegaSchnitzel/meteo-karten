@@ -179,6 +179,7 @@ b.rule small{font:600 13px/1.2 system-ui,sans-serif;letter-spacing:.06em;color:v
 .rval{display:grid;grid-template-columns:minmax(90px,max-content) 1fr;gap:6px 12px;margin:6px 0 0}.rval dt{font:700 15px/1.35 'Barlow Condensed',Barlow,system-ui,sans-serif;color:var(--mg)}.rval dd{margin:0;font-size:14.5px;line-height:1.4;overflow-wrap:anywhere}
 .orig{margin-top:14px}.orig>summary{cursor:pointer;list-style:none;border:1px solid var(--cy);border-radius:10px;padding:12px 14px;color:var(--cy);background:var(--p)}.orig>summary::-webkit-details-marker{display:none}.orig>summary .tx{font-size:16px;text-align:left}.orig[open]>summary{margin-bottom:6px}
 @media (min-width:768px){.rexp p{font-size:16.5px}.rval dd{font-size:15.5px}}
+#rd .rnat h3{margin:0 0 4px;font-size:15px;color:var(--cy)}.rnat .nc{border-top:1px solid var(--line);padding-top:10px;margin-top:10px}.rnat h4{margin:0 0 4px;font-size:16px;color:var(--ink);display:flex;align-items:center;gap:8px}.ncc{font:700 12px/1 'Barlow Condensed',Barlow,system-ui,sans-serif;color:var(--bg);background:var(--mg);border-radius:5px;padding:3px 6px}#rd .rnat p{line-height:1.55;font-size:15px;margin:6px 0;color:var(--ink)}#rd .rnat p.none,#rd .rnat .same p:first-child{color:var(--gr)}.rnat .ne+.ne{margin-top:12px}.rnat a{color:var(--cy)}
 </style>
 <main>
 <header><h1>Flugausbildung</h1><button id="gear" aria-label="Einstellungen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button></header>
@@ -215,7 +216,7 @@ b.rule small{font:600 13px/1.2 system-ui,sans-serif;letter-spacing:.06em;color:v
 </main>
 <div id="rd" hidden role="dialog" aria-modal="true" aria-labelledby="rdh"><div class="rdi"><header class="rdt"><h2 id="rdh"></h2><button id="rdx">Schließen</button></header><div id="rdb"></div></div></div>
 <div id="toast" role="status"></div>
-<script src="cards.js"></script><script src="explain.js"></script>
+<script src="cards.js"></script><script src="explain.js"></script><script src="national.js"></script>
 <script src="app.js"></script>
 <script>/* Neue Version sofort laden: wenn ein neuer Offline-Speicher übernimmt, Seite einmal neu laden */
 if("serviceWorker" in navigator){const had=!!navigator.serviceWorker.controller;let done=0;

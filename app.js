@@ -87,10 +87,14 @@ function rSec(k,R,open,only){const r=R[k];return`<details class="rs"${open?" ope
 /* Erklärung auf Deutsch (explain.js) zuerst, Originaltext (rules.json) zum Aufklappen am Ende */
 function rExp(ref){const X=(window.EXPLAIN||{})[ref];if(!X)return`<p class="n">Zu dieser Regel gibt es noch keine Erklärung. Der Originaltext steht unten.</p>`;
 return`<div class="box rexp"><h3>Erklärung</h3>${X[0].split("\n\n").map(p=>`<p>${esc(p)}</p>`).join("")}${X[1].length?`<h3>Werte und wofür sie gelten</h3><dl class="rval">${X[1].map(v=>`<dt>${esc(v[0])}</dt><dd>${esc(v[1])}</dd>`).join("")}</dl>`:""}</div>`}
+/* Nationale Abweichungen zu SERA (national.js), je Land; fehlt ein Eintrag: keine Abweichung bekannt */
+function rNat(ref){const N=window.NATIONAL;if(!N||!/^SERA\./.test(ref))return"";const E=N.rules[ref]||{};
+return`<div class="box rnat"><h3>Nationale Abweichungen</h3>${Object.keys(N.countries).map(cc=>{const C=N.countries[cc],L=E[cc];
+return`<div class="nc" data-cc="${cc}"><h4><span class="ncc">${cc}</span>${esc(C.name)}</h4>${L&&L.length?L.map(e=>`<div class="ne${e.same?" same":""}">${e.t.split("\n\n").map(p=>`<p>${esc(p)}</p>`).join("")}${e.v.length?`<dl class="rval">${e.v.map(v=>`<dt>${esc(v[0])}</dt><dd>${esc(v[1])}</dd>`).join("")}</dl>`:""}<p class="rsrc">Quelle: ${esc(C.src)}, ${esc(e.s)} · ${esc(C.stand)}</p></div>`).join(""):`<p class="none">Keine Abweichung bekannt.</p><p class="rsrc">Geprüft: ${esc(C.checked)} · ${esc(C.stand)}</p>`}</div>`}).join("")}<p class="rsrc">${Object.values(N.countries).map(C=>`<a href="${esc(C.url)}" target="_blank" rel="noopener">${esc(C.src)}</a>`).join(" · ")}</p></div>`}
 function rSet(J,k){const S=J.sets||{"air-ops":{rev:J.rev,source:J.source,url:J.url}};return S[/SERA\./.test(k)?"sera":"air-ops"]||S["air-ops"]}
 function details(c){const ref=c[1].split("|")[0],P=$("rd");P.hidden=false;document.body.classList.add("noscroll");
 $("rdh").innerHTML=`<small>${esc(ref)}</small>${esc(c[1].split("|")[1])}`;
-const top=`<div class="box rsum">${txt(c)}</div>`+rExp(ref);
+const top=`<div class="box rsum">${txt(c)}</div>`+rExp(ref)+rNat(ref);
 $("rdb").innerHTML=top+`<p class="n" id="rdl">Lädt den Originaltext …</p>`;$("rdx").focus();$("rd").scrollTop=0;
 loadR().then(J=>{const R=J.rules,k=rKeys(ref,R),ks=[...k.main,...k.rel],ch=ks.map(x=>J.changed[x]).filter(Boolean).sort().pop(),st=rSet(J,ks[0]||ref);
 let h="";

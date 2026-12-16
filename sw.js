@@ -1,6 +1,6 @@
 /* Offline-Speicher: App-Seite und Code immer zuerst frisch aus dem Netz (offline aus dem Speicher), Bilder aus dem Speicher
    V wird beim Deploy automatisch auf den Commit gesetzt (.github/workflows/pages.yml), nicht von Hand ändern */
-const V="meteo-dev",F=["./","index.html","app.js","cards.js","explain.js","data/rules.json","data/stations.json","manifest.json","icon-180.png","icon-192.png","icon-512.png",
+const V="meteo-dev",F=["./","index.html","app.js","cards.js","explain.js","national.js","data/rules.json","data/stations.json","manifest.json","icon-180.png","icon-192.png","icon-512.png",
 "img/01-rain.png",
 "img/02-drizzle.png",
 "img/03-freezing-rain.png",
