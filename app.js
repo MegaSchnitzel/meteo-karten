@@ -207,9 +207,9 @@ add(t,"Group not decoded automatically, check it yourself","Gruppe nicht automat
 return{title:kind,G}}
 /* Steuerung: nur echte Meldungen, keine Einstellungen */
 let MNOTE="",MSRC="",MX="",MCAT="",APT=S("apt","");try{localStorage.removeItem("dt")}catch(e){}const KIND=()=>tmode=="taf"?"TAF":"METAR";
-/* Stationen (data/stations.json, aus aviationweather.gov, Pisten geprüft mit tools/fetch_stations.py): ST[icao]={n,c,la,lo,taf,rw} */
+/* Stationen (data/stations.json, tools/fetch_stations.py): Pisten aus AIP France oder von zwei Quellen bestätigt. ST[icao]={n,c,la,lo,taf,rw,src} */
 let ST={},CCN={},APC=S("apc",""),APR=S("aptr",[]),APQ="";
-const STP=fetch("data/stations.json").then(r=>r.json()).then(j=>{CCN=j.cc||{};for(const r of j.st)ST[r[0]]={n:r[1],c:r[2],la:r[3],lo:r[4],taf:r[5],rw:r[6]?r[6].split(" "):[]}}).catch(e=>{});
+const STP=fetch("data/stations.json").then(r=>r.json()).then(j=>{CCN=j.cc||{};for(const r of j.st)ST[r[0]]={n:r[1],c:r[2],la:r[3],lo:r[4],taf:r[5],rw:r[6]?r[6].split(" "):[],src:r[7]||""}}).catch(e=>{});
 const nmOf=ic=>{const a=AP.find(a=>a[0]==ic);return a?a[1]:ST[ic]?ST[ic].n:ic},ccOf=ic=>ST[ic]?ST[ic].c:/^ED/.test(ic)?"DE":/^LF/.test(ic)?"FR":"";
 const rwEnds=ic=>[...new Set(((ST[ic]||{}).rw||[]).flatMap(r=>r.split("/")))].sort();
 const fold=t=>String(t).normalize("NFD").replace(/[\u0300-\u036f]/g,"").toUpperCase();
@@ -307,7 +307,7 @@ function rwyComp(w,rw){const hd=+rw.slice(0,2)*10,a=((w.dir-hd)%360+540)%360-180
 function rwyBox(ic,raw){const ends=rwEnds(ic),w=metWind(raw);if(!ends.length||!w)return"";
 if(w.dir==null||w.spd==0)return`<div class="box rw"><p>Runway wind <small>Wind auf der Piste: ${w.spd==0?"Windstille":"wechselnde Richtung, keine Zerlegung möglich"}</small></p></div>`;
 const rws=ends;
-return`<div class="box rw"><p>Runway wind for ${esc(w.t)} <small>Wind auf der Piste (etwa, Pistenrichtung = Nummer × 10°; Pisten laut aviationweather.gov)</small></p><table>${rws.map(r=>{const c=rwyComp(w,r);
+return`<div class="box rw"><p>Runway wind for ${esc(w.t)} <small>Wind auf der Piste (etwa, Pistenrichtung = Nummer × 10°; Pisten laut ${(ST[ic]||{}).src=="aip"?"AIP France":"aviationweather.gov und OurAirports"})</small></p><table>${rws.map(r=>{const c=rwyComp(w,r);
 return`<tr><td>RWY ${r}</td><td><span class="${c.head<0?"no":"ok"}">${c.head<0?"Tailwind "+(-c.head):"Headwind "+c.head} kt</span> · Crosswind ${c.cross} kt ${c.cross?"from the "+c.side[0]:""}<small>${c.head<0?"Rückenwind "+(-c.head):"Gegenwind "+c.head} kt · Seitenwind ${c.cross} kt${c.cross?" von "+c.side[1]:""}</small></td></tr>`}).join("")}</table>
 <p class="hint" style="margin:8px 0 0">Headwind = wind × cos(angle), crosswind = wind × sin(angle)${w.gust?`. With gusts ${w.gust} kt the values can be higher`:""}. <small>Gegenwind = Wind × cos(Winkel), Seitenwind = Wind × sin(Winkel)${w.gust?`. Mit Böen ${w.gust} kt entsprechend mehr`:""}.</small></p></div>`}
 /* ===== TAF als Zeitleiste ===== */
