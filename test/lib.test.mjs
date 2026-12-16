@@ -22,14 +22,14 @@ const R = J.rules;
 // Sammlungen, die schon komplett auf Deutsch sein müssen
 const SETS = {
   SERA: k => /^((AMC|GM)\d* )?SERA[. ]/.test(k) || k == "SERA App.1",
-  "Part-NCO": k => /(^|\s)NCO\./.test(k),
+  "Part-NCO": k => /(^|\s)NCO\./.test(k) || k == "Annex I",
 };
 const COMPLETE = (process.env.LIB_COMPLETE || readFileSync(join(ROOT, "lib", "complete.txt"), "utf8")).split(/\s+/).filter(Boolean);
 
 const WORD = { ZERO: 0, ONE: 1, TWO: 2, THREE: 3, FOUR: 4, FIVE: 5, SIX: 6, SEVEN: 7, EIGHT: 8, NINE: 9, NINER: 9, TREE: 3, FIFE: 5 };
 const flat = x => x.map(t => typeof t == "string" ? t : t.map(r => r.join(" | ")).join("\n")).join("\n");
-const norm = s => s.replace(/(\d),(?=\d{3}\b)/g, "$1")                  // 1,000 -> 1000 (englisch)
-  .replace(/(\d)[\s  ](?=\d{3}\b)/g, "$1")                              // 1 000 -> 1000
+const norm = s => s.replace(/(\d),(?=\d{3}(?!\d))/g, "$1")                  // 1,000 -> 1000 (englisch)
+  .replace(/(\d)[\s  ](?=\d{3}(?!\d))/g, "$1")                              // 1 000 -> 1000
   .replace(/\b(?:ZERO|ONE|TWO|THREE|TREE|FOUR|FIVE|FIFE|SIX|SEVEN|EIGHT|NINE|NINER)(?:[- ](?:ZERO|ONE|TWO|THREE|TREE|FOUR|FIVE|FIFE|SIX|SEVEN|EIGHT|NINE|NINER))+\b/g,
     m => m.split(/[- ]/).map(w => WORD[w]).join(""));
 const nums = s => (norm(s).match(/\d+(?:[.,]\d+)?/g) || []).flatMap(n => [n.replace(",", "."), ...n.split(/[.,]/)]);
