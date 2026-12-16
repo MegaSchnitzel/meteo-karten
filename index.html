@@ -63,6 +63,8 @@ img{background:#fff;border-radius:8px;display:block}
 table{width:100%;border-collapse:collapse;background:var(--p);border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-top:10px}
 td{padding:8px 10px;border-top:1px solid var(--line);vertical-align:top}tr:first-child td{border:0}
 td:first-child{font:600 15px ui-monospace,Menlo,Consolas,monospace;white-space:nowrap;color:var(--cy)}
+/* Eingabezeile */
+.inp{display:flex;gap:8px;align-items:stretch}.inp input{flex:1;min-width:0}.inp button{flex:none}
 /* Liste */
 input[type=search]{width:100%}
 #l div{display:flex;gap:12px;align-items:center;background:var(--p);border:1px solid var(--line);border-radius:8px;padding:8px;margin:6px 0}
@@ -74,7 +76,32 @@ input[type=search]{width:100%}
 textarea{width:100%;min-height:90px;font:13px ui-monospace,Menlo,monospace;margin-top:8px}
 #toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:8px;font-weight:600;opacity:0;transition:opacity .2s;pointer-events:none;z-index:20}
 #toast.on{opacity:1}
-@media(prefers-reduced-motion:reduce){#c.turn{animation:none}#bar,#toast{transition:none}}
+
+/* iPad und große Bildschirme */
+@media (min-width:768px) and (min-height:600px){
+main{max-width:1180px;padding:20px 28px 40px;display:grid;grid-template-columns:270px minmax(0,1fr);column-gap:28px;align-content:start}
+main>header,#hud,#m{grid-column:1/-1}
+#hud{margin:14px 0}#hud div{padding:8px 14px}#hud b{font-size:30px}
+#m{margin-bottom:16px}#m button{padding:12px 4px;font-size:16px}
+#decks{grid-column:1;align-self:start;position:sticky;top:16px}
+#learn,#quiz,#train,#list,#set{grid-column:2;min-width:0}
+main:has(#decks[hidden]) #train,main:has(#decks[hidden]) #set{grid-column:1/-1}
+#d{flex-direction:column;overflow:visible;padding:0;gap:6px}
+#d button{display:flex;justify-content:space-between;align-items:center;text-align:left;white-space:normal;padding:11px 14px;font-size:15px}
+#tape{order:-1;margin:0 0 12px}
+#decks{display:flex;flex-direction:column}
+.n{margin-top:0}
+.card{min-height:clamp(300px,calc(100vh - 420px),560px);font-size:30px;gap:22px}.card b{font-size:84px}.card img{height:200px;max-width:70%}
+#qp{min-height:300px}#qp b{font-size:64px}#qp img{height:170px}
+.opts{grid-template-columns:1fr 1fr}.opts.g .o{min-height:160px}.opts.g img{height:110px}
+.two button{padding:20px;font-size:19px}
+#l{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 10px}#l div{min-width:0}#l .tx{min-width:0;overflow-wrap:anywhere}
+#set{max-width:720px;width:100%;justify-self:center}
+.tgrid{display:grid;grid-template-columns:320px minmax(0,1fr);gap:24px;align-items:start}
+.tctl{position:sticky;top:16px}.inp input{min-width:0}.tctl select{margin-top:0!important}
+.msg{font-size:22px}.ask{min-height:170px}.ask code{font-size:30px}
+}
+@media (prefers-reduced-motion:reduce){#c.turn{animation:none}#bar,#toast{transition:none}}
 </style>
 <main>
 <header><h1>Météo-Karten</h1><button id="gear" aria-label="Einstellungen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button></header>
@@ -355,11 +382,11 @@ let M=null,mi=0,mres={};
 function coded(msg){M=msg;mi=0;mres={};drawCoded()}
 function drawCoded(){const G=M.G,items=G.map((x,i)=>x.br?`<span class="br"></span>`:`<button data-i="${i}" class="${i==mi?"cur":""} ${i in mres?"k"+mres[i]:""}">${esc(x.g)}</button>`).join("");
 const real=G.filter(x=>!x.br),doneN=Object.keys(mres).length,okN=Object.values(mres).filter(Boolean).length,x=G[mi];
-$("tr").innerHTML=`${ctl()}${MNOTE?`<p class="n"><span style="color:var(--gr)">${MNOTE}</span></p>`:""}<p class="n"><span>${M.title} entschlüsseln</span><span>${doneN}/${real.length} · gewusst ${okN}</span></p><div class="msg" id="mg">${items}=</div>
+$("tr").innerHTML=`<div class="tgrid"><div class="tctl">${ctl()}</div><div class="twork">${MNOTE?`<p class="n"><span style="color:var(--gr)">${MNOTE}</span></p>`:""}<p class="n"><span>${M.title} entschlüsseln</span><span>${doneN}/${real.length} · gewusst ${okN}</span></p><div class="msg" id="mg">${items}=</div>
 ${doneN==real.length?`<div class="ask">${bi(`Done: ${okN} of ${real.length} groups known`,`Fertig: ${okN} von ${real.length} Gruppen gewusst`)}</div>`:
 `<div class="ask"><div class="hint">Was bedeutet diese Gruppe?</div><code>${esc(x.g)}</code><div class="ans" id="an" hidden>${esc(x.en)}<small>${esc(x.de)}</small></div></div>
 <button class="wide" id="rv">Auflösen</button><div class="two" id="rt" hidden><button class="no" id="r0">Nicht gewusst</button><button class="ok" id="r1">Gewusst</button></div>`}
-<div class="row" style="margin-top:10px"><button id="all">Alles auflösen</button><button id="nx">Neue Meldung</button></div><div id="tb"></div>`;
+<div class="row" style="margin-top:10px"><button id="all">Alles auflösen</button><button id="nx">Neue Meldung</button></div><div id="tb"></div></div></div>`;
 $("mg").onclick=v=>{const b=v.target.closest("button");if(b){mi=+b.dataset.i;drawCoded()}};
 $("nx").onclick=train;bindAll();$("all").onclick=()=>{$("tb").innerHTML=`<table>${G.filter(x=>!x.br).map(x=>`<tr><td>${esc(x.g)}</td><td>${esc(x.en)}<small>${esc(x.de)}</small></td></tr>`).join("")}</table>`};
 if($("rv")){$("rv").onclick=()=>{$("an").hidden=0;$("rv").hidden=1;$("rt").hidden=0};$("r0").onclick=()=>rate(0);$("r1").onclick=()=>rate(1)}}
