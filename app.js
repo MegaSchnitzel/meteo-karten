@@ -208,7 +208,9 @@ return{title:kind,G}}
 /* Steuerung: nur echte Meldungen, keine Einstellungen */
 let MNOTE="",MSRC="",MX="",MCAT="",APT=S("apt","");try{localStorage.removeItem("dt")}catch(e){}const KIND=()=>tmode=="taf"?"TAF":"METAR";
 /* Stationen (data/stations.json, tools/fetch_stations.py): Pisten aus AIP France oder von zwei Quellen bestätigt. ST[icao]={n,c,la,lo,taf,rw,src} */
-let ST={},CCN={},APC=S("apc",""),APR=S("aptr",[]),APQ="";
+let ST={},CCN={},APC=S("apc",""),APR=S("aptr",[]),APQ="",KP=0;
+/* eigene Tastatur für die Suche auf Touch-Geräten (Tim, 16.12.): die iPhone-Tastatur verdeckt sonst den Bildschirm */
+const TOUCH=matchMedia("(pointer:coarse)").matches,KPK=[..."1234567890QWERTYUIOPASDFGHJKL-ZXCVBNM/","⌫"];
 const STP=fetch("data/stations.json").then(r=>r.json()).then(j=>{CCN=j.cc||{};for(const r of j.st)ST[r[0]]={n:r[1],c:r[2],la:r[3],lo:r[4],taf:r[5],rw:r[6]?r[6].split(" "):[],src:r[7]||""}}).catch(e=>{});
 const nmOf=ic=>{const a=AP.find(a=>a[0]==ic);return a?a[1]:ST[ic]?ST[ic].n:ic},ccOf=ic=>ST[ic]?ST[ic].c:/^ED/.test(ic)?"DE":/^LF/.test(ic)?"FR":"";
 const rwEnds=ic=>[...new Set(((ST[ic]||{}).rw||[]).flatMap(r=>r.split("/")))].sort();
@@ -220,12 +222,16 @@ const l=APC=="*"?APR.filter(i=>ST[i]):Object.keys(ST).filter(i=>ST[i].c==APC).so
 return`<option value="">Flughafen wählen …</option>${l.map(apOpt).join("")}`};
 const ccList=()=>{const k=Object.keys(CCN).sort((a,b)=>(a=="FR"?-2:a=="DE"?-1:0)-(b=="FR"?-2:b=="DE"?-1:0)||CCN[a].localeCompare(CCN[b],"de"));
 return`<option value="">Zufälliger Hauptflughafen</option>${APR.length?`<option value="*" ${APC=="*"?"selected":""}>Zuletzt gewählt</option>`:""}<optgroup label="Land">${k.map(c=>`<option value="${c}" ${c==APC?"selected":""}>${esc(CCN[c])}</option>`).join("")}</optgroup>`};
-const aptSel=()=>{if(APT&&!APC)APC=ccOf(APT);return`<div class="apsel"><select id="apc" aria-label="Land">${ccList()}</select>${APC||APQ?`<select id="apt" aria-label="Flughafen">${apList()}</select>`:""}<input id="aps" type="search" placeholder="Suchen: Name oder ICAO" aria-label="Flughafen suchen" value="${esc(APQ)}" autocomplete="off"></div>`};
+const aptSel=()=>{if(APT&&!APC)APC=ccOf(APT);return`<div class="apsel"><select id="apc" aria-label="Land">${ccList()}</select>${APC||APQ?`<select id="apt" aria-label="Flughafen">${apList()}</select>`:""}<input id="aps" type="search" placeholder="Suchen: Name oder ICAO" aria-label="Flughafen suchen" value="${esc(APQ)}" autocomplete="off" ${TOUCH?'readonly inputmode="none"':""}>${KP?`<div class="kp" id="kp">${KPK.map(k=>`<button data-k="${k}" ${k=="⌫"?'class="kw" aria-label="Löschen"':""}>${k}</button>`).join("")}<button data-k=" " class="kx kl">Leerzeichen</button><button data-k="C" data-c="1" class="kx">Leeren</button><button data-k="OK" class="kx">Fertig</button></div>`:""}</div>`};
 const setApt=ic=>{APT=ic;P("apt",APT);APQ="";const c=ccOf(ic);if(c){APC=c;P("apc",APC)}APR=[APT,...APR.filter(i=>i!=APT)].slice(0,8);P("aptr",APR)};
 const aptBind=()=>{const c=$("apc"),a=$("apt"),q=$("aps");if(!c)return;
 c.onchange=()=>{APC=c.value;P("apc",APC);APQ="";if(!APC){APT="";P("apt","");train(1)}else{const w=$("tr").querySelector(".apsel");w.outerHTML=aptSel();aptBind();const n=$("apt");if(n&&!n.value)n.focus()}};
 if(a)a.onchange=()=>{if(!a.value)return;setApt(a.value);train(1)};
-q.oninput=()=>{APQ=q.value.trim();const w=$("tr").querySelector(".apsel"),pos=q.selectionStart;w.outerHTML=aptSel();aptBind();const n=$("aps");n.focus();try{n.setSelectionRange(pos,pos)}catch(e){}}};
+q.oninput=()=>{APQ=q.value.trim();const w=$("tr").querySelector(".apsel"),pos=q.selectionStart;w.outerHTML=aptSel();aptBind();const n=$("aps");n.focus();try{n.setSelectionRange(pos,pos)}catch(e){}};
+const rer=()=>{$("tr").querySelector(".apsel").outerHTML=aptSel();aptBind()};
+if(TOUCH)q.onclick=()=>{if(!KP){KP=1;rer()}};
+const kp=$("kp");if(kp)kp.onclick=v=>{const b=v.target.closest("button");if(!b)return;const k=b.dataset.k;buzz(8);
+if(k=="OK"){KP=0;rer();const n=$("apt");if(n&&APQ.length>=2)n.focus();return}APQ=k=="⌫"?APQ.slice(0,-1):b.dataset.c?"":(APQ+k).replace(/^ +/,"");rer()}};
 function obsDate(raw){const m=raw.match(/\b(\d{2})(\d{2})(\d{2})Z\b/);if(!m)return null;const n=new Date();
 let o=new Date(Date.UTC(n.getUTCFullYear(),n.getUTCMonth(),+m[1],+m[2],+m[3]));if(o-n>86400000)o=new Date(Date.UTC(n.getUTCFullYear(),n.getUTCMonth()-1,+m[1],+m[2],+m[3]));return o}
 const ago=o=>{const a=Math.round((Date.now()-o)/60000);return a<0||a>4320?"":` · vor ${a<120?a+" min":Math.round(a/60)+" h"}`};
@@ -258,18 +264,15 @@ return`<p class="hint" style="margin:6px 0 0">Originaltext von aviationweather.g
 let M=null,mi=0,mres={};
 // Meldungsart (METAR, SPECI, TAF) ist keine Gruppe zum Entschlüsseln: weglassen
 function coded(msg){const G=msg.G.slice();if(G[0]&&/^(METAR|SPECI|TAF)$/.test(G[0].g))G.shift();M={...msg,G};mi=0;mres={};drawCoded()}
-function drawCoded(){const G=M.G,items=G.map((x,i)=>x.br?`<span class="br"></span>`:`<button data-i="${i}" class="${i==mi?"cur":""} ${i in mres?"k"+mres[i]:""}">${esc(x.g)}</button>`).join("");
-const real=G.filter(x=>!x.br),doneN=Object.keys(mres).length,okN=Object.values(mres).filter(Boolean).length,x=G[mi];
-$("tr").innerHTML=`<div class="twork">${aptSel()}${MNOTE?`<p class="n"><span style="color:var(--gr)">${MNOTE}</span>${MCAT}</p>`:""}<p class="n"><span>${M.title} entschlüsseln</span><span>${doneN}/${real.length} · gewusst ${okN}</span></p><div class="msg" id="mg">${items}=</div>
-${doneN==real.length?`<div class="ask">${bi(`Done: ${okN} of ${real.length} groups known`,`Fertig: ${okN} von ${real.length} Gruppen gewusst`)}</div>`:
-`<div class="ask"><div class="hint">Was bedeutet diese Gruppe?</div><code>${esc(x.g)}</code><div class="ans" id="an" hidden>${esc(x.en)}<small>${esc(x.de)}</small></div></div>
-<button class="wide" id="rv">Auflösen</button><div class="two" id="rt" hidden><button class="no" id="r0">Nicht gewusst</button><button class="ok" id="r1">Gewusst</button></div>`}
-<div class="row" style="margin-top:10px"><button id="all">Alles auflösen</button><button id="nx">${APT?"Aktualisieren":"Nächste Meldung"}</button></div><div id="tb"></div>${MX}${srcLine()}</div>`;tlBind();vxBind();
-$("mg").onclick=v=>{const b=v.target.closest("button");if(b){mi=+b.dataset.i;drawCoded()}};
-$("nx").onclick=()=>{train(!!APT)};aptBind();$("all").onclick=()=>{$("tb").innerHTML=`<table>${G.filter(x=>!x.br).map(x=>`<tr><td>${esc(x.g)}</td><td>${esc(x.en)}<small>${esc(x.de)}</small></td></tr>`).join("")}</table>`};
-if($("rv")){$("rv").onclick=()=>{$("an").hidden=0;$("rv").hidden=1;$("rt").hidden=0};$("r0").onclick=()=>rate(0);$("r1").onclick=()=>rate(1)}}
-function rate(ok){mres[mi]=ok?1:0;if(!ok)errAdd(M.G[mi]);tstat(tmode=="taf"?"taf":"metar",ok);subBadge();buzz(ok?15:[30,40,30]);tick();const G=M.G;let n=-1;
-for(let k=1;k<=G.length;k++){const j=(mi+k)%G.length;if(!G[j].br&&!(j in mres)){n=j;break}}if(n>=0)mi=n;drawCoded()}
+function drawCoded(){const G=M.G,items=G.map((x,i)=>x.br?`<span class="br"></span>`:`<button data-i="${i}" class="${i==mi?"cur":""}">${esc(x.g)}</button>`).join(""),x=G[mi];
+/* direkt aufgelöst (Tim, 16.12.): kein Auflösen-Knopf, kein Gewusst/Nicht gewusst. Gruppe antippen zeigt sie oben groß, darunter alle Gruppen */
+$("tr").innerHTML=`<div class="twork">${aptSel()}${MNOTE?`<p class="n"><span style="color:var(--gr)">${MNOTE}</span>${MCAT}</p>`:""}<p class="n"><span>${M.title} entschlüsselt</span><span>Gruppe antippen</span></p><div class="msg" id="mg">${items}=</div>
+<div class="ask" id="ak"><code>${esc(x.g)}</code><div class="ans" id="an">${esc(x.en)}<small>${esc(x.de)}</small></div></div>
+<button class="wide" id="nx" style="margin-top:10px">${APT?"Aktualisieren":"Nächste Meldung"}</button><div id="tb"><table>${G.map((y,i)=>y.br?"":`<tr data-i="${i}" class="${i==mi?"cur":""}"><td>${esc(y.g)}</td><td>${esc(y.en)}<small>${esc(y.de)}</small></td></tr>`).join("")}</table></div>${MX}${srcLine()}</div>`;tlBind();vxBind();
+const pickG=i=>{mi=i;const y=G[i];$("ak").innerHTML=`<code>${esc(y.g)}</code><div class="ans" id="an">${esc(y.en)}<small>${esc(y.de)}</small></div>`;
+$("mg").querySelectorAll("button").forEach(b=>b.classList.toggle("cur",+b.dataset.i==i));$("tb").querySelectorAll("tr").forEach(r=>r.classList.toggle("cur",+r.dataset.i==i))};
+$("mg").onclick=v=>{const b=v.target.closest("button");if(b)pickG(+b.dataset.i)};$("tb").onclick=v=>{const r=v.target.closest("tr");if(r){pickG(+r.dataset.i);$("ak").scrollIntoView({block:"nearest",behavior:"smooth"})}};
+$("nx").onclick=()=>{train(!!APT)};aptBind()}
 /* ===== Flugwetter-Kategorie (VFR/MVFR/IFR/LIFR) =====
    Einteilung wie bei aviationweather.gov (NOAA/FAA, https://aviationweather.gov/gfa/help/):
    LIFR: Wolkenuntergrenze unter 500 ft und/oder Sicht unter 1 SM; IFR: 500 bis unter 1000 ft und/oder 1 bis unter 3 SM;
