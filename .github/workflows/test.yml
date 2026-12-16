@@ -1,5 +1,5 @@
 name: Tests
-# Prüft Entschlüsselung und alle Pisten/Stationen gegen aviationweather.gov (bei jeder Änderung und jeden Montag)
+# Prüft Entschlüsselung und alle Pisten/Stationen gegen aviationweather.gov, OurAirports und AIP France (bei jeder Änderung und jeden Montag)
 on:
   push:
     branches: [main]
@@ -16,4 +16,5 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+      - run: sudo apt-get install -y poppler-utils
       - run: node --test test/*.test.mjs
