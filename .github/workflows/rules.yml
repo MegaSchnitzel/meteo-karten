@@ -1,4 +1,4 @@
-# Prüft jede Woche, ob die EASA eine neue Fassung der Regeln (Part-NCO, Part-CAT, SERA) veröffentlicht hat.
+# Prüft jede Woche, ob die EASA eine neue Fassung der Regeln (Part-NCO, Part-CAT, SERA, Part-FCL, Part-MED) veröffentlicht hat.
 # Wenn ja: data/rules.json neu bauen, geänderte Regeln markieren, Seite neu veröffentlichen
 # und ein Issue mit der Liste der geänderten Regeln anlegen (Karten-Zusammenfassungen prüfen).
 name: Regeltexte aktualisieren
