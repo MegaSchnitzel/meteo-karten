@@ -60,11 +60,7 @@ e.innerHTML=!c?bi("Stapel geschafft","Teste dich jetzt im Quiz oder wähle eine 
 e.style.transform="";e.style.borderColor="";e.className="card"+(flip?" f":"");if(turn){void e.offsetWidth;e.classList.add("turn")}}
 function mark(ok){const c=Q.shift();if(!c)return;const k=id(c);if(ok){K[k]=lv(c)+1;if(K[k]>=3)delete W[k]}else{K[k]=0;W[k]=1}
 P("k",K);P("w",W);buzz(ok?15:[30,40,30]);if(!ok)Q.splice(Math.min(4,Q.length),0,c);else if(K[k]<3)Q.push(c);flip=0;show();tick()}
-let x0=null,y0=0,dx=0,dy=0,sw=0;const cd=$("c");cd.addEventListener("touchmove",v=>v.preventDefault(),{passive:false});
-cd.onpointerdown=v=>{x0=v.clientX;y0=v.clientY;dx=dy=0;sw=0;try{cd.setPointerCapture(v.pointerId)}catch(_){}};
-cd.onpointermove=v=>{if(x0===null)return;dx=v.clientX-x0;dy=Math.min(0,v.clientY-y0);if(Math.hypot(dx,dy)>10){sw=1;cd.style.transform=`translate(${dx}px,${dy}px) rotate(${dx/25}deg)`;cd.style.borderColor=dx>40||dy<-40?"var(--gr)":dx<-40?"var(--rd)":""}};
-cd.onpointerup=cd.onpointercancel=v=>{if(x0===null)return;x0=null;const up=-dy>70&&-dy>Math.abs(dx);if(v.type=="pointerup"&&(up||Math.abs(dx)>60))mark(up||dx>0);else if(sw)show()};
-cd.onclick=()=>{if(sw){sw=0;return}if(Q[0]){flip^=1;show(1)}};
+const cd=$("c");cd.onclick=()=>{if(Q[0]){flip^=1;show(1)}};
 $("no").onclick=()=>mark(0);$("ok").onclick=()=>mark(1);
 $("s").onclick=()=>{shuf(Q);flip=0;show()};$("r").onclick=v=>{rev^=1;flip=0;v.target.classList.toggle("on",!!rev);show()};
 $("z").onclick=v=>sure(v.currentTarget,`„${deck}“ wirklich zurücksetzen? Nochmal tippen`,()=>{mine().forEach(c=>{delete K[id(c)];delete W[id(c)]});P("k",K);P("w",W);toast("Kategorie zurückgesetzt");go()});
@@ -208,7 +204,8 @@ const srcLine=()=>{if(!MSRC||!WXD)return"";const u=new Date(WXD.updated),age=Mat
 return`<p class="hint" style="margin:6px 0 0">Originaltext von aviationweather.gov (NOAA), abgerufen ${t} · <a href="https://aviationweather.gov/data/${KIND().toLowerCase()}/?ids=${MSRC}" target="_blank" rel="noopener" style="color:var(--cy)">selbst prüfen</a></p>${age>60?`<p class="hint" style="margin:6px 0 0;color:var(--rd)">Achtung: Diese Daten sind ${age<180?age+" min":Math.round(age/60)+" h"} alt. Normal sind 5 bis 15 min.</p>`:""}`};
 /* Entschlüsseln Schritt für Schritt */
 let M=null,mi=0,mres={};
-function coded(msg){M=msg;mi=0;mres={};drawCoded()}
+// Meldungsart (METAR, SPECI, TAF) ist keine Gruppe zum Entschlüsseln: weglassen
+function coded(msg){const G=msg.G.slice();if(G[0]&&/^(METAR|SPECI|TAF)$/.test(G[0].g))G.shift();M={...msg,G};mi=0;mres={};drawCoded()}
 function drawCoded(){const G=M.G,items=G.map((x,i)=>x.br?`<span class="br"></span>`:`<button data-i="${i}" class="${i==mi?"cur":""} ${i in mres?"k"+mres[i]:""}">${esc(x.g)}</button>`).join("");
 const real=G.filter(x=>!x.br),doneN=Object.keys(mres).length,okN=Object.values(mres).filter(Boolean).length,x=G[mi];
 $("tr").innerHTML=`<div class="twork">${aptSel()}${MNOTE?`<p class="n"><span style="color:var(--gr)">${MNOTE}</span>${MCAT}</p>`:""}<p class="n"><span>${M.title} entschlüsseln</span><span>${doneN}/${real.length} · gewusst ${okN}</span></p><div class="msg" id="mg">${items}=</div>
