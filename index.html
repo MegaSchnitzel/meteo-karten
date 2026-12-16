@@ -136,5 +136,8 @@ main:has(#decks[hidden]) #train,main:has(#decks[hidden]) #set{grid-column:1/-1}
 <div id="toast" role="status"></div>
 <script src="cards.js"></script>
 <script src="app.js"></script>
-<script>if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js")</script>
+<script>/* Neue Version sofort laden: wenn ein neuer Offline-Speicher übernimmt, Seite einmal neu laden */
+if("serviceWorker" in navigator){const had=!!navigator.serviceWorker.controller;let done=0;
+navigator.serviceWorker.addEventListener("controllerchange",()=>{if(had&&!done){done=1;location.reload()}});
+navigator.serviceWorker.register("sw.js").then(r=>{const up=()=>r.update().catch(()=>{});document.addEventListener("visibilitychange",()=>{if(!document.hidden)up()});setInterval(up,600000)})}</script>
 </html>
