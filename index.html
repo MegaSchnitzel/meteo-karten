@@ -95,6 +95,19 @@ textarea{width:100%;min-height:90px;font:13px ui-monospace,Menlo,monospace;margi
 .bar.chg{border-style:dashed}.bar.fc-VFR{color:var(--gr)}.bar.fc-MVFR{color:var(--bl)}.bar.fc-IFR{color:var(--rd)}.bar.fc-LIFR{color:var(--pu)}
 .now{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--mg);z-index:2;pointer-events:none}
 #tld{margin-top:8px;line-height:1.5}#tld .fc{vertical-align:middle}
+/* VFR-Check */
+.vhead{display:flex;justify-content:space-between;gap:10px;align-items:center;border:1px solid currentColor;border-radius:12px;padding:12px 14px;margin-top:4px;background:color-mix(in srgb,currentColor 12%,var(--p))}
+.vhead b{font:700 30px/1 'Barlow Condensed',system-ui,sans-serif;letter-spacing:.02em}.vhead small{color:var(--ink);font-size:13px}
+.vmeta{text-align:right;font-weight:600;font-size:14px;color:var(--ink)}.vmeta small{font-weight:400;color:var(--mut)}
+.v-ok,.v-go{color:var(--gr)}.v-no{color:var(--rd)}.v-sv,.v-tp{color:var(--am)}.v-na{color:var(--mut)}
+.vx{background:var(--p);border:1px solid var(--line);border-radius:12px;padding:10px;margin-top:10px;overflow-x:auto}
+.vx table{border-collapse:collapse;width:100%}.vx th{font:700 13px/1.1 ui-monospace,Menlo,monospace;color:var(--mut);padding:2px 1px;text-align:center}.vx th small{font-size:10px;margin-top:2px}
+.vx th.vnow{color:var(--mg)}.vx td{padding:3px 1px;text-align:center;border-top:1px solid var(--line)}
+.vx td:first-child{text-align:left;font:600 13px/1.15 system-ui,sans-serif;color:var(--ink);white-space:normal;min-width:96px;padding-right:6px}.vx td:first-child small{font-size:11px;margin-top:2px}
+.vc{width:100%;min-width:30px;height:34px;padding:0;border:1px solid currentColor;border-radius:7px;font:700 17px/1 system-ui,sans-serif;background:color-mix(in srgb,currentColor 16%,var(--p))}
+.vc.sel{box-shadow:0 0 0 2px var(--mg)}.vr{display:flex;gap:10px;align-items:flex-start;margin:6px 0;font-size:14px}.vr .vc{flex:0 0 34px;width:34px;height:30px;display:inline-flex;align-items:center;justify-content:center}
+.vwarn{margin:10px 0 0;font-size:13px;color:var(--am)}.vwarn small{font-size:12px}
+.vxs{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;width:100%;text-align:left;font-weight:700;font-size:14px}.vxs .vgo{margin-left:auto;color:var(--cy);font-size:20px}
 /* Übersicht */
 .ov{display:grid;gap:6px}.ovr{display:flex;gap:10px;align-items:center;text-align:left;width:100%;padding:10px 12px}.ovn{min-width:0}.ovn small{font-size:12px;font-weight:400}
 .lqm{font-size:16px;display:block;word-break:break-word}
@@ -175,7 +188,7 @@ b.rule small{font:600 13px/1.2 system-ui,sans-serif;letter-spacing:.06em;color:v
 
 <section id="quiz" hidden><nav class="seg" id="qm"><button data-q="0" class="on">Symbol → Bedeutung</button><button data-q="1">Bedeutung → Symbol</button></nav><div id="qz"></div></section>
 
-<section id="train" hidden><nav class="seg" id="sub"><button data-t="metar" class="on">METAR</button><button data-t="taf">TAF</button><button data-t="lq">Quiz</button><button data-t="ov">Übersicht</button><button data-t="err">Fehler</button></nav><div id="tr"></div></section>
+<section id="train" hidden><nav class="seg" id="sub"><button data-t="metar" class="on">METAR</button><button data-t="taf">TAF</button><button data-t="vfr">VFR</button><button data-t="lq">Quiz</button><button data-t="ov">Übersicht</button><button data-t="err">Fehler</button></nav><div id="tr"></div></section>
 
 <section id="list" hidden><input type="search" id="f" placeholder="Symbol oder Abkürzung suchen"><div id="l"></div></section>
 

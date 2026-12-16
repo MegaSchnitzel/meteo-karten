@@ -116,7 +116,7 @@ $("rdx").onclick=closeD;$("det").onclick=()=>{if(Q[0])details(Q[0])};
 /* ===== Training ===== */
 $("sub").onclick=v=>{const b=v.target.closest("button");if(!b)return;tmode=b.dataset.t;train()};
 function train(){seg($("sub"),"t",tmode);subBadge();MNOTE="";MSRC="";MX="";M=null;TL=null;if(tmode=="err")return errView();if(!WXLOAD&&Date.now()-WXT>120000){WXLOAD=1;noWx();return loadWx()}
-if(WXD)return tmode=="lq"?liveQuiz():tmode=="ov"?overview():realWx();noWx()}
+if(WXD)return tmode=="lq"?liveQuiz():tmode=="ov"?overview():tmode=="vfr"?vfrView():realWx();noWx()}
 /* Bausteine für METAR und TAF */
 const AP_DE=[["EDDF", "Frankfurt", ["25R", "25C", "07L"]], ["EDDM", "München", ["26R", "26L", "08L"]], ["EDDB", "Berlin Brandenburg", ["25R", "25L", "07L"]], ["EDDH", "Hamburg", ["23", "05", "33"]], ["EDDL", "Düsseldorf", ["23R", "23L", "05R"]], ["EDDK", "Köln/Bonn", ["14L", "32R", "24"]], ["EDDS", "Stuttgart", ["25", "07"]], ["EDDN", "Nürnberg", ["28", "10"]], ["EDDP", "Leipzig/Halle", ["26R", "26L", "08L"]], ["EDDV", "Hannover", ["27R", "27L", "09L"]], ["EDDW", "Bremen", ["27", "09"]], ["EDDC", "Dresden", ["22", "04"]], ["EDDE", "Erfurt-Weimar", ["28", "10"]], ["EDDG", "Münster/Osnabrück", ["25", "07"]], ["EDLW", "Dortmund", ["24", "06"]], ["EDDR", "Saarbrücken", ["27", "09"]], ["EDNY", "Friedrichshafen", ["24", "06"]], ["EDFH", "Frankfurt-Hahn", ["21", "03"]]],AP_FR=[["LFPG", "Paris-Charles de Gaulle", ["26L", "27R", "09L"]], ["LFPO", "Paris-Orly", ["24", "06"]], ["LFPB", "Paris-Le Bourget", ["27", "07"]], ["LFOB", "Beauvais", ["30", "12"]], ["LFMN", "Nice", ["04L", "22R"]], ["LFLL", "Lyon", ["35R", "17L"]], ["LFML", "Marseille", ["31R", "13L"]], ["LFBO", "Toulouse", ["32L", "14R"]], ["LFSB", "Basel-Mulhouse", ["15", "33"]], ["LFBD", "Bordeaux", ["23", "05"]], ["LFRS", "Nantes", ["21", "03"]], ["LFMT", "Montpellier", ["30R", "12L"]], ["LFQQ", "Lille", ["26", "08"]], ["LFST", "Strasbourg", ["23", "05"]], ["LFRB", "Brest", ["25", "07"]], ["LFRN", "Rennes", ["28", "10"]], ["LFBZ", "Biarritz", ["27", "09"]], ["LFBP", "Pau", ["31", "13"]], ["LFMP", "Perpignan", ["33", "15"]], ["LFLC", "Clermont-Ferrand", ["26", "08"]], ["LFKJ", "Ajaccio", ["02", "20"]], ["LFKB", "Bastia", ["34", "16"]]],AP=[...AP_FR,...AP_DE];
 const g=(code,en,de)=>({g:code,en,de}),ft=h=>[(h*100).toLocaleString("en-US")+" ft",h*100+" ft"],temp=n=>n<0?"M"+pad(-n,2):pad(n,2),deg=n=>(n<0?"−":"")+Math.abs(n)+" °C";
@@ -222,13 +222,13 @@ async function loadWx(){WXT=Date.now();try{if(!/^https?:/.test(location.protocol
 const all=(await Promise.all(WXSRC.map(getWx))).filter(Boolean);if(WXD)all.push(WXD);
 if(all.length)WXD=all.reduce((a,b)=>new Date(b.updated)>new Date(a.updated)?b:a)}catch(e){}
 finally{WXLOAD=0;if(mode=="train"&&!M)train()}}
-function noWx(msg){$("tr").innerHTML=`<div class="twork">${tmode=="metar"||tmode=="taf"?aptSel():""}<div class="ask">${msg||(WXLOAD?"Echte Wetterdaten werden geladen …":"Gerade keine echten Wetterdaten verfügbar. Bitte Internetverbindung prüfen.")}</div><button class="wide" id="nx">Erneut versuchen</button></div>`;
+function noWx(msg){$("tr").innerHTML=`<div class="twork">${tmode=="metar"||tmode=="taf"||tmode=="vfr"?aptSel():""}<div class="ask">${msg||(WXLOAD?"Echte Wetterdaten werden geladen …":"Gerade keine echten Wetterdaten verfügbar. Bitte Internetverbindung prüfen.")}</div><button class="wide" id="nx">Erneut versuchen</button></div>`;
 $("nx").onclick=()=>{WXLOAD=1;M=null;noWx();loadWx()};if($("apt"))aptBind()}
 function realWx(){const k=KIND(),L=k=="METAR"?WXD.metar:(WXD.taf||{}),has=i=>k=="METAR"?!!(L[i]||[]).length:!!L[i];let ic=APT;
 if(!ic){const all=AP.map(a=>a[0]).filter(has),wet=k=="METAR"?all.filter(i=>/\s(-|\+|VC)?(TS|SH|RA|SN|DZ|FG|BR|FZ)/.test(L[i][0])):[];ic=pick(wet.length&&Math.random()<.7?wet:all)}
 const raw=ic&&(k=="METAR"?(L[ic]||[])[0]:L[ic]);if(!raw){M=null;return noWx(`Für diesen Flughafen gibt es gerade keine echte ${k}.`)}
 const nm=(AP.find(a=>a[0]==ic)||[0,ic])[1];MNOTE=`Echte ${k} · ${esc(nm)} (${ic})${ago(obsDate(raw))}`;MSRC=ic;MCAT=k=="METAR"?fcPill(metCat(raw)):"";
-MX=k=="METAR"?rwyBox(ic,raw)+FCHELP:tafTimeline(raw)+FCHELP;coded(parseMetar(raw,nm,k))}
+MX=k=="METAR"?vfrStrip(ic,raw)+rwyBox(ic,raw)+FCHELP:tafTimeline(raw)+FCHELP;coded(parseMetar(raw,nm,k))}
 const srcLine=()=>{if(!MSRC||!WXD)return"";const u=new Date(WXD.updated),age=Math.round((Date.now()-u)/60000),t=isNaN(u)?"":u.toLocaleString("de-DE",{day:"numeric",month:"numeric",hour:"2-digit",minute:"2-digit"})+" Uhr";
 return`<p class="hint" style="margin:6px 0 0">Originaltext von aviationweather.gov (NOAA), abgerufen ${t} · <a href="https://aviationweather.gov/data/${KIND().toLowerCase()}/?ids=${MSRC}" target="_blank" rel="noopener" style="color:var(--cy)">selbst prüfen</a></p>${age>60?`<p class="hint" style="margin:6px 0 0;color:var(--rd)">Achtung: Diese Daten sind ${age<180?age+" min":Math.round(age/60)+" h"} alt. Normal sind 5 bis 15 min.</p>`:""}`};
 /* Entschlüsseln Schritt für Schritt */
@@ -241,7 +241,7 @@ $("tr").innerHTML=`<div class="twork">${aptSel()}${MNOTE?`<p class="n"><span sty
 ${doneN==real.length?`<div class="ask">${bi(`Done: ${okN} of ${real.length} groups known`,`Fertig: ${okN} von ${real.length} Gruppen gewusst`)}</div>`:
 `<div class="ask"><div class="hint">Was bedeutet diese Gruppe?</div><code>${esc(x.g)}</code><div class="ans" id="an" hidden>${esc(x.en)}<small>${esc(x.de)}</small></div></div>
 <button class="wide" id="rv">Auflösen</button><div class="two" id="rt" hidden><button class="no" id="r0">Nicht gewusst</button><button class="ok" id="r1">Gewusst</button></div>`}
-<div class="row" style="margin-top:10px"><button id="all">Alles auflösen</button><button id="nx">${APT?"Aktualisieren":"Nächste Meldung"}</button></div><div id="tb"></div>${MX}${srcLine()}</div>`;tlBind();
+<div class="row" style="margin-top:10px"><button id="all">Alles auflösen</button><button id="nx">${APT?"Aktualisieren":"Nächste Meldung"}</button></div><div id="tb"></div>${MX}${srcLine()}</div>`;tlBind();vxBind();
 $("mg").onclick=v=>{const b=v.target.closest("button");if(b){mi=+b.dataset.i;drawCoded()}};
 $("nx").onclick=()=>{if(APT)WXT=0;train()};aptBind();$("all").onclick=()=>{$("tb").innerHTML=`<table>${G.filter(x=>!x.br).map(x=>`<tr><td>${esc(x.g)}</td><td>${esc(x.en)}<small>${esc(x.de)}</small></td></tr>`).join("")}</table>`};
 if($("rv")){$("rv").onclick=()=>{$("an").hidden=0;$("rv").hidden=1;$("rt").hidden=0};$("r0").onclick=()=>rate(0);$("r1").onclick=()=>rate(1)}}
@@ -307,7 +307,7 @@ for(const e of ev){if(e.t>t0&&e.t<=b){base.push({from:t0,to:e.t,st});t0=e.t}st=e
 if(t0<b)base.push({from:t0,to:b,st});
 const stAt=t=>{let r=state[0].st;for(const x of state)if(x.t<=t)r=x.st;return r};
 return{from:a,to:b,base:base.map(x=>({...x,toks:flat(x.st),cat:fcat(cond(flat(x.st)))})),
-chg:S.filter(s=>s.type!="BASE"&&s.type!="FM").map(s=>({...s,cat:fcat(cond(flat(apply(stAt(s.from),s.toks))))}))}}
+chg:S.filter(s=>s.type!="BASE"&&s.type!="FM").map(s=>{const full=flat(apply(stAt(s.from),s.toks));return{...s,full,cat:fcat(cond(full))}})}}
 const utcH=t=>{const d=new Date(t);return`${d.getUTCDate()}. ${pad(d.getUTCHours(),2)}:${pad(d.getUTCMinutes(),2)}`};
 let TL=null;
 function tafTimeline(raw){const P=tafParse(raw);TL=P;if(!P||P.to<=P.from)return"";const span=P.to-P.from,x=t=>Math.max(0,Math.min(100,100*(t-P.from)/span));
@@ -322,6 +322,87 @@ ${rows.map(r=>`<div class="tr"><span class="tlab">${esc(r.lab)}<small>${r.sub}</
 function tlBind(){const e=$("tl");if(!e||!TL)return;e.onclick=v=>{const b=v.target.closest(".bar");if(!b)return;const k=b.dataset.k,s=k[0]=="b"?TL.base[+k.slice(1)]:TL.chg[+k.slice(1)];
 const what=k[0]=="b"?["Main forecast (without TEMPO/PROB)","Hauptvorhersage (ohne TEMPO/PROB)"]:/BECMG/.test(s.type)?["Gradual change, valid after the period","Allmähliche Änderung, gilt nach dem Zeitraum weiter"]:/TEMPO/.test(s.type)?["Temporary, each under 1 h, less than half the period","Zeitweise, jeweils unter 1 h und weniger als die halbe Zeit"]:["Probability of the conditions","Wahrscheinlichkeit dieser Bedingungen"];
 $("tld").innerHTML=`<b style="color:var(--mg)">${esc(s.code||"")}</b> ${utcH(s.from)} – ${utcH(s.to)} UTC · ${fcPill(s.cat)}<br>${esc(s.toks.join(" ")||"–")}<br>${esc(what[0])}<small>${esc(what[1])}</small>`}}
+/* ===== VFR-Check nach Luftraum („Kann ich fliegen?“) =====
+   Quellen: SERA.5001 Tabelle S5-1, SERA.5005 (b) Kontrollzone, (c) Nacht, (f) Mindesthöhe, SERA.5010 (c) Special VFR
+   (VO (EU) 923/2012, EUR-Lex, konsolidiert 01.05.2025); AIP VFR Deutschland ENR 1-3 (DFS); AIP France ENR 1.2 (SIA, AIRAC 12/26).
+   Annahmen der App: Flugzeug (kein Hubschrauber) mit höchstens 140 kt IAS, Flug in Platznähe, Mindesthöhe 500 ft über Grund. */
+const APLL={EDDB:[52.36,13.5],EDDC:[51.13,13.77],EDDE:[50.98,10.96],EDDF:[50.04,8.57],EDDG:[52.13,7.69],EDDH:[53.63,10],EDDK:[50.87,7.13],EDDL:[51.28,6.76],EDDM:[48.35,11.79],EDDN:[49.5,11.08],EDDP:[51.42,12.23],EDDR:[49.22,7.11],EDDS:[48.69,9.22],EDDV:[52.46,9.69],EDDW:[53.05,8.79],EDFH:[49.94,7.26],EDLW:[51.52,7.62],EDNY:[47.67,9.51],
+LFBD:[44.83,-.71],LFBO:[43.63,1.36],LFBP:[43.38,-.42],LFBZ:[43.47,-1.53],LFKB:[42.55,9.49],LFKJ:[41.92,8.8],LFLC:[45.79,3.16],LFLL:[45.72,5.09],LFML:[43.44,5.22],LFMN:[43.66,7.21],LFMP:[42.74,2.87],LFMT:[43.58,3.96],LFOB:[49.45,2.12],LFPB:[48.97,2.44],LFPG:[49,2.56],LFPO:[48.73,2.38],LFQQ:[50.57,3.1],LFRB:[48.45,-4.42],LFRN:[48.07,-1.73],LFRS:[47.15,-1.61],LFSB:[47.6,7.53],LFST:[48.54,7.63]};
+// Sonnenhöhe in Grad (Näherung, genau auf wenige Minuten). Nacht = Sonne tiefer als 6° unter dem Horizont (Ende/Beginn der bürgerlichen Dämmerung)
+function sunEl(t,lat,lon){const r=Math.PI/180,n=(t-946728000000)/864e5,L=(280.46+.9856474*n)%360,g=(357.528+.9856003*n)*r,lam=(L+1.915*Math.sin(g)+.02*Math.sin(2*g))*r,eps=(23.439-4e-7*n)*r;
+const ra=Math.atan2(Math.cos(eps)*Math.sin(lam),Math.cos(lam)),dec=Math.asin(Math.sin(eps)*Math.sin(lam)),H=((280.46061837+360.98564736629*n+lon)*r-ra);
+return Math.asin(Math.sin(lat*r)*Math.sin(dec)+Math.cos(lat*r)*Math.cos(dec)*Math.cos(H))/r}
+const isNight=(t,ic)=>{const p=APLL[ic];return p?sunEl(t,p[0],p[1])<-6:null};
+function nightSwitch(t,ic){const n=isNight(t,ic);if(n==null)return null;for(let x=t+3e5;x<t+864e5;x+=3e5)if(isNight(x,ic)!=n)return x;return null}
+// Sicht, Hauptwolkenuntergrenze (BKN/OVC/VV), tiefste Wolke überhaupt, Gewitter/CB
+function vfrCond(toks){const c=cond(toks);let low;
+for(const t of toks){let m;if(m=t.match(/^(FEW|SCT|BKN|OVC)(\d{3})/)||t.match(/^(VV)(\d{3})$/))low=Math.min(low==null?Infinity:low,+m[2]*100);
+else if(/^(CAVOK|NSC|SKC|CLR|NCD)$/.test(t)&&low==null)low=Infinity}
+return{vis:c.vis,ceil:c.ceil,low,cb:toks.some(t=>/^(FEW|SCT|BKN|OVC)\d{3}(CB|TCU)$/.test(t)),ts:toks.some(t=>/TS/.test(t)&&!!wxDecode(t))}}
+const vKm=m=>m>=10000?"10 km+":m>=5000?(Math.round(m/100)/10+" km").replace(".",","):Math.round(m)+" m",vFt=f=>f==Infinity?"none":f+" ft";
+const VROWS=[["ctr","CTR · take-off/landing","Kontrollzone · Start/Landung","CTR"],["cde","C · D · E · higher G","C · D · E · G über 1000 ft GND","C·D·E"],["g","G low","G bis 1000 ft GND/3000 ft MSL","G low"]];
+// Bewertung je Luftraum: ok | sv (nur Special VFR) | no | na (Angabe fehlt)
+function vfrEval(c,night){const R={},why=(k,en,de)=>R[k].w.push([en,de]),un=c.vis==null;
+VROWS.forEach(r=>R[r[0]]={st:"ok",w:[]});const bad=k=>{if(R[k].st!="na")R[k].st="no"};
+// Kontrollzone: Bodensicht 5 km und Hauptwolkenuntergrenze 1500 ft (SERA.5005 b)
+if(un||c.ceil===undefined)R.ctr.st="na";else{if(c.vis<5000){bad("ctr");why("ctr",`Visibility ${vKm(c.vis)} < 5 km`,`Sicht ${vKm(c.vis)} < 5 km`)}
+if(c.ceil<1500){bad("ctr");why("ctr",`Ceiling ${c.ceil} ft < 1,500 ft`,`Hauptwolkenuntergrenze ${c.ceil} ft < 1500 ft`)}
+if(R.ctr.st=="no"&&!night&&c.vis>=1500&&c.ceil>=600){R.ctr.st="sv";why("ctr","Only with ATC clearance (Special VFR, day: min. 1,500 m and 600 ft)","Nur mit Freigabe (Special VFR, bei Tag: mind. 1500 m und 600 ft)")}}
+// C, D, E (und G oberhalb 1000 ft GND/3000 ft MSL): 5 km, 1000 ft unter den Wolken + 500 ft Mindesthöhe = Wolken ab 1500 ft
+if(un||c.low===undefined)R.cde.st="na";else{if(c.vis<5000){bad("cde");why("cde",`Visibility ${vKm(c.vis)} < 5 km`,`Sicht ${vKm(c.vis)} < 5 km`)}
+if(c.low<1500){bad("cde");why("cde",`Clouds at ${c.low} ft: 1,000 ft below cloud + 500 ft min. height needs 1,500 ft`,`Wolken ab ${c.low} ft: 1000 ft Abstand nach unten + 500 ft Mindesthöhe braucht 1500 ft`)}
+if(night&&c.ceil<1500){bad("cde");why("cde",`Night: ceiling ${c.ceil} ft < 1,500 ft`,`Nacht: Hauptwolkenuntergrenze ${c.ceil} ft < 1500 ft`)}}
+// G tief: Tag 1500 m (bis 140 kt IAS), frei von Wolken, Erdsicht. Nacht: 5 km und Hauptwolkenuntergrenze 1500 ft (SERA.5005 c)
+if(un||c.low===undefined)R.g.st="na";else{const mv=night?5000:1500;
+if(c.vis<mv){bad("g");why("g",`Visibility ${vKm(c.vis)} < ${vKm(mv)}`+(night?" (night)":""),`Sicht ${vKm(c.vis)} < ${vKm(mv)}`+(night?" (Nacht)":""))}
+if(c.low<=500){bad("g");why("g",`Clouds at ${c.low} ft: no room above the 500 ft minimum height`,`Wolken ab ${c.low} ft: kein Platz über der Mindesthöhe 500 ft`)}
+if(night&&c.ceil<1500){bad("g");why("g",`Night: ceiling ${c.ceil} ft < 1,500 ft`,`Nacht: Hauptwolkenuntergrenze ${c.ceil} ft < 1500 ft`)}}
+VROWS.forEach(r=>{if(R[r[0]].st=="na")why(r[0],"Report gives no visibility or cloud information","Meldung ohne Angabe zu Sicht oder Wolken")});
+return R}
+const VSYM={ok:"✓",no:"✕",sv:"S",tp:"~",na:"?"};
+const vCell=(st,k)=>`<button class="vc v-${st}" data-k="${k}" aria-label="${{ok:"VFR",no:"kein VFR",sv:"nur Special VFR",tp:"zeitweise kein VFR",na:"keine Angabe"}[st]}">${VSYM[st]}</button>`;
+// TAF zu einer Stunde: Hauptzustand + zeitweise Änderungen (TEMPO, PROB, BECMG während der Umstellung)
+function tafAt(P,t,ic){const b=P.base.find(s=>s.from<=t&&t<s.to);if(!b)return null;const night=isNight(t+18e5,ic),c=vfrCond(b.toks),R=vfrEval(c,night),
+ch=P.chg.filter(s=>s.from<t+36e5&&s.to>t).map(s=>({s,R:vfrEval(vfrCond(s.full),night),c:vfrCond(s.full)}));
+const st={};VROWS.forEach(([k])=>{const v=R[k].st;st[k]=v=="ok"&&ch.some(x=>x.R[k].st!="ok"&&x.R[k].st!="na")?"tp":v});return{t,night,c,R,ch,st,toks:b.toks}}
+let VX=null;
+function vfrView(){const L=WXD.metar||{},has=i=>!!(L[i]||[]).length;let ic=APT;if(!ic||!has(ic)){const all=AP.map(a=>a[0]).filter(has);if(!APT)ic=pick(all)}
+const raw=ic&&(L[ic]||[])[0];if(!raw)return noWx("Für diesen Flughafen gibt es gerade keine echte METAR.");
+const nm=(AP.find(a=>a[0]==ic)||[0,ic])[1],de=/^ED/.test(ic),now=Date.now(),ob=obsDate(raw)||new Date(),night=isNight(now,ic),cN=vfrCond(mainToks(raw)),RN=vfrEval(cN,night);
+const cols=[{lab:"Now",sub:"METAR",st:Object.fromEntries(VROWS.map(([k])=>[k,RN[k].st])),R:RN,c:cN,night,toks:mainToks(raw).slice(1),ch:[]}];
+const traw=(WXD.taf||{})[ic],P=traw&&tafParse(traw);
+if(P){const h0=Math.floor(now/36e5)*36e5;for(let i=1;cols.length<7&&i<30;i++){const x=tafAt(P,h0+i*36e5,ic);if(x)cols.push({...x,lab:pad(new Date(x.t).getUTCHours(),2)+"Z",sub:"TAF"})}}
+VX={cols,ic};MSRC=ic;const sw=nightSwitch(now,ic),swt=sw?pad(new Date(sw).getUTCHours(),2)+":"+pad(new Date(sw).getUTCMinutes(),2)+" UTC":"";
+const head=RN.ctr.st=="ok"?["go","VFR GO","Start und Landung nach Sichtflugregeln möglich"]:RN.ctr.st=="sv"?["sv","SPECIAL VFR ONLY","Nur mit Freigabe (Special VFR)"]:RN.ctr.st=="no"?["no","VFR NO-GO","Kein Start und keine Landung nach Sichtflugregeln"]:["na","NO DATA","Die Meldung reicht für die Prüfung nicht aus"];
+const route=VROWS.slice(1).map(r=>`<span class="v-${RN[r[0]].st}">${VSYM[RN[r[0]].st]} ${esc(r[3])}</span>`).join(" ");
+$("tr").innerHTML=`<div class="twork">${aptSel()}
+<div class="vhead v-${head[0]}"><div><b>${head[1]}</b><small>${head[2]}${night&&head[0]!="no"?". Nachtflug: Nachtflugberechtigung nötig, strengere Mindestwerte":""}</small></div><div class="vmeta">${esc(nm)} (${ic})<small>${night?"☾ Night":"☀ Day"}${swt?` · ${night?"day from":"night from"} ${swt}`:""}<br>${night?"Nacht":"Tag"}${swt?` · ${night?"Tag ab":"Nacht ab"} ${swt}`:""}</small></div></div>
+<p class="n" style="margin-top:8px"><span>En route <small style="display:inline;font-size:13px">unterwegs</small> ${route}</span></p>
+${cN.ts||cN.cb?`<p class="vwarn">Thunderstorm/CB reported: keep well clear. <small>Gewitter oder CB gemeldet: großen Abstand halten.</small></p>`:""}
+<div class="vx"><table><tr><th></th>${cols.map((c,i)=>`<th class="${i?"":"vnow"}">${c.lab}<small>${c.night?"☾":c.sub}</small></th>`).join("")}</tr>
+${VROWS.map(([k,en,dg])=>`<tr><td>${esc(en)}<small>${esc(dg)}</small></td>${cols.map((c,i)=>`<td>${vCell(c.st[k],i)}</td>`).join("")}</tr>`).join("")}</table>
+<p class="hint" style="margin:6px 0 0">✓ VFR · ✕ no VFR · S Special VFR only · ~ temporarily below (TEMPO/PROB/BECMG) · ? no data. Tap a cell. <small>✓ VFR möglich · ✕ nicht möglich · S nur Special VFR · ~ zeitweise darunter · ? keine Angabe. Tippe auf ein Feld.</small></p></div>
+<div id="vxd" class="box"></div>${vfrHelp(de)}${srcLine()}</div>`;
+aptBind();vxDetail(0);$("tr").querySelector(".vx").onclick=v=>{const b=v.target.closest(".vc");if(b)vxDetail(+b.dataset.k)}}
+function vxDetail(i){const c=VX.cols[i],e=$("vxd");if(!c||!e)return;e.parentNode.querySelectorAll(".vc").forEach(b=>b.classList.toggle("sel",+b.dataset.k==i));
+const C=c.c,fx=`Visibility ${C.vis==null?"?":vKm(C.vis)} · ceiling ${C.ceil===undefined?"?":vFt(C.ceil)} · lowest cloud ${C.low===undefined?"?":vFt(C.low)}`,
+fd=`Sicht ${C.vis==null?"?":vKm(C.vis)} · Hauptwolkenuntergrenze ${C.ceil===undefined?"?":C.ceil==Infinity?"keine":C.ceil+" ft"} · tiefste Wolke ${C.low===undefined?"?":C.low==Infinity?"keine":C.low+" ft"}`;
+e.innerHTML=`<p><b style="color:var(--mg)">${i?esc(c.lab)+" · TAF":"Now · METAR"}</b> ${esc((c.toks||[]).join(" "))}</p><p class="hint" style="margin:0 0 8px">${fx}<small>${fd}${c.night?" · Nacht: strengere Regeln":""}</small></p>
+${VROWS.map(([k,en,dg])=>{const w=c.R[k].w;return`<div class="vr"><span class="vc v-${c.st[k]}">${VSYM[c.st[k]]}</span><div><b>${esc(en)}</b>${w.length?w.map(x=>`<br>${esc(x[0])}<small>${esc(x[1])}</small>`).join(""):`<small>Minima met · Mindestwerte erfüllt</small>`}</div></div>`}).join("")}
+${(c.ch||[]).map(x=>{const bad=VROWS.filter(([k])=>x.R[k].st!="ok"&&x.R[k].st!="na");return`<p class="hint" style="margin:8px 0 0"><b style="color:var(--am)">${esc(x.s.code||x.s.type)}</b> ${esc(x.s.toks.join(" "))}${bad.length?` → ${bad.map(r=>esc(r[3])).join(", ")}: ${bad.map(r=>esc(x.R[r[0]].w.map(w=>w[0]).join("; "))).join(" / ")}<small>${bad.map(r=>esc(x.R[r[0]].w.map(w=>w[1]).join("; "))).join(" / ")}</small>`:""}</p>`}).join("")}`}
+const vfrHelp=de=>`<details class="box"><summary>VFR minima and sources <small style="display:inline;font-size:13px">Mindestwerte und Quellen</small></summary><table>
+<tr><td>CTR</td><td>Ground visibility 5 km and ceiling 1,500 ft (SERA.5005 b). Special VFR by day: 1,500 m and 600 ft (SERA.5010 c)<small>Bodensicht 5 km und Hauptwolkenuntergrenze 1500 ft. Special VFR nur bei Tag: 1500 m und 600 ft</small></td></tr>
+<tr><td>C D E</td><td>5 km below FL 100 (8 km above), 1,500 m horizontal and 1,000 ft vertical from cloud. Same in G above 3,000 ft MSL / 1,000 ft GND (SERA.5001)<small>5 km unter FL 100 (darüber 8 km), Wolkenabstand 1500 m waagrecht und 1000 ft senkrecht. Gilt auch in G über 3000 ft MSL bzw. 1000 ft GND</small></td></tr>
+<tr><td>G</td><td>At or below 3,000 ft MSL / 1,000 ft GND: clear of cloud, surface in sight, 1,500 m at 140 kt IAS or less (otherwise 5 km). ${de?"AIP VFR Germany ENR 1-3":"AIP France ENR 1.2"}<small>Bis 3000 ft MSL bzw. 1000 ft GND: frei von Wolken, Erdsicht, Flugsicht 1500 m bei höchstens 140 kt (sonst 5 km). ${de?"Deutschland":"Frankreich"}: gleiche Werte für Flugzeuge${de?"":"; Hubschrauber bis 50 kt sogar 800 m"}</small></td></tr>
+<tr><td>Night</td><td>Ceiling at least 1,500 ft, no reduced visibility (5 km), continuous sight of the surface (SERA.5005 c). Night = end to start of civil twilight; night rating required (FCL.810)<small>Nacht: Hauptwolkenuntergrenze mind. 1500 ft, keine verringerte Sicht (5 km), ständige Erdsicht. Nachtflugberechtigung nötig${de?"":". Frankreich: außerhalb der Platznähe mind. 1500 ft über dem höchsten Hindernis (8 km)"}</small></td></tr></table>
+<p class="hint" style="margin:8px 0 0">How the app checks: aeroplane at 140 kt or less near the airport, minimum height 500 ft above ground (SERA.5005 f; 1,000 ft over towns). So C/D/E needs clouds at 1,500 ft or higher, G needs clouds above 500 ft. METAR visibility is ground visibility at the airport; flight visibility, terrain and the 1,500 m horizontal cloud distance can't be checked from a report.
+<small>So prüft die App: Flugzeug mit höchstens 140 kt in Platznähe, Mindesthöhe 500 ft über Grund (über Städten 1000 ft). Darum brauchen C/D/E Wolken ab 1500 ft und G Wolken über 500 ft. Die Sicht im METAR ist die Bodensicht am Flughafen; Flugsicht, Gelände und 1500 m waagrechter Wolkenabstand lassen sich aus der Meldung nicht prüfen.</small></p>
+<p class="hint" style="margin:8px 0 0">Sources: SERA = Regulation (EU) 923/2012 (EUR-Lex, consolidated 1 May 2025); ${de?"AIP VFR Germany ENR 1-3 (DFS)":"AIP France ENR 1.2 (SIA, AIRAC 12/26)"}.</p></details>
+<p class="vwarn">Training aid, not a flight decision. Always use the official briefing, NOTAM and the airspace chart. <small>Lernhilfe, keine Flugentscheidung. Immer das amtliche Briefing, NOTAM und die Luftraumkarte nutzen.</small></p>`;
+// Kurzanzeige im METAR-Training
+function vfrStrip(ic,raw){const c=vfrCond(mainToks(raw)),R=vfrEval(c,isNight(Date.now(),ic));
+return`<button class="box vxs" id="vxgo"><span>VFR now <small style="display:inline;font-size:12px">jetzt</small></span>${VROWS.map(r=>`<span class="v-${R[r[0]].st}">${VSYM[R[r[0]].st]} ${esc(r[3])}</span>`).join("")}<span class="vgo">›</span></button>`}
+const vxBind=()=>{const g=$("vxgo");if(g)g.onclick=()=>{tmode="vfr";train()}};
 /* ===== Fehlerliste: im Training nicht gewusste Gruppen ===== */
 let ERR=S("err",{}),TS=S("ts",{});
 const errAdd=x=>{if(!x||!x.g||x.br)return;const e=ERR[x.g]||{en:x.en,de:x.de,n:0,s:0};e.n++;e.s=0;e.t=Date.now();ERR[x.g]=e;
