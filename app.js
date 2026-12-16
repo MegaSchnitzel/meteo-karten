@@ -50,13 +50,13 @@ $("d").onclick=v=>{const b=v.target.closest("button");if(!b||b.disabled)return;d
 const seg=(el,attr,val)=>[...el.children].forEach(b=>b.classList.toggle("on",b.dataset[attr]==String(val)));
 $("m").onclick=v=>{const b=v.target.closest("button");if(!b)return;mode=b.dataset.m;go()};
 $("gear").onclick=()=>{mode=mode=="set"?"learn":"set";go()};$("back").onclick=()=>{mode="learn";go()};
-function go(){seg($("m"),"m",mode);["learn","quiz","train","list","stat","set"].forEach(s=>$(s).hidden=s!=mode);
-$("decks").hidden=!["learn","quiz","list"].includes(mode);
-if(mode=="learn")build();if(mode=="quiz")quiz();if(mode=="list")list();if(mode=="train")train();if(mode=="set")settings();if(mode=="stat")stats();hud();scrollTo(0,0)}
+function go(){seg($("m"),"m",mode);["learn","train","list","stat","set"].forEach(s=>$(s).hidden=s!=mode);
+$("decks").hidden=!["learn","list"].includes(mode);
+if(mode=="learn")build();if(mode=="list")list();if(mode=="train")train();if(mode=="set")settings();if(mode=="stat")stats();hud();scrollTo(0,0)}
 /* ===== Lernen ===== */
 function build(){Q=shuf(mine().filter(c=>lv(c)<3)).sort((a,b)=>lv(a)-lv(b));flip=0;show()}
 function show(turn){const c=Q[0],e=$("c");$("ln").innerHTML=c?`<span>${esc(c[0])}</span><span>noch ${Q.length} im Stapel</span>`:"";
-e.innerHTML=!c?bi("Stapel geschafft","Teste dich jetzt im Quiz oder wähle eine andere Kategorie"):flip?face(c)+txt(c):(rev?txt(c):face(c))+`<span class="hint">Tippen zum Umdrehen</span>`;
+e.innerHTML=!c?bi("Stapel geschafft","Wähle eine andere Kategorie oder setze diese zurück"):flip?face(c)+txt(c):(rev?txt(c):face(c))+`<span class="hint">Tippen zum Umdrehen</span>`;
 e.style.transform="";e.style.borderColor="";e.className="card"+(flip?" f":"");$("det").hidden=!(c&&isRule(c));if(turn){void e.offsetWidth;e.classList.add("turn")}}
 function mark(ok){const c=Q.shift();if(!c)return;const k=id(c);if(ok){K[k]=lv(c)+1;if(K[k]>=3)delete W[k]}else{K[k]=0;W[k]=1}
 P("k",K);P("w",W);buzz(ok?15:[30,40,30]);if(!ok)Q.splice(Math.min(4,Q.length),0,c);else if(K[k]<3)Q.push(c);flip=0;show();tick()}
@@ -64,22 +64,6 @@ const cd=$("c");cd.onclick=()=>{if(Q[0]){flip^=1;show(1)}};
 $("no").onclick=()=>mark(0);$("ok").onclick=()=>mark(1);
 $("s").onclick=()=>{shuf(Q);flip=0;show()};$("r").onclick=v=>{rev^=1;flip=0;v.target.classList.toggle("on",!!rev);show()};
 $("z").onclick=v=>sure(v.currentTarget,`„${deck}“ wirklich zurücksetzen? Nochmal tippen`,()=>{mine().forEach(c=>{delete K[id(c)];delete W[id(c)]});P("k",K);P("w",W);toast("Kategorie zurückgesetzt");go()});
-/* ===== Quiz ===== */
-let QZ=[],qi=0,sc=0,lock=0,cur=[],qrev=0;
-$("qm").onclick=v=>{const b=v.target.closest("button");if(!b)return;qrev=+b.dataset.q;seg($("qm"),"q",qrev);quiz()};
-function quiz(){const r=TP()!=TOPS[0],qb=$("qm").children;qb[0].textContent=r?"Frage → Antwort":"Symbol → Bedeutung";qb[1].textContent=r?"Antwort → Frage":"Bedeutung → Symbol";QZ=shuf([...mine()]).slice(0,10);qi=0;sc=0;ask()}
-function opts(c){const key=x=>qrev?x[1]:x[3];let pool=mine().filter(x=>isImg(x)==isImg(c)&&key(x)!=key(c));if(new Set(pool.map(key)).size<3)pool=C.filter(x=>inT(x)&&isImg(x)==isImg(c)&&key(x)!=key(c));
-const seen=new Set,o=[];for(const x of shuf(pool)){if(!seen.has(key(x))){seen.add(key(x));o.push(x)}if(o.length==3)break}return shuf([c,...o])}
-function ask(){lock=0;if(!QZ.length){$("qz").innerHTML=`<div class="card">${bi("Keine Karten in dieser Kategorie","Wähle oben eine andere Kategorie")}</div>`;return}
-if(qi>=QZ.length)return done();const c=QZ[qi];cur=opts(c);const grid=qrev&&isImg(c);
-$("qz").innerHTML=`<p class="n"><span>Frage ${qi+1} von ${QZ.length}</span><span>richtig ${sc}</span></p><div id="qp" class="card">${qrev?txt(c):face(c)}</div>
-<div class="opts ${grid?"g":""}" id="qo">${cur.map((o,i)=>`<button class="o" data-i="${i}"><kbd>${i+1}</kbd>${qrev?face(o):txt(o)}</button>`).join("")}</div>`;
-$("qo").onclick=v=>{const b=v.target.closest(".o");if(b)answer(+b.dataset.i)}}
-function answer(i){if(lock)return;lock=1;const c=QZ[qi],ok=cur[i]==c,bs=[...$("qo").children];bs[cur.indexOf(c)].classList.add("right");
-if(ok)sc++;else{bs[i].classList.add("wrong");wrong(c)}buzz(ok?15:[30,40,30]);qi++;tick();
-if(ok)setTimeout(ask,650);else{const n=document.createElement("button");n.className="wide";n.id="qn";n.textContent="Weiter";n.onclick=ask;$("qz").append(n);if(isRule(c))$("qz").append(dBtn(c))}}
-function done(){const k=bk(deck)+(qrev?" rev":""),best=Math.max(B[k]||0,sc);B[k]=best;P("best",B);hud();
-$("qz").innerHTML=`<div class="card res"><b>${sc} / ${QZ.length}</b>${bi(sc==QZ.length?"Perfect, check passed":sc>=7?"Good, almost exam ready":"Keep practising",(sc==QZ.length?"Perfekt, Check bestanden":sc>=7?"Gut, fast prüfungsreif":"Noch etwas üben")+` · Bestwert: ${best} / 10`)}</div><button class="wide" id="qn">Neues Quiz</button>`;$("qn").onclick=quiz}
 /* ===== Liste ===== */
 function list(){const s=$("f").value.toLowerCase(),A=mine().filter(c=>((isImg(c)?"":c[1])+" "+c[2]+" "+c[3]).toLowerCase().includes(s));
 $("l").innerHTML=A.length?A.map(c=>`<div>${face(c)}${txt(c)}${lv(c)>0?'<span class="lv">✓</span>':""}${isRule(c)?`<button class="dl" data-r="${C.indexOf(c)}">Details</button>`:""}</div>`).join(""):`<p class="n">Nichts gefunden. Prüfe die Schreibweise oder wähle „Alle“.</p>`}
@@ -88,8 +72,8 @@ $("f").oninput=list;$("l").onclick=v=>{const b=v.target.closest(".dl");if(b)deta
    data/rules.json kommt aus tools/fetch_rules.py (EASA Easy Access Rules Air Operations) und wird wöchentlich automatisch geprüft. */
 let RJ=null,RJP=null;
 const isRule=c=>!isImg(c)&&c[1].includes("|"),
-loadR=()=>RJ?Promise.resolve(RJ):RJP||(RJP=fetch("data/rules.json").then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>RJ=j).catch(e=>{RJP=null;throw e})),
-dBtn=c=>{const b=document.createElement("button");b.className="wide dtl";b.innerHTML=bi("Full rule text","Ganzer Regeltext");b.onclick=()=>details(c);return b};
+loadR=()=>RJ?Promise.resolve(RJ):RJP||(RJP=fetch("data/rules.json").then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>RJ=j).catch(e=>{RJP=null;throw e}));
+
 /* Schlüssel in rules.json zu einer Karten-Regel: Hauptteil + passende AMC/GM bzw. Grundregel */
 function rKeys(ref,R){const m=ref.match(/^(Art\. 2|Annex I) \((\w+)\)$/);if(m)return{main:[m[1]],rel:[],only:"("+m[2]+")"};
 const ks=Object.keys(R),base=ref.replace(/^(AMC|GM)\d+ /,""),e=x=>x.replace(/[.()]/g,"\\$&");
@@ -100,16 +84,23 @@ function rBody(x,only){if(only){const i=x.findIndex(t=>typeof t=="string"&&t.sta
 let p=0;return x.map(t=>{if(typeof t!="string")return`<div class="rt"><table>${t.map(r=>`<tr>${r.map(d=>`<td>${esc(d)}</td>`).join("")}</tr>`).join("")}</table></div>`;
 const l=rLvl(t,p);if(l)p=l;return`<p class="l${l}">${esc(t)}</p>`}).join("")}
 function rSec(k,R,open,only){const r=R[k];return`<details class="rs"${open?" open":""}><summary><b>${esc(k)}</b> ${esc(r.t)}</summary>${rBody(r.x,only)}<p class="rsrc">${esc(r.s)}${r.d?" · applicable from "+esc(r.d):""}</p></details>`}
+/* Erklärung auf Deutsch (explain.js) zuerst, Originaltext (rules.json) zum Aufklappen am Ende */
+function rExp(ref){const X=(window.EXPLAIN||{})[ref];if(!X)return`<p class="n">Zu dieser Regel gibt es noch keine Erklärung. Der Originaltext steht unten.</p>`;
+return`<div class="box rexp"><h3>Erklärung</h3>${X[0].split("\n\n").map(p=>`<p>${esc(p)}</p>`).join("")}${X[1].length?`<h3>Werte und wofür sie gelten</h3><dl class="rval">${X[1].map(v=>`<dt>${esc(v[0])}</dt><dd>${esc(v[1])}</dd>`).join("")}</dl>`:""}</div>`}
+function rSet(J,k){const S=J.sets||{"air-ops":{rev:J.rev,source:J.source,url:J.url}};return S[/SERA\./.test(k)?"sera":"air-ops"]||S["air-ops"]}
 function details(c){const ref=c[1].split("|")[0],P=$("rd");P.hidden=false;document.body.classList.add("noscroll");
-$("rdh").innerHTML=`<small>${esc(ref)}</small>${esc(c[1].split("|")[1])}`;$("rdb").innerHTML=`<div class="box rsum">${txt(c)}</div><p class="n">Lädt den offiziellen Text …</p>`;$("rdx").focus();
-loadR().then(J=>{const R=J.rules,k=rKeys(ref,R),ch=[...k.main,...k.rel].map(x=>J.changed[x]).filter(Boolean).sort().pop();
-let h=`<div class="box rsum">${txt(c)}</div>`;
-if(ch)h+=`<div class="box rchg">${bi("Rule changed on "+ch+": check the summary above against the text","Regel am "+ch+" geändert: Zusammenfassung oben mit dem Text vergleichen")}</div>`;
-if(!k.main.length&&!k.rel.length)h+=`<p class="n">Zu dieser Regel ist kein Originaltext hinterlegt.</p>`;
-h+=k.main.map(x=>rSec(x,R,1,k.only)).join("");
-if(k.rel.length)h+=`<h3>${ref==k.main[0]||!k.main.length?"AMC & GM · Nachweisverfahren und Erläuterungen":"Grundregel · Implementing rule"}</h3>`+k.rel.map(x=>rSec(x,R,0)).join("");
-h+=`<p class="rsrc">Official English text · Originaltext (Englisch)<br>Source: ${esc(J.source)}, ${esc(J.rev)} · weekly automatic check<br><a href="${esc(J.url)}" target="_blank" rel="noopener">easa.europa.eu</a></p>`;
-$("rdb").innerHTML=h;$("rd").scrollTop=0}).catch(()=>{$("rdb").innerHTML=`<div class="box rsum">${txt(c)}</div><p class="n">Der Regeltext konnte nicht geladen werden. Öffne die App einmal mit Internet, danach geht es auch offline.</p>`})}
+$("rdh").innerHTML=`<small>${esc(ref)}</small>${esc(c[1].split("|")[1])}`;
+const top=`<div class="box rsum">${txt(c)}</div>`+rExp(ref);
+$("rdb").innerHTML=top+`<p class="n" id="rdl">Lädt den Originaltext …</p>`;$("rdx").focus();$("rd").scrollTop=0;
+loadR().then(J=>{const R=J.rules,k=rKeys(ref,R),ks=[...k.main,...k.rel],ch=ks.map(x=>J.changed[x]).filter(Boolean).sort().pop(),st=rSet(J,ks[0]||ref);
+let h="";
+if(ch)h+=`<div class="box rchg">${bi("Rule changed on "+ch+": the explanation above may be outdated, check it against the original text","Regel am "+ch+" geändert: Die Erklärung oben kann veraltet sein, mit dem Originaltext vergleichen")}</div>`;
+let o=k.main.map(x=>rSec(x,R,1,k.only)).join("");
+if(k.rel.length)o+=`<h3>${ref==k.main[0]||!k.main.length?"AMC & GM · Nachweisverfahren und Erläuterungen":"Grundregel · Implementing rule"}</h3>`+k.rel.map(x=>rSec(x,R,0)).join("");
+if(!ks.length)o=`<p class="n">Zu dieser Regel ist kein Originaltext hinterlegt.</p>`;
+h+=`<details class="orig"><summary>${bi("Show original rule text","Originaltext der Regel anzeigen (Englisch)")}</summary>${o}</details>`;
+h+=`<p class="rsrc">Quelle: ${esc(st.source)}, ${esc(st.rev)} · wird jede Woche automatisch geprüft<br><a href="${esc(st.url)}" target="_blank" rel="noopener">easa.europa.eu</a></p>`;
+$("rdb").innerHTML=top+h}).catch(()=>{$("rdb").innerHTML=top+`<p class="n">Der Originaltext konnte nicht geladen werden. Öffne die App einmal mit Internet, danach geht es auch offline.</p>`})}
 function closeD(){$("rd").hidden=true;document.body.classList.remove("noscroll")}
 $("rdx").onclick=closeD;$("det").onclick=()=>{if(Q[0])details(Q[0])};
 
@@ -473,7 +464,7 @@ function lqDone(){const best=Math.max(B["Live-METAR"]||0,lqs);B["Live-METAR"]=be
 $("tr").innerHTML=`<div class="card res"><b>${lqs} / ${LQ.length}</b>${bi(lqs==LQ.length?"Perfect, you read real METAR like a pro":lqs>=7?"Good, almost exam ready":"Keep practising",(lqs==LQ.length?"Perfekt":lqs>=7?"Gut, fast prüfungsreif":"Noch etwas üben")+` · Bestwert: ${best} / 10`)}</div><button class="wide" id="lqn">Neues Live-Quiz</button>`;$("lqn").onclick=liveQuiz}
 /* ===== Statistik ===== */
 function stats(){const t=LOG[day()]||0,rows=["Alle",...DECKS].map(n=>{const A=inD(n),s=A.filter(c=>lv(c)>=3).length,l=A.filter(c=>lv(c)>0&&lv(c)<3).length,h=A.filter(c=>W[id(c)]&&lv(c)==0).length,o=A.length-s-l-h,w=v=>100*v/A.length+"%";
-return`<div class="sr${n=="Alle"?" all":""}"><span class="sl">${esc(n=="Alle"?"Alle · "+TP()[0]:n)}<small>${s+l}/${A.length} gelernt${B[bk(n)]!=null?` · Quiz-Bestwert ${B[bk(n)]}/10`:""}</small></span><div class="sb"><i class="s3" style="width:${w(s)}"></i><i class="s1" style="width:${w(l)}"></i><i class="sh" style="width:${w(h)}"></i></div></div>`}).join("");
+return`<div class="sr${n=="Alle"?" all":""}"><span class="sl">${esc(n=="Alle"?"Alle · "+TP()[0]:n)}<small>${s+l}/${A.length} gelernt</small></span><div class="sb"><i class="s3" style="width:${w(s)}"></i><i class="s1" style="width:${w(l)}"></i><i class="sh" style="width:${w(h)}"></i></div></div>`}).join("");
 const days=[...Array(14)].map((_,i)=>13-i).map(o=>({o,n:LOG[day(o)]||0})),mx=Math.max(GOAL,...days.map(d=>d.n));
 const pc=k=>{const s=TS[k];return s&&s[1]?`${Math.round(100*s[0]/s[1])} %<small>${s[0]} von ${s[1]}</small>`:`–<small>noch nichts</small>`};
 $("stat").innerHTML=`<h2>Progress by category <small style="display:inline;font-size:14px">Fortschritt pro Kategorie</small></h2>
@@ -485,7 +476,7 @@ $("stat").innerHTML=`<h2>Progress by category <small style="display:inline;font-
 <div class="tiles"><div><span>METAR</span><b>${pc("metar")}</b></div><div><span>TAF</span><b>${pc("taf")}</b></div><div><span>Live-Quiz</span><b>${pc("lq")}</b></div><div><span>Fehlerliste</span><b>${Object.keys(ERR).length}<small>Gruppen offen${B["Live-METAR"]!=null?` · Live-Bestwert ${B["Live-METAR"]}/10`:""}</small></b></div></div>`}
 /* ===== Einstellungen ===== */
 function applyTheme(){const r=document.documentElement;if(THEME=="auto")delete r.dataset.theme;else r.dataset.theme=THEME}
-function settings(){seg($("th"),"th",THEME);seg($("gl"),"g",GOAL);loadR().then(J=>{$("rst").textContent=`Offizieller Text: ${J.source}. Stand: ${J.rev}. Jede Woche automatisch geprüft, zuletzt neu erstellt am ${J.built}.`+(Object.keys(J.changed).length?` Geänderte Regeln seitdem: ${Object.keys(J.changed).length} (an der Karte markiert).`:"")}).catch(()=>{})}
+function settings(){seg($("th"),"th",THEME);seg($("gl"),"g",GOAL);loadR().then(J=>{$("rst").textContent=`Offizieller Text: ${Object.values(J.sets||{a:J}).map(x=>x.source+", Stand "+x.rev).join("; ")}. Jede Woche automatisch geprüft, zuletzt neu erstellt am ${J.built}.`+(Object.keys(J.changed).length?` Geänderte Regeln seitdem: ${Object.keys(J.changed).length} (an der Karte markiert).`:"")}).catch(()=>{})}
 $("th").onclick=v=>{const b=v.target.closest("button");if(!b)return;THEME=b.dataset.th;P("theme",THEME);applyTheme();settings()};
 $("gl").onclick=v=>{const b=v.target.closest("button");if(!b)return;GOAL=+b.dataset.g;P("goal",GOAL);settings();hud()};
 const dump=()=>btoa(unescape(encodeURIComponent(JSON.stringify({v:1,k:K,w:W,best:B,log:LOG,goal:GOAL,err:ERR,ts:TS}))));
@@ -506,7 +497,7 @@ $("wipe").onclick=v=>sure(v.currentTarget,"Wirklich alles löschen? Nochmal tipp
 document.onkeydown=v=>{if(/INPUT|TEXTAREA/.test(v.target.tagName))return;if(!$("rd").hidden){if(v.key=="Escape")closeD();return}
 if(mode=="learn"){if(v.key=="ArrowLeft")mark(0);if(v.key=="ArrowRight"||v.key=="ArrowUp")mark(1);if(v.key==" "){v.preventDefault();cd.click()}}
 if(mode=="train"&&tmode=="lq"){if("1234".includes(v.key)&&$("lqo"))lqAnswer(+v.key-1);if(v.key=="Enter"&&$("lqn"))$("lqn").click()}
-if(mode=="quiz"){if("1234".includes(v.key)&&$("qo"))answer(+v.key-1);if(v.key=="Enter"&&$("qn"))$("qn").click()}};
+};
 /* Neue Version erkennen: beim Start merken, beim Zurückkehren in die App vergleichen und dann neu laden */
 let VER=null,VCHK=0;
 async function verGet(){let h=0,lm="";for(const f of["index.html","app.js","cards.js"]){const r=await fetch(f,{cache:"no-store"});if(!r.ok)throw 0;if(f=="app.js")lm=r.headers.get("last-modified")||"";const t=await r.text();for(let i=0;i<t.length;i++)h=(h*31+t.charCodeAt(i))|0}return{h:(h>>>0).toString(16).padStart(8,"0").slice(0,6),lm}}

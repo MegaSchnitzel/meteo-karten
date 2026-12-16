@@ -1,13 +1,14 @@
 #!/usr/bin/env python3
-"""Holt den offiziellen Regeltext Part-NCO / Part-CAT und schreibt data/rules.json.
+"""Holt den offiziellen Regeltext (Part-NCO, Part-CAT, SERA) und schreibt data/rules.json.
 
-Quelle: EASA "Easy Access Rules for Air Operations" (kostenlos, XML-Ausgabe).
-Enthält die Verordnung (EU) 965/2012 mit allen Änderungen plus AMC und GM.
+Quellen (kostenlos, XML-Ausgabe der EASA "Easy Access Rules"):
+- Air Operations: Verordnung (EU) 965/2012 mit allen Änderungen plus AMC und GM
+- SERA: Verordnung (EU) 923/2012 (Standardised European Rules of the Air) plus AMC und GM
 
 Aufruf:
   python3 tools/fetch_rules.py            # nur neu bauen, wenn EASA eine neue Revision hat
   python3 tools/fetch_rules.py --force    # immer neu bauen
-  python3 tools/fetch_rules.py --xml DATEI.xml|DATEI.zip  # aus lokaler Datei bauen
+  python3 tools/fetch_rules.py --xml air-ops=DATEI.zip --xml sera=DATEI.zip --rev sera="Revision from August 2025"  # aus lokalen Dateien
 
 Geänderte Regeln (Text anders als vorher) werden in "changed" mit Datum
 vermerkt, damit die App einen Hinweis an der Karte zeigen kann.
@@ -23,14 +24,27 @@ import urllib.request
 import xml.etree.ElementTree as ET
 import zipfile
 
-PAGE = "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-air-operations"
 BASE = "https://www.easa.europa.eu"
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "data", "rules.json")
 W = "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}"
 UA = "meteo-karten-rules/1.0 (+https://github.com/MegaSchnitzel/meteo-karten)"
-# Welche Abschnitte in die App kommen
-KEEP = re.compile(r"^((AMC|GM)\d* )?(NCO|CAT)\.")
-EXTRA = {"Article 2 - Definitions": "Art. 2", "Annex I": "Annex I"}
+# Welche Abschnitte in die App kommen: Name -> Seite, Link-Text der XML-Datei, Auswahl, Sonder-Abschnitte
+SETS = {
+    "air-ops": {
+        "page": BASE + "/en/document-library/easy-access-rules/easy-access-rules-air-operations",
+        "link": "Easy Access Rules for Air Operations (XML)",
+        "source": "EASA Easy Access Rules for Air Operations (Regulation (EU) No 965/2012, AMC & GM)",
+        "keep": re.compile(r"^((AMC|GM)\d* )?(NCO|CAT)\."),
+        "extra": {"Article 2 - Definitions": "Art. 2", "Annex I": "Annex I"},
+    },
+    "sera": {
+        "page": BASE + "/en/document-library/easy-access-rules/easy-access-rules-standardised-european-rules-air-sera",
+        "link": "Easy Access Rules for Standardised European Rules of the Air (XML)",
+        "source": "EASA Easy Access Rules for Standardised European Rules of the Air (SERA, Regulation (EU) No 923/2012, AMC & GM)",
+        "keep": re.compile(r"^((AMC|GM)\d* )?SERA\."),
+        "extra": {},
+    },
+}
 
 
 def get(url):
@@ -39,13 +53,13 @@ def get(url):
         return r.read()
 
 
-def find_release():
-    html = get(PAGE).decode("utf-8", "replace")
-    rev = re.search(r"Revision (\d+), (\w+ \d{4})", html)
-    xml = re.search(r'href="(/en/downloads/\d+/en)"[^>]*>\s*Easy Access Rules for Air Operations \(XML\)', html)
+def find_release(cfg):
+    html = get(cfg["page"]).decode("utf-8", "replace")
+    rev = re.search(r"Revision (\d+, |from )?([A-Z][a-z]+ \d{4})", html)
+    xml = re.search(r'href="(/en/downloads/\d+/en)"[^>]*>\s*' + re.escape(cfg["link"]), html)
     if not rev or not xml:
-        raise SystemExit("EASA-Seite hat sich geändert: Revision oder XML-Link nicht gefunden")
-    return f"Revision {rev.group(1)}, {rev.group(2)}", BASE + xml.group(1)
+        raise SystemExit("EASA-Seite hat sich geändert: Revision oder XML-Link nicht gefunden: " + cfg["page"])
+    return "Revision " + (rev.group(1) or "from ") + rev.group(2), BASE + xml.group(1)
 
 
 def ptext(p):
@@ -81,7 +95,7 @@ def blocks(content):
     return res
 
 
-def parse(src):
+def parse(src, cfg):
     meta, body = {}, {}
     for _, el in ET.iterparse(src, events=("end",)):
         if el.tag.endswith("}topic") and el.get("source-title"):
@@ -96,11 +110,11 @@ def parse(src):
     for sid, m in meta.items():
         title = m["source-title"].strip()
         key = None
-        for pre, k in EXTRA.items():
+        for pre, k in cfg["extra"].items():
             if title.startswith(pre):
                 key, name = k, title
         if key is None:
-            if not KEEP.match(title):
+            if not cfg["keep"].match(title):
                 continue
             mm = re.match(r"^((?:AMC|GM)\d* )?(\S+)\s*(.*)$", title)
             key, name = (mm.group(1) or "") + mm.group(2), mm.group(3)
@@ -115,50 +129,66 @@ def parse(src):
     return rules
 
 
-def load_xml(path_or_bytes):
+def load_xml(path_or_bytes, cfg):
     data = path_or_bytes
     if isinstance(data, str):
         if data.endswith(".xml"):
-            return parse(data)
+            return parse(data, cfg)
         data = open(data, "rb").read()
     with zipfile.ZipFile(io.BytesIO(data)) as z:
         name = next(n for n in z.namelist() if n.lower().endswith(".xml"))
         with tempfile.TemporaryDirectory() as d:
             p = z.extract(name, d)
-            return parse(p)
+            return parse(p, cfg)
 
 
 def main(argv):
+    """--xml NAME=DATEI --rev NAME=TEXT (mehrfach) baut aus lokalen Dateien."""
     force = "--force" in argv
     old = {}
     if os.path.exists(OUT):
         with open(OUT, encoding="utf-8") as f:
             old = json.load(f)
-    if "--xml" in argv:
-        src = argv[argv.index("--xml") + 1]
-        rev = argv[argv.index("--rev") + 1] if "--rev" in argv else old.get("rev", "")
-        rules = load_xml(src)
-    else:
-        rev, url = find_release()
-        print("EASA:", rev)
-        if rev == old.get("rev") and not force:
-            print("Keine neue Revision, nichts zu tun")
-            return 0
-        rules = load_xml(get(url))
-    if len(rules) < 300 or "NCO.OP.125" not in rules:
+    oldsets = old.get("sets", {})
+    if not oldsets and old.get("rev"):
+        oldsets = {"air-ops": {"rev": old["rev"]}}
+    local = {a.split("=", 1)[0]: a.split("=", 1)[1] for i, a in enumerate(argv) if i and argv[i - 1] == "--xml"}
+    lrev = {a.split("=", 1)[0]: a.split("=", 1)[1] for i, a in enumerate(argv) if i and argv[i - 1] == "--rev"}
+    found = {}
+    for name, cfg in SETS.items():
+        if local:
+            found[name] = (lrev.get(name, oldsets.get(name, {}).get("rev", "")), local[name])
+        else:
+            found[name] = find_release(cfg)
+            print("EASA", name + ":", found[name][0])
+    if not force and all(oldsets.get(n, {}).get("rev") == r for n, (r, _) in found.items()):
+        print("Keine neue Revision, nichts zu tun")
+        return 0
+    rules, sets, setof = {}, {}, {}
+    for name, cfg in SETS.items():
+        rev, src = found[name]
+        part = load_xml(src if local else get(src), cfg)
+        if len(part) < 100:
+            raise SystemExit(f"Zu wenige Regeln in {name} ({len(part)}), Datei nicht überschrieben")
+        rules.update(part)
+        setof.update({k: name for k in part})
+        sets[name] = {"rev": rev, "source": cfg["source"], "url": cfg["page"]}
+    if "NCO.OP.125" not in rules or "SERA.5001" not in rules:
         raise SystemExit(f"Zu wenige Regeln gelesen ({len(rules)}), Datei nicht überschrieben")
     today = datetime.date.today().isoformat()
     changed = dict(old.get("changed", {}))
     oldr = old.get("rules", {})
     if oldr:
         for k, v in rules.items():
-            if k not in oldr or oldr[k].get("x") != v["x"]:
+            # neue Abschnitte nur markieren, wenn ihre Sammlung schon vorher dabei war
+            if (k in oldr and oldr[k].get("x") != v["x"]) or (k not in oldr and setof[k] in oldsets):
                 changed[k] = today
     changed = {k: d for k, d in changed.items() if k in rules}
     out = {
-        "rev": rev,
-        "source": "EASA Easy Access Rules for Air Operations (Regulation (EU) No 965/2012, AMC & GM)",
-        "url": PAGE,
+        "sets": sets,
+        "rev": sets["air-ops"]["rev"],
+        "source": sets["air-ops"]["source"],
+        "url": sets["air-ops"]["url"],
         "built": today,
         "changed": changed,
         "rules": rules,
