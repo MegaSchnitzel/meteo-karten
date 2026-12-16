@@ -16,7 +16,7 @@ bi=(en,de)=>`<span class="tx">${esc(en)}<small>${esc(de)}</small></span>`;
 function sure(btn,msg,fn){if(btn.dataset.arm){clearTimeout(btn._t);btn.textContent=btn.dataset.arm;delete btn.dataset.arm;btn.classList.remove("arm");return fn()}
 btn.dataset.arm=btn.textContent;btn.textContent=msg;btn.classList.add("arm");btn._t=setTimeout(()=>{btn.textContent=btn.dataset.arm;delete btn.dataset.arm;btn.classList.remove("arm")},4000)}
 /* Karten-Grundlagen */
-const DECKS=[...new Set(C.map(c=>c[0]))],id=c=>c[0]+(c[1].length>99?c[2]:c[1]),lv=c=>K[id(c)]||0,isImg=c=>c[1].startsWith("data:"),
+const DECKS=[...new Set(C.map(c=>c[0]))],id=c=>c[0]+(isImg(c)?c[2]:c[1]),lv=c=>K[id(c)]||0,isImg=c=>c[1].startsWith("img/"),
 face=c=>isImg(c)?`<img src="${c[1]}" alt="Symbol">`:`<b>${esc(c[1])}</b>`,txt=c=>bi(c[3],c[2].split(" · ")[0]),
 inD=n=>n=="Alle"?C:n=="Schwierig"?C.filter(c=>W[id(c)]):C.filter(c=>c[0]==n),mine=()=>inD(deck);
 /* Tagesziel und Serie */

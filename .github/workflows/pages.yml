@@ -21,6 +21,10 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
+      - name: Offline-Speicher-Version aus Commit setzen
+        run: |
+          sed -i -E "s/const V=\"meteo-[^\"]*\"/const V=\"meteo-${GITHUB_SHA::8}\"/" sw.js
+          grep -q "const V=\"meteo-${GITHUB_SHA::8}\"" sw.js || { echo "Cache-Version in sw.js nicht gefunden"; exit 1; }
       - name: Wetterdaten holen
         run: python3 tools/fetch_wx.py
       - uses: actions/configure-pages@v5

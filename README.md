@@ -17,6 +17,7 @@ Als App auf iPhone/iPad: Link in Safari öffnen → Teilen → „Zum Home-Bilds
 | `tools/fetch_wx.py` | Holt die Wetterdaten vom Aviation Weather Center (NOAA) |
 | `.github/workflows/pages.yml` | Baut die Seite bei jeder Änderung und alle 30 Minuten neu |
 | `sw.js`, `manifest.json`, `icon-*.png` | Offline-Betrieb und App-Icon |
+| `img/` | Bilder der Symbolkarten (von `cards.js` verlinkt, in `sw.js` vorgeladen) |
 
 ## Test für den Decoder
 
