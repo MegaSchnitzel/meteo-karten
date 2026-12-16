@@ -1,5 +1,6 @@
 /* Flugausbildung (früher Météo-Karten): Programmlogik */
-const C=window.CARDS,$=i=>document.getElementById(i);
+/* Lernen, Prüfung, Liste: nur Wetterkarten. Regeln stehen als Infomaterial in der Bibliothek (ALLC) */
+const ALLC=window.CARDS,C=ALLC.filter(c=>!c[1].includes("|")),$=i=>document.getElementById(i);
 const S=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}},P=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 let K=S("k",{}),W=S("w",{}),B=S("best",{}),LOG=S("log",{}),GOAL=S("goal",20),THEME=S("theme","auto");
 /* Lernplan: zuletzt bewertet (rv), Tagesziel je Thema (pg), heute gelernt je Thema (lt), Prüfungen (ex) */
@@ -8,7 +9,7 @@ if(!S("mig1",0)){const M={"TEMSI WetterRegen · Pluie": "TEMSI WettersymboleRege
 const mv=o=>{const n={};for(const k in o)n[M[k]||k]=o[k];return n};K=mv(K);W=mv(W);
 const nb={};for(const k in B){const[d,...rest]=k.split(" rev");nb[(DM[d]||d)+(rest.length?" rev":"")]=B[k]}B=nb;
 P("k",K);P("w",W);P("best",B);P("mig1",1)}
-let TOPIC=S("topic","Weather"),deck="Alle",mode="learn",tmode="metar",flip=0,rev=0,Q=[];
+let TOPIC="Weather",deck="Alle",mode="learn",tmode="metar",flip=0,rev=0,Q=[];
 const R=(a,b)=>a+Math.floor(Math.random()*(b-a+1)),pick=a=>a[Math.floor(Math.random()*a.length)],pad=(n,l)=>String(n).padStart(l,"0"),
 shuf=a=>{for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a},
 esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;"),buzz=n=>{try{navigator.vibrate&&navigator.vibrate(n)}catch(e){}},
@@ -18,7 +19,7 @@ bi=(en,de)=>`<span class="tx">${esc(en)}<small>${esc(de)}</small></span>`;
 function sure(btn,msg,fn){if(btn.dataset.arm){clearTimeout(btn._t);btn.textContent=btn.dataset.arm;delete btn.dataset.arm;btn.classList.remove("arm");return fn()}
 btn.dataset.arm=btn.textContent;btn.textContent=msg;btn.classList.add("arm");btn._t=setTimeout(()=>{btn.textContent=btn.dataset.arm;delete btn.dataset.arm;btn.classList.remove("arm")},4000)}
 /* Karten-Grundlagen */
-const TOPS=window.TOPICS||[["Weather","Wetter",[...new Set(C.map(c=>c[0]))]]],id=c=>c[0]+(isImg(c)?c[2]:c[1]),lv=c=>K[id(c)]||0,isImg=c=>c[1].startsWith("img/"),
+const TOPS=(window.TOPICS||[]).filter(t=>t[0]=="Weather").concat((window.TOPICS||[]).some(t=>t[0]=="Weather")?[]:[["Weather","Wetter",[...new Set(C.map(c=>c[0]))]]]),id=c=>c[0]+(isImg(c)?c[2]:c[1]),lv=c=>K[id(c)]||0,isImg=c=>c[1].startsWith("img/"),
 face=c=>isImg(c)?`<img src="${c[1]}" alt="Symbol">`:c[1].includes("|")?`<b class="rule"><small>${esc(c[1].split("|")[0])}</small>${esc(c[1].split("|")[1])}</b>`:`<b>${esc(c[1])}</b>`,txt=c=>bi(c[3],c[2].split(" · ")[0]),
 inD=n=>n=="Heute"?(p=>[...p.due,...p.todayNew])(plan(TP()[0])):n=="Alle"?C.filter(inT):n=="Schwierig"?C.filter(c=>inT(c)&&W[id(c)]):C.filter(c=>c[0]==n),mine=()=>inD(deck);
 /* Themen (Weather, Part-NCO, Part-CAT): jedes Thema hat eigene Kategorien */
@@ -26,10 +27,10 @@ const TP=()=>TOPS.find(t=>t[0]==TOPIC)||TOPS[0],inT=c=>TP()[2].includes(c[0]),bk
 let DECKS=TP()[2];
 /* Umzug 2: Kategorien zusammengelegt, Regelkarten neu – Lernstand wird übernommen */
 if(!S("mig2",0)){const CM={"TEMSI Wettersymbole":"TEMSI","TEMSI 0 °C-Grenze":"TEMSI","TEMSI Linien & Fronten":"TEMSI","TEMSI Abkürzungen":"TEMSI","METAR":"METAR & TAF","Wettercodes":"METAR & TAF","TAF":"METAR & TAF","SIGMET & AIRMET":"SIGMET, AIRMET & MAA","MAA":"SIGMET, AIRMET & MAA","WINTEM":"WINTEM, Fronten & Radar","Frontenkarte":"WINTEM, Fronten & Radar","Radar-Niederschlag":"WINTEM, Fronten & Radar"},
-RC=["Part-NCO Allgemein","Part-NCO Flugbetrieb","Part-NCO Ausrüstung","Part-CAT Grundlagen"],ids=new Set(C.map(id)),ol=Object.keys(CM).sort((a,b)=>b.length-a.length),
+RC=["Part-NCO Allgemein","Part-NCO Flugbetrieb","Part-NCO Ausrüstung","Part-CAT Grundlagen"],ids=new Set(ALLC.map(id)),ol=Object.keys(CM).sort((a,b)=>b.length-a.length),
 ref=c=>c[1].includes("|")?c[1].split("|")[0]:null,
 ren=k=>{if(ids.has(k))return k;for(const o of ol)if(k.startsWith(o)){const n=CM[o]+k.slice(o.length);if(ids.has(n))return n}
-for(const o of RC)if(k.startsWith(o)&&k.includes("|")){const[r,tx]=k.slice(o.length).split("|"),ws=tx.toLowerCase().split(/[^a-z0-9]+/).filter(w=>w.length>2),sc=x=>ws.filter(w=>x[1].toLowerCase().includes(w)).length;let c=C.filter(x=>ref(x)==r);if(!c.length)c=C.filter(x=>ref(x)&&ref(x).startsWith(r+" "));c.sort((a,b)=>sc(b)-sc(a));if(c[0])return id(c[0])}return k},
+for(const o of RC)if(k.startsWith(o)&&k.includes("|")){const[r,tx]=k.slice(o.length).split("|"),ws=tx.toLowerCase().split(/[^a-z0-9]+/).filter(w=>w.length>2),sc=x=>ws.filter(w=>x[1].toLowerCase().includes(w)).length;let c=ALLC.filter(x=>ref(x)==r);if(!c.length)c=ALLC.filter(x=>ref(x)&&ref(x).startsWith(r+" "));c.sort((a,b)=>sc(b)-sc(a));if(c[0])return id(c[0])}return k},
 mv=(o,f)=>{const n={};for(const k in o){const t=ren(k);n[t]=f(n[t],o[k])}return n};
 K=mv(K,(a,b)=>Math.max(a||0,b));W=mv(W,(a,b)=>a||b);
 const nb={};for(const k in B){const[d,...r]=k.split(" rev"),t=(CM[d]||d)+(r.length?" rev":"");nb[t]=Math.max(nb[t]||0,B[k])}B=nb;
@@ -51,7 +52,7 @@ function hud(){const t=LOG[day()]||0,g=C.filter(c=>lv(c)>0).length;
 $("hT").firstChild.textContent=`${Math.min(t,999)}/${GOAL}`;$("hT").style.setProperty("--w",Math.min(100,100*t/GOAL)+"%");
 $("hS").firstChild.textContent=streak();$("hG").firstChild.textContent=Math.round(100*g/C.length)+" %";
 const A=mine();$("bar").style.width=(A.length?100*A.filter(c=>lv(c)>0).length/A.length:0)+"%";chips()}
-function chips(){$("tp").innerHTML=TOPS.map(t=>`<button data-tp="${esc(t[0])}" class="${t==TP()?"on":""}">${esc(t[0])}</button>`).join("");const hard=inD("Schwierig").length;if(deck=="Schwierig"&&!hard)deck="Alle";
+function chips(){$("tp").hidden=TOPS.length<2;$("tp").innerHTML=TOPS.map(t=>`<button data-tp="${esc(t[0])}" class="${t==TP()?"on":""}">${esc(t[0])}</button>`).join("");const hard=inD("Schwierig").length;if(deck=="Schwierig"&&!hard)deck="Alle";
 $("d").innerHTML=["Heute","Alle","Schwierig",...DECKS].map(n=>{const A=inD(n);if(n=="Heute")return`<button data-d="Heute" class="today ${n==deck?"on":""}">Heute fällig<i>${A.length}</i></button>`;if(n=="Schwierig")return hard?`<button data-d="${n}" class="hard ${n==deck?"on":""}">Schwierig<i>${hard}</i></button>`:"";
 return`<button data-d="${n}" class="${n==deck?"on":""}">${n}<i>${A.filter(c=>lv(c)>0).length}/${A.length}</i></button>`}).join("")}
 /* Navigation */
@@ -60,9 +61,9 @@ $("d").onclick=v=>{const b=v.target.closest("button");if(!b||b.disabled)return;d
 const seg=(el,attr,val)=>[...el.children].forEach(b=>b.classList.toggle("on",b.dataset[attr]==String(val)));
 $("m").onclick=v=>{const b=v.target.closest("button");if(!b)return;mode=b.dataset.m;go()};
 $("gear").onclick=()=>{mode=mode=="set"?"learn":"set";go()};$("back").onclick=()=>{mode="learn";go()};
-function go(){seg($("m"),"m",mode);["learn","exam","train","prep","list","stat","set"].forEach(s=>$(s).hidden=s!=mode);
+function go(){seg($("m"),"m",mode);["learn","exam","train","lib","prep","list","stat","set"].forEach(s=>$(s).hidden=s!=mode);
 $("decks").hidden=!["learn","list"].includes(mode);
-if(mode=="learn")build();if(mode=="list")list();if(mode=="train")train(1);if(mode=="set")settings();if(mode=="stat")stats();if(mode=="prep")prep();if(mode=="exam")exam();hud();scrollTo(0,0)}
+if(mode=="learn")build();if(mode=="list")list();if(mode=="train")train(1);if(mode=="set")settings();if(mode=="stat")stats();if(mode=="prep")prep();if(mode=="exam")exam();if(mode=="lib")lib();hud();scrollTo(0,0)}
 /* ===== Lernen ===== */
 function build(){Q=deck=="Heute"?inD("Heute"):shuf(mine().filter(c=>lv(c)<3)).sort((a,b)=>lv(a)-lv(b));flip=0;show()}
 function show(turn){const c=Q[0],e=$("c");$("ln").innerHTML=c?`<span>${esc(c[0])}</span><span>noch ${Q.length} im Stapel</span>`:"";
@@ -105,13 +106,10 @@ function rNat(ref){const N=window.NATIONAL;if(!N||!/^SERA\./.test(ref))return"";
 return`<div class="box rnat"><h3>Nationale Abweichungen</h3>${Object.keys(N.countries).map(cc=>{const C=N.countries[cc],L=E[cc];
 return`<div class="nc" data-cc="${cc}"><h4><span class="ncc">${cc}</span>${esc(C.name)}</h4>${L&&L.length?L.map(e=>`<div class="ne${e.same?" same":""}">${e.t.split("\n\n").map(p=>`<p>${esc(p)}</p>`).join("")}${e.v.length?`<dl class="rval">${e.v.map(v=>`<dt>${esc(v[0])}</dt><dd>${esc(v[1])}</dd>`).join("")}</dl>`:""}<p class="rsrc">Quelle: ${esc(C.src)}, ${esc(e.s)} · ${esc(C.stand)}</p></div>`).join(""):`<p class="none">Keine Abweichung bekannt.</p><p class="rsrc">Geprüft: ${esc(C.checked)} · ${esc(C.stand)}</p>`}</div>`}).join("")}<p class="rsrc">${Object.values(N.countries).map(C=>`<a href="${esc(C.url)}" target="_blank" rel="noopener">${esc(C.src)}</a>`).join(" · ")}</p></div>`}
 function rSet(J,k){const S=J.sets||{"air-ops":{rev:J.rev,source:J.source,url:J.url}};return S[/SERA[. ]/.test(k)?"sera":/(^|\s)(FCL|MED)\./.test(k)?"aircrew":"air-ops"]||S["air-ops"]}
-function details(c){const ref=c[1].split("|")[0],P=$("rd");P.hidden=false;document.body.classList.add("noscroll");
+function details(c,lb){const ref=c[1].split("|")[0],P=$("rd");P.hidden=false;document.body.classList.add("noscroll");
 $("rdh").innerHTML=`<small>${esc(ref)}</small>${esc(c[1].split("|")[1])}`;
-const top=`<div class="box rsum">${txt(c)}</div>`+rExp(ref)+rNat(ref);
-$("rdx").focus();$("rd").scrollTop=0;
-const Z=((window.EXPLAIN||{})[ref]||[])[2];if(Z){const S=(window.EXPLAIN_SRC||{})[Z.s]||{};
-$("rdb").innerHTML=top+`<details class="orig"><summary>${bi("Show original text","Originaltext anzeigen (Englisch, wörtlich zitiert)")}</summary>${Z.q.map(q=>`<blockquote class="rq">${esc(q)}</blockquote>`).join("")}</details><p class="rsrc">Quelle: ${esc(S.name||Z.s)}, Seite ${esc(Z.p)} · ${esc(S.note||"")}<br><a href="${esc(S.url||"")}" target="_blank" rel="noopener">${esc(S.host||"")}</a></p>`;return}
-$("rdb").innerHTML=top+`<p class="n" id="rdl">Lädt den Originaltext …</p>`;
+const top=(lb?"":`<div class="box rsum">${txt(c)}</div>`)+rExp(ref)+rNat(ref);
+$("rdb").innerHTML=top+`<p class="n" id="rdl">Lädt den Originaltext …</p>`;$("rdx").focus();$("rd").scrollTop=0;
 loadR().then(J=>{const R=J.rules,k=rKeys(ref,R),ks=[...k.main,...k.rel],ch=ks.map(x=>J.changed[x]).filter(Boolean).sort().pop(),st=rSet(J,ks[0]||ref);
 let h="";
 if(ch)h+=`<div class="box rchg">${bi("Rule changed on "+ch+": the explanation above may be outdated, check it against the original text","Regel am "+ch+" geändert: Die Erklärung oben kann veraltet sein, mit dem Originaltext vergleichen")}</div>`;
@@ -609,3 +607,29 @@ try{const v=await verGet();if(!VER){VER=v;verShow();return}if(v.h!=VER.h){try{se
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)verCheck()});addEventListener("pageshow",v=>{if(v.persisted)verCheck(1)});
 try{if(sessionStorage.getItem("upd")){sessionStorage.removeItem("upd");setTimeout(()=>toast("Neue Version geladen"),400)}}catch(e){}
 applyTheme();go();loadWx();setTimeout(()=>verCheck(1),1500);
+/* ===== Bibliothek: Regeln, Funk, Luftrecht und AIP als Infomaterial, ohne Fragen ===== */
+const LIBTABS=[["SERA",["SERA"],"Standardised European Rules of the Air","Luftverkehrsregeln (SERA)"],["Air Ops",["Part-NCO","Part-CAT"],"Air Operations","Flugbetrieb (Part-NCO, Part-CAT)"],["Radio",["Radio"],"Radiotelephony","Sprechfunk"],["Air Law",["Air Law"],"Licensing & medical","Lizenz und Medical (Part-FCL, Part-MED)"],["AIP DE","DE","AIP Germany","AIP Deutschland"],["AIP FR","FR","AIP France","AIP Frankreich"]],
+AIPT={"SERA.3105":["Minimum heights","Mindesthöhen"],"SERA.3110":["Cruising levels","Reiseflughöhen"],"SERA.4001":["Flight plan","Flugplan"],"SERA.4020":["Closing a flight plan","Flugplan schließen"],"SERA.5001":["VMC minima","Sichtflug-Mindestbedingungen"],"SERA.5005":["Visual flight rules","Sichtflugregeln"],"SERA.5010":["Special VFR","Sonder-VFR in Kontrollzonen"],"SERA.6001":["Airspace classes","Luftraumklassen"],"SERA.13005":["Transponder codes","Transpondercodes"],"SERA.14083":["Radio failure","Funkausfall"]};
+let LTAB=S("ltab","SERA"),LBQ="";
+const libTops=n=>(window.TOPICS||[]).filter(t=>n.includes(t[0])),
+libRefs=cat=>{const s=[];for(const c of ALLC)if(c[0]==cat&&isRule(c)){const r=c[1].split("|")[0];if(!s.includes(r))s.push(r)}return s},
+cutW=(t,n)=>t.length<=n?t:t.slice(0,n).replace(/\s+\S*$/,"")+" …",
+libTeaser=r=>{const X=(window.EXPLAIN||{})[r];if(!X)return"";const p=X[0].split("\n\n")[0],m=p.match(/^.+?[.!?](\s|$)/);return cutW((m?m[0]:p).trim(),150)};
+function libTitle(r,J){const R=J&&J.rules;if(!R)return"";const ph=r.match(/^SERA App\.1 \(([\d.]+)\)$/);
+if(ph&&R["SERA App.1"]){for(const tb of R["SERA App.1"].x)if(typeof tb!="string"){const row=tb.find(x=>x[0]==ph[1]);if(row)return"Phraseology "+ph[1]+" · "+cutW(row[1],70)}return""}
+const k=rKeys(r,R),m=k.main[0];if(!m||!R[m])return"";const sx=r.match(/ \((\w+)\)$/);return R[m].t.replace(/^(Article 2|Annex I) [-—] /,"")+(sx&&m!=r?" ("+sx[1]+")":"")}
+function libEntry(r,J){const t=libTitle(r,J);return`<button class="le" data-r="${esc(r)}" data-t="${esc(t)}"><small>${esc(r)}</small>${t?`<b>${esc(t)}</b>`:""}<span>${esc(libTeaser(r))}</span></button>`}
+function libHit(r,J){if(!LBQ)return 1;const X=(window.EXPLAIN||{})[r];return(r+" "+libTitle(r,J)+" "+(X?X[0]:"")).toLowerCase().includes(LBQ)}
+function libRules(T,J){const tops=libTops(T[1]);let h="";for(const t of tops){if(tops.length>1)h+=`<h2>${esc(t[0])} <small>${esc(t[1])}</small></h2>`;
+for(const cat of t[2]){const rs=libRefs(cat).filter(r=>libHit(r,J));if(rs.length)h+=`<h3 class="lch">${esc(cat)}<i>${rs.length}</i></h3><div class="lgr">${rs.map(r=>libEntry(r,J)).join("")}</div>`}}return h}
+function libAip(cc){const N=window.NATIONAL;if(!N||!N.countries[cc])return`<p class="n">Keine AIP-Daten vorhanden.</p>`;const K0=N.countries[cc],refs=Object.keys(N.rules).filter(r=>(N.rules[r][cc]||[]).length),none=Object.keys(AIPT).filter(r=>!refs.includes(r));
+return`<div class="box aiph"><p>${esc(K0.src)} · ${esc(K0.stand)}</p><p class="rsrc">Was hier steht: die nationalen Regeln aus der AIP, die SERA ergänzen oder davon abweichen. Geprüft: ${esc(K0.checked)}<br><a href="${esc(K0.url)}" target="_blank" rel="noopener">${esc(K0.url.replace(/^https:\/\/|\/$/g,""))}</a></p></div>`+
+refs.filter(r=>!LBQ||(r+" "+(AIPT[r]||[]).join(" ")+" "+N.rules[r][cc].map(e=>e.t).join(" ")).toLowerCase().includes(LBQ)).map(r=>{const T=AIPT[r]||[r,""];return`<div class="box aipe"><h3>${bi(T[0],T[1])}</h3>${N.rules[r][cc].map(e=>`<div class="ne${e.same?" same":""}">${e.t.split("\n\n").map(p=>`<p>${esc(p)}</p>`).join("")}${e.v.length?`<dl class="rval">${e.v.map(v=>`<dt>${esc(v[0])}</dt><dd>${esc(v[1])}</dd>`).join("")}</dl>`:""}<p class="rsrc">Quelle: ${esc(K0.src)}, ${esc(e.s)}</p></div>`).join("")}<button class="lsr" data-r="${esc(r)}">${bi("Show "+r,"Grundregel "+r+" in SERA ansehen")}</button></div>`}).join("")+
+(none.length&&!LBQ?`<p class="rsrc">Keine Abweichung zu SERA bekannt bei: ${none.map(r=>esc(AIPT[r][1])).join(", ")}.</p>`:"")}
+function lib(){const T=LIBTABS.find(x=>x[0]==LTAB)||LIBTABS[0];LTAB=T[0];
+$("lib").innerHTML=`<nav class="seg wrap" id="lbt">${LIBTABS.map(x=>`<button data-l="${esc(x[0])}" class="${x==T?"on":""}">${esc(x[0])}</button>`).join("")}</nav><h2 class="lht">${bi(T[2],T[3])}</h2><input id="lq" type="search" placeholder="In der Bibliothek suchen" value="${esc(LBQ)}" autocomplete="off"><div id="lbody"><p class="n">Lädt …</p></div>`;
+$("lq").oninput=v=>{LBQ=v.target.value.trim().toLowerCase();libBody()};libBody()}
+function libBody(){const T=LIBTABS.find(x=>x[0]==LTAB);if(typeof T[1]=="string"){$("lbody").innerHTML=libAip(T[1]);return}
+const draw=J=>{const h=libRules(T,J);$("lbody").innerHTML=h||`<p class="n">Nichts gefunden.</p>`};draw(RJ);if(!RJ)loadR().then(draw).catch(()=>{})}
+$("lib").onclick=v=>{const b=v.target.closest("button");if(!b)return;if(b.dataset.l){LTAB=b.dataset.l;P("ltab",LTAB);lib();return}
+if(b.dataset.r){const r=b.dataset.r,c=ALLC.find(x=>isRule(x)&&x[1].split("|")[0]==r)||["",r+"|"];details([c[0],r+"|"+(b.dataset.t||(RJ?libTitle(r,RJ):"")||r)],1)}};

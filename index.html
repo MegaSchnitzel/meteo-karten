@@ -137,8 +137,8 @@ main>header,#hud,#m{grid-column:1/-1}
 #hud{margin:14px 0}#hud div{padding:8px 14px}#hud b{font-size:30px}
 #m{margin-bottom:16px}#m button{padding:12px 4px;font-size:16px}
 #decks{grid-column:1;align-self:start;position:sticky;top:16px}
-#learn,#quiz,#exam,#train,#prep,#list,#stat,#set{grid-column:2;min-width:0}
-main:has(#decks[hidden]) #train,main:has(#decks[hidden]) #prep,main:has(#decks[hidden]) #stat,main:has(#decks[hidden]) #set,main:has(#decks[hidden]) #exam{grid-column:1/-1}
+#learn,#quiz,#exam,#lib,#train,#prep,#list,#stat,#set{grid-column:2;min-width:0}
+main:has(#decks[hidden]) #train,main:has(#decks[hidden]) #prep,main:has(#decks[hidden]) #stat,main:has(#decks[hidden]) #set,main:has(#decks[hidden]) #exam,main:has(#decks[hidden]) #lib{grid-column:1/-1}
 .ov{grid-template-columns:repeat(3,minmax(0,1fr))}#stat{max-width:900px;width:100%;justify-self:center}
 #d{flex-direction:column;overflow:visible;padding:0;gap:6px}
 #d button{display:flex;justify-content:space-between;align-items:center;text-align:left;white-space:normal;padding:11px 14px;font-size:15px}
@@ -175,7 +175,7 @@ b.rule small{font:600 13px/1.2 system-ui,sans-serif;letter-spacing:.06em;color:v
 .rs{background:var(--p);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-top:10px}.rs summary{cursor:pointer;color:var(--cy);font-weight:600;line-height:1.35}.rs summary b{color:var(--mg)}
 .rs p{margin:8px 0;line-height:1.5;font-size:15px;overflow-wrap:anywhere}.rs .l2{padding-left:18px}.rs .l3{padding-left:36px}
 .rt{overflow-x:auto}.rt table{border-collapse:collapse;font-size:14px;margin:8px 0}.rt td{border:1px solid var(--line);padding:6px 8px;vertical-align:top;min-width:70px;font:400 14px/1.4 Barlow,system-ui,sans-serif;color:var(--ink)}
-#rd h3{margin:20px 0 4px;font-size:15px;color:var(--mut)}.rsrc{color:var(--mut);font-size:13px!important;line-height:1.5}.rq{margin:10px 0;padding:8px 12px;border-left:3px solid var(--cy);color:var(--ink);font-size:14px;line-height:1.5;font-style:italic}.rsrc a{color:var(--cy)}
+#rd h3{margin:20px 0 4px;font-size:15px;color:var(--mut)}.rsrc{color:var(--mut);font-size:13px!important;line-height:1.5}.rsrc a{color:var(--cy)}
 @media (min-width:768px){#rdh{font-size:26px}.rs p{font-size:16px}}
 #rd .rexp h3{margin:0 0 6px;font-size:15px;color:var(--cy)}.rexp h3+p{margin-top:0}#rd .rexp p{line-height:1.55;font-size:15.5px;margin:8px 0;color:var(--ink)}#rd .rexp h3:not(:first-child){margin-top:16px}
 .rval{display:grid;grid-template-columns:minmax(90px,max-content) 1fr;gap:6px 12px;margin:6px 0 0}.rval dt{font:700 15px/1.35 'Barlow Condensed',Barlow,system-ui,sans-serif;color:var(--mg)}.rval dd{margin:0;font-size:14.5px;line-height:1.4;overflow-wrap:anywhere}
@@ -213,7 +213,7 @@ b.rule small{font:600 13px/1.2 system-ui,sans-serif;letter-spacing:.06em;color:v
 .seg.wrap{grid-auto-flow:row;grid-template-columns:repeat(auto-fill,minmax(104px,1fr))}
 #d button.today{border-color:var(--gr);color:var(--gr)}#d button.today.on{background:color-mix(in srgb,var(--gr) 14%,var(--p));color:var(--gr)}
 /* Prüfung */
-#exam{max-width:820px;width:100%;justify-self:center}#exam h2 small{font-size:14px;color:var(--mut);font-weight:400}
+#exam{max-width:820px;width:100%;justify-self:center}#lib{max-width:900px;width:100%;justify-self:center}#lib .tx,#lib .tx small{text-align:left}@media(max-width:600px){#m{grid-auto-flow:row;grid-template-columns:repeat(4,1fr)}}#lib .lht{margin:16px 0 10px}#lq{width:100%;box-sizing:border-box;font:inherit;font-size:16px;padding:12px 14px;border-radius:10px;border:1px solid var(--line);background:var(--p);color:var(--ink);margin-bottom:8px}#lib h2{font-size:20px}#lib h2 small{font-size:14px;color:var(--mut);font-weight:400}.lch{display:flex;justify-content:space-between;align-items:center;margin:22px 0 8px;font-size:15px;color:var(--cy);letter-spacing:.3px}.lch i{font-style:normal;color:var(--mut);font-size:13px}.lgr{display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(280px,1fr))}.le{display:flex;flex-direction:column;gap:4px;text-align:left;font:inherit;color:var(--ink);background:var(--p);border:1px solid var(--line);border-left:3px solid var(--mg);border-radius:10px;padding:12px 14px;cursor:pointer}.le:hover{border-color:var(--cy)}.le small{color:var(--mg);font-weight:600;font-size:12px;letter-spacing:.4px}.le b{font-size:15px}.le span{color:var(--mut);font-size:14px;line-height:1.45}.aiph p{margin:4px 0}.aipe{margin-top:12px}.aipe h3{margin:0 0 6px}.aipe .ne{border-top:1px solid var(--line);padding-top:8px;margin-top:8px}.aipe .ne:first-of-type{border-top:0;margin-top:0;padding-top:0}.lsr{margin-top:8px;font:inherit;background:none;border:1px solid var(--cy);color:var(--cy);border-radius:10px;padding:8px 12px;cursor:pointer;text-align:left}#exam h2 small{font-size:14px;color:var(--mut);font-weight:400}
 .xh{display:flex;justify-content:space-between;gap:10px}#xtm{font:700 22px/1 'Barlow Condensed',system-ui,sans-serif;color:var(--cy);font-variant-numeric:tabular-nums}#xtm small{font:400 12px Barlow,system-ui;color:var(--mut)}#xtm.low{color:var(--rd)}
 .xtape{height:6px;background:var(--p);border-radius:3px;overflow:hidden;margin:4px 0 10px}.xbar{height:100%;background:var(--cy);border-radius:inherit;transition:width .3s}
 .xq b.rule{font-size:22px;line-height:1.2}.xq{min-height:150px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center}.xq img{height:110px;max-width:80%}.xq>b{font:700 40px 'Barlow Condensed',system-ui;color:var(--cy)}.xc{color:var(--mut);font-size:12px}
@@ -232,7 +232,7 @@ b.rule small{font:600 13px/1.2 system-ui,sans-serif;letter-spacing:.06em;color:v
 <main>
 <header><h1>Flugausbildung</h1><button id="gear" aria-label="Einstellungen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button></header>
 <div id="hud"><div id="hT"><b>0/20</b><span>heute</span><i></i></div><div id="hS"><b>0</b><span>Serie in Tagen</span></div><div id="hG"><b>0 %</b><span>Karten gelernt</span></div></div>
-<nav class="seg" id="m"><button data-m="learn" class="on">Lernen</button><button data-m="exam">Prüfung</button><button data-m="train">Training</button><button data-m="prep">Flug</button><button data-m="list">Liste</button><button data-m="stat">Statistik</button></nav>
+<nav class="seg" id="m"><button data-m="learn" class="on">Lernen</button><button data-m="exam">Prüfung</button><button data-m="train">Training</button><button data-m="lib">Bibliothek</button><button data-m="prep">Flug</button><button data-m="list">Liste</button><button data-m="stat">Statistik</button></nav>
 <div id="decks"><nav class="seg" id="tp"></nav><nav id="d"></nav><div id="tape"><div id="bar"></div></div></div>
 
 <section id="learn"><p class="n" id="ln"></p><button id="c" class="card"></button>
@@ -241,6 +241,7 @@ b.rule small{font:600 13px/1.2 system-ui,sans-serif;letter-spacing:.06em;color:v
 <nav class="row"><button id="s">Mischen</button><button id="r">Bedeutung zuerst</button><button id="z">Kategorie zurücksetzen</button></nav></section>
 
 <section id="exam" hidden></section>
+<section id="lib" hidden></section>
 
 <section id="train" hidden><nav class="seg" id="sub"><button data-t="metar" class="on">METAR</button><button data-t="taf">TAF</button><button data-t="vfr">VFR</button><button data-t="lq">Quiz</button><button data-t="ov">Übersicht</button><button data-t="err">Fehler</button></nav><div id="tr"></div></section>
 
@@ -254,7 +255,7 @@ b.rule small{font:600 13px/1.2 system-ui,sans-serif;letter-spacing:.06em;color:v
 <h2>Darstellung</h2><nav class="seg" id="th"><button data-th="auto">Automatisch</button><button data-th="light">Hell</button><button data-th="dark">Dunkel</button></nav>
 <h2>Tagesziel</h2><nav class="seg" id="gl"><button data-g="10">10</button><button data-g="20">20</button><button data-g="30">30</button><button data-g="50">50</button></nav>
 <div class="box"><p>Jede bewertete Karte, Quiz-Antwort und Trainingsaufgabe zählt. Die Serie wächst an jedem Tag, an dem du dein Ziel erreichst.</p></div>
-<h2>Regeltexte Part-NCO, Part-CAT, SERA, Part-FCL, Part-MED · Handbuch FAA PHAK</h2><div class="box"><p id="rst">Offizieller Text von der EASA (Easy Access Rules for Air Operations). Er wird jede Woche automatisch auf eine neue Fassung geprüft.</p></div>
+<h2>Regeltexte Part-NCO, Part-CAT, SERA, Part-FCL, Part-MED</h2><div class="box"><p id="rst">Offizieller Text von der EASA (Easy Access Rules for Air Operations). Er wird jede Woche automatisch auf eine neue Fassung geprüft.</p></div>
 <h2>Lernstand sichern</h2>
 <div class="box"><p>Dein Fortschritt liegt nur in diesem Browser. Speichere ihn als Datei oder kopiere den Code, um ihn auf ein anderes Gerät zu übertragen.</p>
 <div class="row"><button id="exF">Als Datei speichern</button><button id="exC">Code kopieren</button></div></div>
