@@ -6,7 +6,7 @@ if(!S("mig1",0)){const M={"TEMSI WetterRegen · Pluie": "TEMSI WettersymboleRege
 const mv=o=>{const n={};for(const k in o)n[M[k]||k]=o[k];return n};K=mv(K);W=mv(W);
 const nb={};for(const k in B){const[d,...rest]=k.split(" rev");nb[(DM[d]||d)+(rest.length?" rev":"")]=B[k]}B=nb;
 P("k",K);P("w",W);P("best",B);P("mig1",1)}
-let deck="Alle",mode="learn",tmode="metar",flip=0,rev=0,Q=[];
+let TOPIC=S("topic","Weather"),deck="Alle",mode="learn",tmode="metar",flip=0,rev=0,Q=[];
 const R=(a,b)=>a+Math.floor(Math.random()*(b-a+1)),pick=a=>a[Math.floor(Math.random()*a.length)],pad=(n,l)=>String(n).padStart(l,"0"),
 shuf=a=>{for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a},
 esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;"),buzz=n=>{try{navigator.vibrate&&navigator.vibrate(n)}catch(e){}},
@@ -16,9 +16,22 @@ bi=(en,de)=>`<span class="tx">${esc(en)}<small>${esc(de)}</small></span>`;
 function sure(btn,msg,fn){if(btn.dataset.arm){clearTimeout(btn._t);btn.textContent=btn.dataset.arm;delete btn.dataset.arm;btn.classList.remove("arm");return fn()}
 btn.dataset.arm=btn.textContent;btn.textContent=msg;btn.classList.add("arm");btn._t=setTimeout(()=>{btn.textContent=btn.dataset.arm;delete btn.dataset.arm;btn.classList.remove("arm")},4000)}
 /* Karten-Grundlagen */
-const DECKS=[...new Set(C.map(c=>c[0]))],id=c=>c[0]+(isImg(c)?c[2]:c[1]),lv=c=>K[id(c)]||0,isImg=c=>c[1].startsWith("img/"),
+const TOPS=window.TOPICS||[["Weather","Wetter",[...new Set(C.map(c=>c[0]))]]],id=c=>c[0]+(isImg(c)?c[2]:c[1]),lv=c=>K[id(c)]||0,isImg=c=>c[1].startsWith("img/"),
 face=c=>isImg(c)?`<img src="${c[1]}" alt="Symbol">`:c[1].includes("|")?`<b class="rule"><small>${esc(c[1].split("|")[0])}</small>${esc(c[1].split("|")[1])}</b>`:`<b>${esc(c[1])}</b>`,txt=c=>bi(c[3],c[2].split(" · ")[0]),
-inD=n=>n=="Alle"?C:n=="Schwierig"?C.filter(c=>W[id(c)]):C.filter(c=>c[0]==n),mine=()=>inD(deck);
+inD=n=>n=="Alle"?C.filter(inT):n=="Schwierig"?C.filter(c=>inT(c)&&W[id(c)]):C.filter(c=>c[0]==n),mine=()=>inD(deck);
+/* Themen (Weather, Part-NCO, Part-CAT): jedes Thema hat eigene Kategorien */
+const TP=()=>TOPS.find(t=>t[0]==TOPIC)||TOPS[0],inT=c=>TP()[2].includes(c[0]),bk=n=>(n=="Alle"||n=="Schwierig")&&TP()!=TOPS[0]?TP()[0]+" "+n:n;
+let DECKS=TP()[2];
+/* Umzug 2: Kategorien zusammengelegt, Regelkarten neu – Lernstand wird übernommen */
+if(!S("mig2",0)){const CM={"TEMSI Wettersymbole":"TEMSI","TEMSI 0 °C-Grenze":"TEMSI","TEMSI Linien & Fronten":"TEMSI","TEMSI Abkürzungen":"TEMSI","METAR":"METAR & TAF","Wettercodes":"METAR & TAF","TAF":"METAR & TAF","SIGMET & AIRMET":"SIGMET, AIRMET & MAA","MAA":"SIGMET, AIRMET & MAA","WINTEM":"WINTEM, Fronten & Radar","Frontenkarte":"WINTEM, Fronten & Radar","Radar-Niederschlag":"WINTEM, Fronten & Radar"},
+RC=["Part-NCO Allgemein","Part-NCO Flugbetrieb","Part-NCO Ausrüstung","Part-CAT Grundlagen"],ids=new Set(C.map(id)),ol=Object.keys(CM).sort((a,b)=>b.length-a.length),
+ref=c=>c[1].includes("|")?c[1].split("|")[0]:null,
+ren=k=>{if(ids.has(k))return k;for(const o of ol)if(k.startsWith(o)){const n=CM[o]+k.slice(o.length);if(ids.has(n))return n}
+for(const o of RC)if(k.startsWith(o)&&k.includes("|")){const[r,tx]=k.slice(o.length).split("|"),ws=tx.toLowerCase().split(/[^a-z0-9]+/).filter(w=>w.length>2),sc=x=>ws.filter(w=>x[1].toLowerCase().includes(w)).length;let c=C.filter(x=>ref(x)==r);if(!c.length)c=C.filter(x=>ref(x)&&ref(x).startsWith(r+" "));c.sort((a,b)=>sc(b)-sc(a));if(c[0])return id(c[0])}return k},
+mv=(o,f)=>{const n={};for(const k in o){const t=ren(k);n[t]=f(n[t],o[k])}return n};
+K=mv(K,(a,b)=>Math.max(a||0,b));W=mv(W,(a,b)=>a||b);
+const nb={};for(const k in B){const[d,...r]=k.split(" rev"),t=(CM[d]||d)+(r.length?" rev":"");nb[t]=Math.max(nb[t]||0,B[k])}B=nb;
+P("k",K);P("w",W);P("best",B);P("mig2",1)}
 /* Tagesziel und Serie */
 const day=(o=0)=>{const d=new Date();d.setDate(d.getDate()-o);return d.toLocaleDateString("sv")};
 function tick(){LOG[day()]=(LOG[day()]||0)+1;P("log",LOG);hud()}
@@ -28,10 +41,11 @@ function hud(){const t=LOG[day()]||0,g=C.filter(c=>lv(c)>0).length;
 $("hT").firstChild.textContent=`${Math.min(t,999)}/${GOAL}`;$("hT").style.setProperty("--w",Math.min(100,100*t/GOAL)+"%");
 $("hS").firstChild.textContent=streak();$("hG").firstChild.textContent=Math.round(100*g/C.length)+" %";
 const A=mine();$("bar").style.width=(A.length?100*A.filter(c=>lv(c)>0).length/A.length:0)+"%";chips()}
-function chips(){const hard=inD("Schwierig").length;if(deck=="Schwierig"&&!hard)deck="Alle";
+function chips(){$("tp").innerHTML=TOPS.map(t=>`<button data-tp="${esc(t[0])}" class="${t==TP()?"on":""}">${esc(t[0])}</button>`).join("");const hard=inD("Schwierig").length;if(deck=="Schwierig"&&!hard)deck="Alle";
 $("d").innerHTML=["Alle","Schwierig",...DECKS].map(n=>{const A=inD(n);if(n=="Schwierig")return hard?`<button data-d="${n}" class="hard ${n==deck?"on":""}">Schwierig<i>${hard}</i></button>`:"";
 return`<button data-d="${n}" class="${n==deck?"on":""}">${n}<i>${A.filter(c=>lv(c)>0).length}/${A.length}</i></button>`}).join("")}
 /* Navigation */
+$("tp").onclick=v=>{const b=v.target.closest("button");if(!b)return;TOPIC=b.dataset.tp;P("topic",TOPIC);DECKS=TP()[2];deck="Alle";go()};
 $("d").onclick=v=>{const b=v.target.closest("button");if(!b||b.disabled)return;deck=b.dataset.d;go()};
 const seg=(el,attr,val)=>[...el.children].forEach(b=>b.classList.toggle("on",b.dataset[attr]==String(val)));
 $("m").onclick=v=>{const b=v.target.closest("button");if(!b)return;mode=b.dataset.m;go()};
@@ -57,8 +71,8 @@ $("z").onclick=v=>sure(v.currentTarget,`„${deck}“ wirklich zurücksetzen? No
 /* ===== Quiz ===== */
 let QZ=[],qi=0,sc=0,lock=0,cur=[],qrev=0;
 $("qm").onclick=v=>{const b=v.target.closest("button");if(!b)return;qrev=+b.dataset.q;seg($("qm"),"q",qrev);quiz()};
-function quiz(){QZ=shuf([...mine()]).slice(0,10);qi=0;sc=0;ask()}
-function opts(c){const key=x=>qrev?x[1]:x[3];let pool=mine().filter(x=>isImg(x)==isImg(c)&&key(x)!=key(c));if(new Set(pool.map(key)).size<3)pool=C.filter(x=>isImg(x)==isImg(c)&&key(x)!=key(c));
+function quiz(){const r=TP()!=TOPS[0],qb=$("qm").children;qb[0].textContent=r?"Frage → Antwort":"Symbol → Bedeutung";qb[1].textContent=r?"Antwort → Frage":"Bedeutung → Symbol";QZ=shuf([...mine()]).slice(0,10);qi=0;sc=0;ask()}
+function opts(c){const key=x=>qrev?x[1]:x[3];let pool=mine().filter(x=>isImg(x)==isImg(c)&&key(x)!=key(c));if(new Set(pool.map(key)).size<3)pool=C.filter(x=>inT(x)&&isImg(x)==isImg(c)&&key(x)!=key(c));
 const seen=new Set,o=[];for(const x of shuf(pool)){if(!seen.has(key(x))){seen.add(key(x));o.push(x)}if(o.length==3)break}return shuf([c,...o])}
 function ask(){lock=0;if(!QZ.length){$("qz").innerHTML=`<div class="card">${bi("Keine Karten in dieser Kategorie","Wähle oben eine andere Kategorie")}</div>`;return}
 if(qi>=QZ.length)return done();const c=QZ[qi];cur=opts(c);const grid=qrev&&isImg(c);
@@ -68,7 +82,7 @@ $("qo").onclick=v=>{const b=v.target.closest(".o");if(b)answer(+b.dataset.i)}}
 function answer(i){if(lock)return;lock=1;const c=QZ[qi],ok=cur[i]==c,bs=[...$("qo").children];bs[cur.indexOf(c)].classList.add("right");
 if(ok)sc++;else{bs[i].classList.add("wrong");wrong(c)}buzz(ok?15:[30,40,30]);qi++;tick();
 if(ok)setTimeout(ask,650);else{const n=document.createElement("button");n.className="wide";n.id="qn";n.textContent="Weiter";n.onclick=ask;$("qz").append(n)}}
-function done(){const k=deck+(qrev?" rev":""),best=Math.max(B[k]||0,sc);B[k]=best;P("best",B);hud();
+function done(){const k=bk(deck)+(qrev?" rev":""),best=Math.max(B[k]||0,sc);B[k]=best;P("best",B);hud();
 $("qz").innerHTML=`<div class="card res"><b>${sc} / ${QZ.length}</b>${bi(sc==QZ.length?"Perfect, check passed":sc>=7?"Good, almost exam ready":"Keep practising",(sc==QZ.length?"Perfekt, Check bestanden":sc>=7?"Gut, fast prüfungsreif":"Noch etwas üben")+` · Bestwert: ${best} / 10`)}</div><button class="wide" id="qn">Neues Quiz</button>`;$("qn").onclick=quiz}
 /* ===== Liste ===== */
 function list(){const s=$("f").value.toLowerCase(),A=mine().filter(c=>((isImg(c)?"":c[1])+" "+c[2]+" "+c[3]).toLowerCase().includes(s));
@@ -352,7 +366,7 @@ function lqDone(){const best=Math.max(B["Live-METAR"]||0,lqs);B["Live-METAR"]=be
 $("tr").innerHTML=`<div class="card res"><b>${lqs} / ${LQ.length}</b>${bi(lqs==LQ.length?"Perfect, you read real METAR like a pro":lqs>=7?"Good, almost exam ready":"Keep practising",(lqs==LQ.length?"Perfekt":lqs>=7?"Gut, fast prüfungsreif":"Noch etwas üben")+` · Bestwert: ${best} / 10`)}</div><button class="wide" id="lqn">Neues Live-Quiz</button>`;$("lqn").onclick=liveQuiz}
 /* ===== Statistik ===== */
 function stats(){const t=LOG[day()]||0,rows=["Alle",...DECKS].map(n=>{const A=inD(n),s=A.filter(c=>lv(c)>=3).length,l=A.filter(c=>lv(c)>0&&lv(c)<3).length,h=A.filter(c=>W[id(c)]&&lv(c)==0).length,o=A.length-s-l-h,w=v=>100*v/A.length+"%";
-return`<div class="sr${n=="Alle"?" all":""}"><span class="sl">${esc(n)}<small>${s+l}/${A.length} gelernt${B[n]!=null?` · Quiz-Bestwert ${B[n]}/10`:""}</small></span><div class="sb"><i class="s3" style="width:${w(s)}"></i><i class="s1" style="width:${w(l)}"></i><i class="sh" style="width:${w(h)}"></i></div></div>`}).join("");
+return`<div class="sr${n=="Alle"?" all":""}"><span class="sl">${esc(n=="Alle"?"Alle · "+TP()[0]:n)}<small>${s+l}/${A.length} gelernt${B[bk(n)]!=null?` · Quiz-Bestwert ${B[bk(n)]}/10`:""}</small></span><div class="sb"><i class="s3" style="width:${w(s)}"></i><i class="s1" style="width:${w(l)}"></i><i class="sh" style="width:${w(h)}"></i></div></div>`}).join("");
 const days=[...Array(14)].map((_,i)=>13-i).map(o=>({o,n:LOG[day(o)]||0})),mx=Math.max(GOAL,...days.map(d=>d.n));
 const pc=k=>{const s=TS[k];return s&&s[1]?`${Math.round(100*s[0]/s[1])} %<small>${s[0]} von ${s[1]}</small>`:`–<small>noch nichts</small>`};
 $("stat").innerHTML=`<h2>Progress by category <small style="display:inline;font-size:14px">Fortschritt pro Kategorie</small></h2>

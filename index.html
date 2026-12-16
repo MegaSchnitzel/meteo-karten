@@ -141,18 +141,19 @@ main:has(#decks[hidden]) #train,main:has(#decks[hidden]) #stat,main:has(#decks[h
 }
 @media (prefers-reduced-motion:reduce){#c.turn{animation:none}#bar,#toast{transition:none}}
 
+#tp{margin:8px 0}#l div:has(>b.rule){flex-direction:column;align-items:flex-start;gap:6px}#tp button{font-weight:600}
 /* Regelkarten (Part-NCO / Part-CAT): Regelnummer klein, Thema mittelgroß */
-.card b.rule,#qp b.rule{font-size:32px;line-height:1.15;max-width:100%}
-#l b.rule{font-size:17px;line-height:1.2}
-.o b.rule{font-size:19px;line-height:1.2;text-align:left}
+.card b.rule,#qp b.rule{font-size:27px;line-height:1.15;max-width:100%}
+#l b.rule{font-size:17px;line-height:1.25;min-width:0;text-align:left}
+.o b.rule{font-size:17px;line-height:1.25;text-align:left}
 b.rule small{font:600 13px/1.2 system-ui,sans-serif;letter-spacing:.06em;color:var(--mg);margin:0 0 6px}
-@media (min-width:768px) and (min-height:600px){.card b.rule,#qp b.rule{font-size:44px}b.rule small{font-size:15px}}
+@media (min-width:768px) and (min-height:600px){.card b.rule,#qp b.rule{font-size:36px}b.rule small{font-size:15px}}
 </style>
 <main>
 <header><h1>Météo-Karten</h1><button id="gear" aria-label="Einstellungen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button></header>
 <div id="hud"><div id="hT"><b>0/20</b><span>heute</span><i></i></div><div id="hS"><b>0</b><span>Serie in Tagen</span></div><div id="hG"><b>0 %</b><span>Karten gelernt</span></div></div>
 <nav class="seg" id="m"><button data-m="learn" class="on">Lernen</button><button data-m="quiz">Quiz</button><button data-m="train">Training</button><button data-m="list">Liste</button><button data-m="stat">Statistik</button></nav>
-<div id="decks"><nav id="d"></nav><div id="tape"><div id="bar"></div></div></div>
+<div id="decks"><nav class="seg" id="tp"></nav><nav id="d"></nav><div id="tape"><div id="bar"></div></div></div>
 
 <section id="learn"><p class="n" id="ln"></p><button id="c" class="card"></button>
 <div class="two"><button class="no" id="no">← Nochmal</button><button class="ok" id="ok">Kann ich ↑ →</button></div>
