@@ -153,5 +153,5 @@ const wf=$("cwf");if(wf)wf.onclick=()=>{const w=metWind(d.raw);if(!w)return toas
 const df=$("cdf");if(df)df.onclick=()=>{const T=mainToks(d.raw),q=T.find(t=>/^Q\d{4}$/.test(t)),a=T.find(t=>/^A\d{4}$/.test(t)),tm=T.find(t=>/^M?\d{2}\/(M?\d{2})?$/.test(t));
 if(q)$("dq").value=+q.slice(1);else if(a)$("dq").value=pfx(cvt.in2hpa(+a.slice(1)/100),0);if(tm){const x=tm.split("/")[0];$("dt2").value=(x[0]=="M"?-1:1)*+x.replace("M","")}
 if(!q&&!a&&!tm)toast("Keine Werte in der METAR");all()};
-$("cfr").onclick=()=>{const c=ALLC.find(c=>/^AMC1 NCO\.OP\.125\|Final reserve, aeroplane, VFR by day/.test(c[1]));if(c)details(c)};
+$("cfr").onclick=()=>libOpen("NCO.OP.125");
 cw();cd();cf()}

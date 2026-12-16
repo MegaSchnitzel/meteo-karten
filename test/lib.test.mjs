@@ -1,0 +1,51 @@
+// Prüft die deutschen Erklärungen der Bibliothek (lib-*.js, window.LIBDE) gegen den amtlichen Text in data/rules.json:
+// - jeder erklärte Abschnitt existiert in rules.json
+// - jede Zahl im deutschen Text und in der Werte-Liste steht auch im Originaltext dieses Abschnitts
+// - Sammlungen in COMPLETE sind vollständig erklärt (jede Regel, jedes AMC, jedes GM)
+// Start: node --test
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync, readdirSync } from "node:fs";
+import { fileURLToPath } from "node:url";
+import { dirname, join } from "node:path";
+import vm from "node:vm";
+
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
+const ctx = { window: {} };
+vm.createContext(ctx);
+const files = readdirSync(join(ROOT, "lib")).filter(f => /^de-.*\.js$/.test(f)).sort();
+for (const f of files) vm.runInContext(readFileSync(join(ROOT, "lib", f), "utf8"), ctx);
+const LIBDE = ctx.window.LIBDE || {};
+const J = JSON.parse(readFileSync(join(ROOT, "data/rules.json"), "utf8"));
+const R = J.rules;
+
+// Sammlungen, die schon komplett auf Deutsch sein müssen
+const SETS = {
+  SERA: k => /^((AMC|GM)\d* )?SERA[. ]/.test(k) || k == "SERA App.1",
+  "Part-NCO": k => /(^|\s)NCO\./.test(k),
+};
+const COMPLETE = (process.env.LIB_COMPLETE || readFileSync(join(ROOT, "lib", "complete.txt"), "utf8")).split(/\s+/).filter(Boolean);
+
+const WORD = { ZERO: 0, ONE: 1, TWO: 2, THREE: 3, FOUR: 4, FIVE: 5, SIX: 6, SEVEN: 7, EIGHT: 8, NINE: 9, NINER: 9, TREE: 3, FIFE: 5 };
+const flat = x => x.map(t => typeof t == "string" ? t : t.map(r => r.join(" | ")).join("\n")).join("\n");
+const norm = s => s.replace(/(\d),(?=\d{3}\b)/g, "$1")                  // 1,000 -> 1000 (englisch)
+  .replace(/(\d)[\s  ](?=\d{3}\b)/g, "$1")                              // 1 000 -> 1000
+  .replace(/\b(?:ZERO|ONE|TWO|THREE|TREE|FOUR|FIVE|FIFE|SIX|SEVEN|EIGHT|NINE|NINER)(?:[- ](?:ZERO|ONE|TWO|THREE|TREE|FOUR|FIVE|FIFE|SIX|SEVEN|EIGHT|NINE|NINER))+\b/g,
+    m => m.split(/[- ]/).map(w => WORD[w]).join(""));
+const nums = s => (norm(s).match(/\d+(?:[.,]\d+)?/g) || []).flatMap(n => [n.replace(",", "."), ...n.split(/[.,]/)]);
+
+test("Erklärungsdateien gefunden", () => assert.ok(files.length >= 1, "keine lib/de-*.js"));
+for (const [k, X] of Object.entries(LIBDE)) {
+  test(`${k}: Zahlen stehen im Originaltext`, () => {
+    assert.ok(R[k], `Abschnitt ${k} nicht in rules.json`);
+    assert.ok(Array.isArray(X) && typeof X[0] == "string" && Array.isArray(X[1]), "Format [Text, [[Wert, wofür]]]");
+    assert.ok(X[0].length >= 40, "Erklärung zu kurz");
+    const have = new Set(nums(k + " " + R[k].t + "\n" + flat(R[k].x)));
+    const miss = [...new Set([...nums(X[0]), ...X[1].flatMap(v => nums(v[0] + " " + v[1]))])].filter(n => !have.has(n));
+    assert.deepEqual(miss, [], `Zahlen nicht im Originaltext von ${k}: ${miss}`);
+  });
+}
+for (const name of COMPLETE) test(`${name} ist vollständig auf Deutsch erklärt`, () => {
+  const miss = Object.keys(R).filter(SETS[name]).filter(k => !LIBDE[k]);
+  assert.deepEqual(miss, [], `${miss.length} Abschnitte ohne Erklärung`);
+});

@@ -97,7 +97,7 @@ function rBody(x,only){if(only&&/^\d+(\.\d+)+$/.test(only)){const out=[];for(con
 else if(only){const i=x.findIndex(t=>typeof t=="string"&&t.startsWith(only+" "));if(i<0)return"";let j=i+1;while(j<x.length&&!(typeof x[j]=="string"&&/^\(\d+[a-z]*\) ['‘’]/.test(x[j])))j++;x=x.slice(i,j)}
 let p=0;return x.map(t=>{if(typeof t!="string")return`<div class="rt"><table>${t.map(r=>`<tr>${r.map(d=>`<td>${esc(d)}</td>`).join("")}</tr>`).join("")}</table></div>`;
 const l=rLvl(t,p);if(l)p=l;return`<p class="l${l}">${esc(t)}</p>`}).join("")}
-function rSec(k,R,open,only){const r=R[k];return`<details class="rs"${open?" open":""}><summary><b>${esc(k)}</b> ${esc(r.t)}</summary>${rBody(r.x,only)}<p class="rsrc">${esc(r.s)}${r.d?" · applicable from "+esc(r.d):""}</p></details>`}
+function rSec(k,R,open,only){const r=R[k];return`<details class="rs"${open?" open":""}><summary><b>${esc(k)}</b> ${esc(r.t)}</summary>${rBody(r.x,null)}<p class="rsrc">${esc(r.s)}${r.d?" · applicable from "+esc(r.d):""}</p></details>`}
 /* Erklärung auf Deutsch (explain.js) zuerst, Originaltext (rules.json) zum Aufklappen am Ende */
 function rExp(ref){const X=(window.EXPLAIN||{})[ref];if(!X)return`<p class="n">Zu dieser Regel gibt es noch keine Erklärung. Der Originaltext steht unten.</p>`;
 return`<div class="box rexp"><h3>Erklärung</h3>${X[0].split("\n\n").map(p=>`<p>${esc(p)}</p>`).join("")}${X[1].length?`<h3>Werte und wofür sie gelten</h3><dl class="rval">${X[1].map(v=>`<dt>${esc(v[0])}</dt><dd>${esc(v[1])}</dd>`).join("")}</dl>`:""}</div>`}
@@ -281,11 +281,10 @@ function coded(msg){const G=msg.G.slice();if(G[0]&&/^(METAR|SPECI|TAF)$/.test(G[
 function drawCoded(){const G=M.G,items=G.map((x,i)=>x.br?`<span class="br"></span>`:`<button data-i="${i}" class="${i==mi?"cur":""}">${esc(x.g)}</button>`).join(""),x=G[mi];
 /* direkt aufgelöst (Tim, 16.12.): kein Auflösen-Knopf, kein Gewusst/Nicht gewusst. Gruppe antippen zeigt sie oben groß, darunter alle Gruppen */
 $("tr").innerHTML=`<div class="twork">${aptSel()}${MNOTE?`<p class="n"><span style="color:var(--gr)">${MNOTE}</span>${MCAT}</p>`:""}<p class="n"><span>${M.title} entschlüsselt</span><span>Gruppe antippen</span></p><div class="msg" id="mg">${items}=</div>
-<div class="ask" id="ak"><code>${esc(x.g)}</code><div class="ans" id="an">${esc(x.en)}<small>${esc(x.de)}</small></div></div>
 <button class="wide" id="nx" style="margin-top:10px">${APT?"Aktualisieren":"Nächste Meldung"}</button><div id="tb"><table>${G.map((y,i)=>y.br?"":`<tr data-i="${i}" class="${i==mi?"cur":""}"><td>${esc(y.g)}</td><td>${esc(y.en)}<small>${esc(y.de)}</small></td></tr>`).join("")}</table></div>${MX}${srcLine()}</div>`;tlBind();vxBind();
-const pickG=i=>{mi=i;const y=G[i];$("ak").innerHTML=`<code>${esc(y.g)}</code><div class="ans" id="an">${esc(y.en)}<small>${esc(y.de)}</small></div>`;
+const pickG=i=>{mi=i;
 $("mg").querySelectorAll("button").forEach(b=>b.classList.toggle("cur",+b.dataset.i==i));$("tb").querySelectorAll("tr").forEach(r=>r.classList.toggle("cur",+r.dataset.i==i))};
-$("mg").onclick=v=>{const b=v.target.closest("button");if(b)pickG(+b.dataset.i)};$("tb").onclick=v=>{const r=v.target.closest("tr");if(r){pickG(+r.dataset.i);$("ak").scrollIntoView({block:"nearest",behavior:"smooth"})}};
+$("mg").onclick=v=>{const b=v.target.closest("button");if(b){pickG(+b.dataset.i);const r=$("tb").querySelector("tr.cur");if(r)r.scrollIntoView({block:"nearest",behavior:"smooth"})}};$("tb").onclick=v=>{const r=v.target.closest("tr");if(r)pickG(+r.dataset.i)};
 $("nx").onclick=()=>{train(!!APT)};aptBind()}
 /* ===== Flugwetter-Kategorie (VFR/MVFR/IFR/LIFR) =====
    Einteilung wie bei aviationweather.gov (NOAA/FAA, https://aviationweather.gov/gfa/help/):
@@ -607,29 +606,49 @@ try{const v=await verGet();if(!VER){VER=v;verShow();return}if(v.h!=VER.h){try{se
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)verCheck()});addEventListener("pageshow",v=>{if(v.persisted)verCheck(1)});
 try{if(sessionStorage.getItem("upd")){sessionStorage.removeItem("upd");setTimeout(()=>toast("Neue Version geladen"),400)}}catch(e){}
 applyTheme();go();loadWx();setTimeout(()=>verCheck(1),1500);
-/* ===== Bibliothek: Regeln, Funk, Luftrecht und AIP als Infomaterial, ohne Fragen ===== */
-const LIBTABS=[["SERA",["SERA"],"Standardised European Rules of the Air","Luftverkehrsregeln (SERA)"],["Air Ops",["Part-NCO","Part-CAT"],"Air Operations","Flugbetrieb (Part-NCO, Part-CAT)"],["Radio",["Radio"],"Radiotelephony","Sprechfunk"],["Air Law",["Air Law"],"Licensing & medical","Lizenz und Medical (Part-FCL, Part-MED)"],["AIP DE","DE","AIP Germany","AIP Deutschland"],["AIP FR","FR","AIP France","AIP Frankreich"]],
+/* ===== Bibliothek: Regeln (EASA Easy Access Rules) und AIP als Infomaterial, ohne Fragen =====
+   Jede Sammlung ist ein Eintrag in LIBTABS. kind "rules": Abschnitte aus data/rules.json (Filter m über den Schlüssel),
+   Kapitel aus rules.json "toc", AMC/GM hängen über "p" an ihrer Grundregel. Deutsche Erklärung je Abschnitt in
+   window.LIBDE (lib-*.js), sonst der alte Text aus explain.js. kind "aip": nationale Regeln aus national.js.
+   Später kommen eigene Dokumente (AFM, SOP, QRH) als weiterer kind dazu. */
+const LIBTABS=[{id:"SERA",kind:"rules",en:"Standardised European Rules of the Air",de:"Luftverkehrsregeln (SERA) mit AMC und GM",m:k=>/^((AMC|GM)\d* )?SERA[. ]/.test(k)||k=="SERA App.1"},
+{id:"Part-NCO",kind:"rules",en:"Non-commercial operations",de:"Nichtgewerblicher Flugbetrieb (Part-NCO) mit AMC und GM",m:k=>/(^|\s)NCO\./.test(k)||k=="Annex I"},
+{id:"Part-CAT",kind:"rules",en:"Commercial air transport",de:"Gewerblicher Luftverkehr (Part-CAT)",note:"Nicht vollständig: Part-CAT ist noch nicht auf Deutsch erklärt. Hier steht vorerst der Originaltext, ältere Erklärungen nur bei einzelnen Regeln.",m:k=>/(^|\s)CAT\./.test(k)||k=="Annex I"},
+{id:"AIP DE",kind:"aip",cc:"DE",en:"AIP Germany",de:"AIP Deutschland"},{id:"AIP FR",kind:"aip",cc:"FR",en:"AIP France",de:"AIP Frankreich"}],
 AIPT={"SERA.3105":["Minimum heights","Mindesthöhen"],"SERA.3110":["Cruising levels","Reiseflughöhen"],"SERA.4001":["Flight plan","Flugplan"],"SERA.4020":["Closing a flight plan","Flugplan schließen"],"SERA.5001":["VMC minima","Sichtflug-Mindestbedingungen"],"SERA.5005":["Visual flight rules","Sichtflugregeln"],"SERA.5010":["Special VFR","Sonder-VFR in Kontrollzonen"],"SERA.6001":["Airspace classes","Luftraumklassen"],"SERA.13005":["Transponder codes","Transpondercodes"],"SERA.14083":["Radio failure","Funkausfall"]};
-let LTAB=S("ltab","SERA"),LBQ="";
-const libTops=n=>(window.TOPICS||[]).filter(t=>n.includes(t[0])),
-libRefs=cat=>{const s=[];for(const c of ALLC)if(c[0]==cat&&isRule(c)){const r=c[1].split("|")[0];if(!s.includes(r))s.push(r)}return s},
-cutW=(t,n)=>t.length<=n?t:t.slice(0,n).replace(/\s+\S*$/,"")+" …",
-libTeaser=r=>{const X=(window.EXPLAIN||{})[r];if(!X)return"";const p=X[0].split("\n\n")[0],m=p.match(/^.+?[.!?](\s|$)/);return cutW((m?m[0]:p).trim(),150)};
-function libTitle(r,J){const R=J&&J.rules;if(!R)return"";const ph=r.match(/^SERA App\.1 \(([\d.]+)\)$/);
-if(ph&&R["SERA App.1"]){for(const tb of R["SERA App.1"].x)if(typeof tb!="string"){const row=tb.find(x=>x[0]==ph[1]);if(row)return"Phraseology "+ph[1]+" · "+cutW(row[1],70)}return""}
-const k=rKeys(r,R),m=k.main[0];if(!m||!R[m])return"";const sx=r.match(/ \((\w+)\)$/);return R[m].t.replace(/^(Article 2|Annex I) [-—] /,"")+(sx&&m!=r?" ("+sx[1]+")":"")}
-function libEntry(r,J){const t=libTitle(r,J);return`<button class="le" data-r="${esc(r)}" data-t="${esc(t)}"><small>${esc(r)}</small>${t?`<b>${esc(t)}</b>`:""}<span>${esc(libTeaser(r))}</span></button>`}
-function libHit(r,J){if(!LBQ)return 1;const X=(window.EXPLAIN||{})[r];return(r+" "+libTitle(r,J)+" "+(X?X[0]:"")).toLowerCase().includes(LBQ)}
-function libRules(T,J){const tops=libTops(T[1]);let h="";for(const t of tops){if(tops.length>1)h+=`<h2>${esc(t[0])} <small>${esc(t[1])}</small></h2>`;
-for(const cat of t[2]){const rs=libRefs(cat).filter(r=>libHit(r,J));if(rs.length)h+=`<h3 class="lch">${esc(cat)}<i>${rs.length}</i></h3><div class="lgr">${rs.map(r=>libEntry(r,J)).join("")}</div>`}}return h}
+let LTAB=S("ltab","SERA"),LBQ="";if(!LIBTABS.some(x=>x.id==LTAB))LTAB="SERA";
+const cutW=(t,n)=>t.length<=n?t:t.slice(0,n).replace(/\s+\S*$/,"")+" …",
+libDE=k=>(window.LIBDE||{})[k]||(window.EXPLAIN||{})[k]||null,
+libTeaser=k=>{const X=libDE(k);if(!X)return"";const p=X[0].split("\n\n")[0],m=p.match(/^.+?[.!?](\s|$)/);return cutW((m?m[0]:p).trim(),150)};
+function libIdx(T,J){const R=J.rules,toc=J.toc||[],keys=Object.keys(R).filter(T.m),ks=new Set(keys),ch=[],by={},kids={};
+for(const k of keys){const p=R[k].p;if(p&&ks.has(p)&&p!=k){(kids[p]=kids[p]||[]).push(k);continue}
+const c=(toc[R[k].h]||"").split(" › ").slice(1).join(" › ")||toc[R[k].h]||"";if(!by[c]){by[c]=[];ch.push(c)}by[c].push(k)}
+return{keys,ch,by,kids}}
+function libHit(k,J,kids){if(!LBQ)return 1;const f=x=>{const X=libDE(x);return(x+" "+J.rules[x].t+" "+(X?X[0]:"")).toLowerCase().includes(LBQ)};return f(k)||(kids[k]||[]).some(f)}
+function libRules(T,J){const I=libIdx(T,J),done=I.keys.filter(k=>(window.LIBDE||{})[k]).length;
+let h=`<p class="rsrc lprog">${done} von ${I.keys.length} Abschnitten (Regeln, AMC, GM) einzeln auf Deutsch erklärt.</p>`;
+for(const c of I.ch){const ks=I.by[c].filter(k=>libHit(k,J,I.kids));if(!ks.length)continue;
+h+=`<h3 class="lch">${esc(c)}<i>${ks.length}</i></h3><div class="lgr">${ks.map(k=>{const n=(I.kids[k]||[]).length,t=libTeaser(k);return`<button class="le" data-k="${esc(k)}"><small>${esc(k)}</small><b>${esc(J.rules[k].t)}</b><span>${t?esc(t):"Deutsche Erklärung folgt."}</span>${n?`<em>+ ${n} AMC/GM</em>`:""}</button>`}).join("")}</div>`}
+return h}
 function libAip(cc){const N=window.NATIONAL;if(!N||!N.countries[cc])return`<p class="n">Keine AIP-Daten vorhanden.</p>`;const K0=N.countries[cc],refs=Object.keys(N.rules).filter(r=>(N.rules[r][cc]||[]).length),none=Object.keys(AIPT).filter(r=>!refs.includes(r));
 return`<div class="box aiph"><p>${esc(K0.src)} · ${esc(K0.stand)}</p><p class="rsrc">Was hier steht: die nationalen Regeln aus der AIP, die SERA ergänzen oder davon abweichen. Geprüft: ${esc(K0.checked)}<br><a href="${esc(K0.url)}" target="_blank" rel="noopener">${esc(K0.url.replace(/^https:\/\/|\/$/g,""))}</a></p></div>`+
-refs.filter(r=>!LBQ||(r+" "+(AIPT[r]||[]).join(" ")+" "+N.rules[r][cc].map(e=>e.t).join(" ")).toLowerCase().includes(LBQ)).map(r=>{const T=AIPT[r]||[r,""];return`<div class="box aipe"><h3>${bi(T[0],T[1])}</h3>${N.rules[r][cc].map(e=>`<div class="ne${e.same?" same":""}">${e.t.split("\n\n").map(p=>`<p>${esc(p)}</p>`).join("")}${e.v.length?`<dl class="rval">${e.v.map(v=>`<dt>${esc(v[0])}</dt><dd>${esc(v[1])}</dd>`).join("")}</dl>`:""}<p class="rsrc">Quelle: ${esc(K0.src)}, ${esc(e.s)}</p></div>`).join("")}<button class="lsr" data-r="${esc(r)}">${bi("Show "+r,"Grundregel "+r+" in SERA ansehen")}</button></div>`}).join("")+
+refs.filter(r=>!LBQ||(r+" "+(AIPT[r]||[]).join(" ")+" "+N.rules[r][cc].map(e=>e.t).join(" ")).toLowerCase().includes(LBQ)).map(r=>{const T=AIPT[r]||[r,""];return`<div class="box aipe"><h3>${bi(T[0],T[1])}</h3>${N.rules[r][cc].map(e=>`<div class="ne${e.same?" same":""}">${e.t.split("\n\n").map(p=>`<p>${esc(p)}</p>`).join("")}${e.v.length?`<dl class="rval">${e.v.map(v=>`<dt>${esc(v[0])}</dt><dd>${esc(v[1])}</dd>`).join("")}</dl>`:""}<p class="rsrc">Quelle: ${esc(K0.src)}, ${esc(e.s)}</p></div>`).join("")}<button class="lsr" data-k="${esc(r)}">${bi("Show "+r,"Grundregel "+r+" in SERA ansehen")}</button></div>`}).join("")+
 (none.length&&!LBQ?`<p class="rsrc">Keine Abweichung zu SERA bekannt bei: ${none.map(r=>esc(AIPT[r][1])).join(", ")}.</p>`:"")}
-function lib(){const T=LIBTABS.find(x=>x[0]==LTAB)||LIBTABS[0];LTAB=T[0];
-$("lib").innerHTML=`<nav class="seg wrap" id="lbt">${LIBTABS.map(x=>`<button data-l="${esc(x[0])}" class="${x==T?"on":""}">${esc(x[0])}</button>`).join("")}</nav><h2 class="lht">${bi(T[2],T[3])}</h2><input id="lq" type="search" placeholder="In der Bibliothek suchen" value="${esc(LBQ)}" autocomplete="off"><div id="lbody"><p class="n">Lädt …</p></div>`;
+function lib(){const T=LIBTABS.find(x=>x.id==LTAB)||LIBTABS[0];LTAB=T.id;
+$("lib").innerHTML=`<nav class="seg wrap" id="lbt">${LIBTABS.map(x=>`<button data-l="${esc(x.id)}" class="${x==T?"on":""}">${esc(x.id)}</button>`).join("")}</nav><h2 class="lht">${bi(T.en,T.de)}</h2>${T.note?`<p class="box lnote">${esc(T.note)}</p>`:""}<input id="lq" type="search" placeholder="In der Bibliothek suchen" value="${esc(LBQ)}" autocomplete="off"><div id="lbody"><p class="n">Lädt …</p></div>`;
 $("lq").oninput=v=>{LBQ=v.target.value.trim().toLowerCase();libBody()};libBody()}
-function libBody(){const T=LIBTABS.find(x=>x[0]==LTAB);if(typeof T[1]=="string"){$("lbody").innerHTML=libAip(T[1]);return}
-const draw=J=>{const h=libRules(T,J);$("lbody").innerHTML=h||`<p class="n">Nichts gefunden.</p>`};draw(RJ);if(!RJ)loadR().then(draw).catch(()=>{})}
-$("lib").onclick=v=>{const b=v.target.closest("button");if(!b)return;if(b.dataset.l){LTAB=b.dataset.l;P("ltab",LTAB);lib();return}
-if(b.dataset.r){const r=b.dataset.r,c=ALLC.find(x=>isRule(x)&&x[1].split("|")[0]==r)||["",r+"|"];details([c[0],r+"|"+(b.dataset.t||(RJ?libTitle(r,RJ):"")||r)],1)}};
+function libBody(){const T=LIBTABS.find(x=>x.id==LTAB);if(T.kind=="aip"){$("lbody").innerHTML=libAip(T.cc);return}
+loadR().then(J=>{if(LTAB==T.id)$("lbody").innerHTML=libRules(T,J)||`<p class="n">Nichts gefunden.</p>`}).catch(()=>{$("lbody").innerHTML=`<p class="n">Die Regeltexte konnten nicht geladen werden. Öffne die App einmal mit Internet, danach geht es auch offline.</p>`})}
+/* Text mit Absätzen (Leerzeile) und Listen (Zeilen mit "- " oder "1. ") */
+function libTxt(t){return t.split("\n\n").map(p=>{let h="",L=null;for(const l of p.split("\n")){const m=l.match(/^(- |\d+\. )(.*)/),g=m?(m[1]=="- "?"ul":"ol"):null;if(g!=L){if(L)h+=`</${L}>`;if(g)h+=`<${g}>`;L=g}h+=m?`<li>${esc(m[2])}</li>`:`<p>${esc(l)}</p>`}return h+(L?`</${L}>`:"")}).join("")}
+/* Ein Abschnitt: deutsche Erklärung mit Werten, darunter der Originaltext zum Aufklappen */
+function libSec(k,J,main){const R=J.rules,r=R[k],X=libDE(k),ch=J.changed[k];
+return`<div class="box lsec${main?" main":""}" data-k="${esc(k)}"><h3><small>${esc(k)}</small>${esc(r.t)}</h3>${ch?`<p class="rchg">${bi("Changed on "+ch+": the explanation may be outdated, compare with the original","Am "+ch+" geändert: Erklärung kann veraltet sein, mit dem Original vergleichen")}</p>`:""}
+${X?`<div class="rexp">${libTxt(X[0])}${X[1].length?`<dl class="rval">${X[1].map(v=>`<dt>${esc(v[0])}</dt><dd>${esc(v[1])}</dd>`).join("")}</dl>`:""}</div>`:`<p class="n">Die deutsche Erklärung zu diesem Abschnitt folgt. Bis dahin steht unten der Originaltext.</p>`}
+<details class="orig"><summary>${bi("Show original text","Originaltext anzeigen (Englisch)")}</summary>${rBody(r.x,null)}<p class="rsrc">${esc(r.s)}${r.d?" · applicable from "+esc(r.d):""}</p></details></div>`}
+function libOpen(k){const P=$("rd");P.hidden=false;document.body.classList.add("noscroll");$("rdh").innerHTML=`<small>${esc(k)}</small>`;$("rdb").innerHTML=`<p class="n">Lädt …</p>`;$("rdx").focus();$("rd").scrollTop=0;
+loadR().then(J=>{const R=J.rules;if(!R[k]){$("rdb").innerHTML=`<p class="n">Abschnitt ${esc(k)} nicht gefunden.</p>`;return}
+const kids=Object.keys(R).filter(x=>R[x].p==k&&x!=k),st=rSet(J,k);$("rdh").innerHTML=`<small>${esc(k)}</small>${esc(R[k].t)}`;
+$("rdb").innerHTML=libSec(k,J,1)+rNat(k)+(kids.length?`<h3 class="lkh">${bi("AMC & GM","Nachweisverfahren (AMC) und Erläuterungen (GM)")}</h3>`+kids.map(x=>libSec(x,J,0)).join(""):"")+
+`<p class="rsrc">Quelle: ${esc(st.source)}, ${esc(st.rev)} · wird jede Woche automatisch geprüft<br><a href="${esc(st.url)}" target="_blank" rel="noopener">easa.europa.eu</a></p>`}).catch(()=>{$("rdb").innerHTML=`<p class="n">Der Originaltext konnte nicht geladen werden. Öffne die App einmal mit Internet, danach geht es auch offline.</p>`})}
+$("lib").onclick=v=>{const b=v.target.closest("button");if(!b)return;if(b.dataset.l){LTAB=b.dataset.l;LBQ="";P("ltab",LTAB);lib();return}if(b.dataset.k)libOpen(b.dataset.k)};
