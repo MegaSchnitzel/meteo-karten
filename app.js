@@ -156,7 +156,7 @@ BR:["mist","feuchter Dunst"],FG:["fog","Nebel"],FU:["smoke","Rauch"],VA:["volcan
 const WXRE=/^(RE)?(\+|-|VC)?(MI|BC|PR|DR|BL|SH|TS|FZ)?((?:DZ|RA|SN|SG|PL|GR|GS|UP|IC|BR|FG|FU|VA|DU|SA|HZ|PY|PO|SQ|FC|SS|DS)+)?$/;
 function wxDecode(tok){const m=tok.match(WXRE);if(!m||(!m[3]&&!m[4]))return null;const[,re,int,ds,phs]=m;
 const ps=(phs||"").match(/../g)||[],pe=ps.map(p=>PH[p][0]).join(" and "),pd=ps.map(p=>PH[p][1]).join(" und ");
-let en=(ds?DESC[ds][0]+" ":"")+pe,de=(ds?DESC[ds][1]+" ":"")+pd;if(ds=="TS"&&!ps.length){en="thunderstorm";de="Gewitter"}
+let en=(ds?DESC[ds][0]+" ":"")+pe,de=(ds?DESC[ds][1]+" ":"")+pd;if(ds=="TS"&&!ps.length){en="thunderstorm";de="Gewitter"}if(ds=="SH"&&!ps.length){en="showers";de="Schauer"}
 const SP={BCFG:["Patches of fog","Nebelschwaden"],MIFG:["Shallow fog","Flacher Nebel (Bodennebel)"],PRFG:["Partial fog","Teilweise Nebel"]};if(SP[(ds||"")+(phs||"")]){[en,de]=SP[ds+phs]}
 const precip=ps.some(p=>["DZ","RA","SN","SG","PL","GR","GS","UP","IC"].includes(p));
 if(int=="-"){en="light "+en;de+=", leicht"}else if(int=="+"){en=(tok.includes("FC")?"well-developed ":"heavy ")+en;de+=tok.includes("FC")?", ausgeprägt":", stark"}
@@ -195,19 +195,21 @@ if(m=t.match(/^(\d{3})V(\d{3})$/)){add(t,`Direction varying between ${m[1]}° an
 if(t=="CAVOK"){G.push(CAVOK);continue}
 if(part!="temp"&&(m=t.match(/^(\d{4})(N|NE|E|SE|S|SW|W|NW|NDV)?$/))){const v=+m[1],dr=m[2]&&m[2]!="NDV"?[` towards ${m[2]}`,` Richtung ${m[2]}`]:["",""];
 add(t,v==9999?"Visibility 10 km or more":`${m[2]&&m[2]!="NDV"?"Minimum visibility":"Visibility"} ${v.toLocaleString("en-US")} m${dr[0]}`,v==9999?"Sicht 10 km oder mehr":`${m[2]&&m[2]!="NDV"?"Mindestsicht":"Sicht"} ${v} m${dr[1]}`);continue}
+if(part!="temp"&&time&&/^\d{3}$/.test(t)){add(t,`Visibility ${+t} m (leading zero missing in the report, actually ${pad(t,4)})`,`Sicht ${+t} m (führende Null fehlt in der Meldung, richtig wäre ${pad(t,4)})`);continue}
 if(/^\d$/.test(t)&&toks[i+1]&&/^\d\/\dSM$/.test(toks[i+1])){const s=+t+SMv(toks[i+1].replace("SM",""));add(t+" "+toks[i+1],`Visibility ${s} statute miles (about ${Math.round(s*1.609*10)/10} km)`,`Sicht ${String(s).replace(".",",")} Landmeilen (etwa ${String(Math.round(s*1.609*10)/10).replace(".",",")} km)`);i++;continue}
 if(m=t.match(/^([PM])?(\d+(?:\/\d+)?)SM$/)){const s=SMv(m[2]),pre=m[1]=="P"?["more than ","mehr als "]:m[1]=="M"?["less than ","weniger als "]:["",""];
 add(t,`Visibility ${pre[0]}${s} statute miles (about ${Math.round(s*1.609*10)/10} km)`,`Sicht ${pre[1]}${String(s).replace(".",",")} Landmeilen (etwa ${String(Math.round(s*1.609*10)/10).replace(".",",")} km)`);continue}
 if(m=t.match(/^R(\d{2}[LCR]?)\/([PM])?(\d{4})(?:V([PM])?(\d{4}))?(FT)?\/?([UDN])?$/)){const u=m[6]?"ft":"m",pm=x=>x=="P"?["more than ","über "]:x=="M"?["less than ","unter "]:["",""],
 tr={U:["increasing","zunehmend"],D:["decreasing","abnehmend"],N:["no change","unverändert"]}[m[7]]||["",""],a=pm(m[2]),vr=m[5]?[` varying to ${pm(m[4])[0]}${+m[5]} ${u}`,` schwankend bis ${pm(m[4])[1]}${+m[5]} ${u}`]:["",""];
 add(t,`Runway visual range runway ${m[1]}: ${a[0]}${+m[3]} ${u}${vr[0]}${tr[0]?", "+tr[0]:""}`,`Pistensichtweite Piste ${m[1]}: ${a[1]}${+m[3]} ${u}${vr[1]}${tr[1]?", "+tr[1]:""}`);continue}
-if(m=t.match(/^R(\d{2}[LCR]?)\/(\d{6}|CLRD\d{2}|SNOCLO)$/)||t=="R/SNOCLO"||t=="SNOCLO"){add(t,"Runway condition group (state of the runway surface)","Pistenzustandsgruppe (Zustand der Pistenoberfläche)");continue}
+if(m=t.match(/^R(\d{2}[LCR]?)\/(\d{6}|CLRD(?:\d{2}|\/\/)|SNOCLO)$/)||t=="R/SNOCLO"||t=="SNOCLO"){add(t,"Runway condition group (state of the runway surface)","Pistenzustandsgruppe (Zustand der Pistenoberfläche)");continue}
 if(m=t.match(/^(FEW|SCT|BKN|OVC)(\d{3}|\/\/\/)(CB|TCU|\/\/\/)?$/)){const h=m[2]=="///"?null:+m[2],te=m[3]=="CB"?[" cumulonimbus"," Cumulonimbus"]:m[3]=="TCU"?[" towering cumulus"," Towering Cumulus"]:["",""];
 add(t,`${AMT[m[1]][0]}${te[0]}, base ${h==null?"unknown":ft(h)[0]+" above the aerodrome"}`,`${AMT[m[1]][1]}${te[1]}, Untergrenze ${h==null?"unbekannt":ft(h)[1]+" über Platz"}`);continue}
 if(m=t.match(/^VV(\d{3}|\/\/\/)$/)){add(t,m[1]=="///"?"Sky obscured, vertical visibility not available":`Sky obscured, vertical visibility ${ft(+m[1])[0]}`,m[1]=="///"?"Himmel nicht erkennbar, Vertikalsicht nicht verfügbar":`Himmel nicht erkennbar, Vertikalsicht ${ft(+m[1])[1]}`);continue}
 if(t=="NSC"){G.push(NSC);continue}if(t=="NCD"){add(t,"No cloud detected (automatic station)","Keine Wolken erkannt (automatische Station)");continue}
 if(t=="SKC"||t=="CLR"){add(t,"Sky clear","Wolkenlos");continue}
-if(/^\/\/\/\/\/\/(CB|TCU)?$/.test(t)||/^\/\/\/\/?$/.test(t)){add(t,"Value not available (automatic station)","Wert nicht verfügbar (automatische Station)");continue}
+if(m=t.match(/^(?:\/\/\/){1,2}(CB|TCU)$/)){const c=m[1]=="CB"?["Cumulonimbus","Cumulonimbus"]:["Towering cumulus","Towering Cumulus"];add(t,`${c[0]} detected, amount and base not available (automatic station)`,`${c[1]} erkannt, Menge und Untergrenze nicht verfügbar (automatische Station)`);continue}
+if(/^\/{2,6}$/.test(t)){add(t,"Value not available (automatic station)","Wert nicht verfügbar (automatische Station)");continue}
 if(m=t.match(/^(M?\d{2})\/(M?\d{2})?$/)){const T=x=>x[0]=="M"?-(+x.slice(1)):+x;
 add(t,`Temperature ${deg(T(m[1]))}${m[2]?", dew point "+deg(T(m[2])):", dew point not available"}`,`Temperatur ${deg(T(m[1]))}${m[2]?", Taupunkt "+deg(T(m[2])):", Taupunkt nicht verfügbar"}`);continue}
 if(m=t.match(/^Q(\d{4})$/)){add(t,`QNH ${+m[1]} hPa`,`QNH ${+m[1]} hPa`);continue}
