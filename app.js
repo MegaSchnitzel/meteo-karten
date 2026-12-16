@@ -108,7 +108,10 @@ function rSet(J,k){const S=J.sets||{"air-ops":{rev:J.rev,source:J.source,url:J.u
 function details(c){const ref=c[1].split("|")[0],P=$("rd");P.hidden=false;document.body.classList.add("noscroll");
 $("rdh").innerHTML=`<small>${esc(ref)}</small>${esc(c[1].split("|")[1])}`;
 const top=`<div class="box rsum">${txt(c)}</div>`+rExp(ref)+rNat(ref);
-$("rdb").innerHTML=top+`<p class="n" id="rdl">Lädt den Originaltext …</p>`;$("rdx").focus();$("rd").scrollTop=0;
+$("rdx").focus();$("rd").scrollTop=0;
+const Z=((window.EXPLAIN||{})[ref]||[])[2];if(Z){const S=(window.EXPLAIN_SRC||{})[Z.s]||{};
+$("rdb").innerHTML=top+`<details class="orig"><summary>${bi("Show original text","Originaltext anzeigen (Englisch, wörtlich zitiert)")}</summary>${Z.q.map(q=>`<blockquote class="rq">${esc(q)}</blockquote>`).join("")}</details><p class="rsrc">Quelle: ${esc(S.name||Z.s)}, Seite ${esc(Z.p)} · ${esc(S.note||"")}<br><a href="${esc(S.url||"")}" target="_blank" rel="noopener">${esc(S.host||"")}</a></p>`;return}
+$("rdb").innerHTML=top+`<p class="n" id="rdl">Lädt den Originaltext …</p>`;
 loadR().then(J=>{const R=J.rules,k=rKeys(ref,R),ks=[...k.main,...k.rel],ch=ks.map(x=>J.changed[x]).filter(Boolean).sort().pop(),st=rSet(J,ks[0]||ref);
 let h="";
 if(ch)h+=`<div class="box rchg">${bi("Rule changed on "+ch+": the explanation above may be outdated, check it against the original text","Regel am "+ch+" geändert: Die Erklärung oben kann veraltet sein, mit dem Originaltext vergleichen")}</div>`;
