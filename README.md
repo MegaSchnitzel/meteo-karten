@@ -15,7 +15,7 @@ Als App auf iPhone/iPad: Link in Safari öffnen → Teilen → „Zum Home-Bilds
 | `data/airports.json` | Flughäfen, für die Wetterdaten geholt werden |
 | `data/wx.json` | Echte METAR/TAF, wird automatisch erzeugt |
 | `tools/fetch_wx.py` | Holt die Wetterdaten vom Aviation Weather Center (NOAA) |
-| `.github/workflows/pages.yml` | Baut die Seite bei jeder Änderung und alle 30 Minuten neu |
+| `.github/workflows/pages.yml` | Baut die Seite bei jeder Änderung und alle 15 Minuten mit frischen Wetterdaten neu |
 | `sw.js`, `manifest.json`, `icon-*.png` | Offline-Betrieb und App-Icon |
 | `img/` | Bilder der Symbolkarten (von `cards.js` verlinkt, in `sw.js` vorgeladen) |
 

@@ -76,9 +76,9 @@ $("l").innerHTML=A.length?A.map(c=>`<div>${face(c)}${txt(c)}${lv(c)>0?'<span cla
 $("f").oninput=list;
 /* ===== Training ===== */
 $("sub").onclick=v=>{const b=v.target.closest("button");if(!b)return;tmode=b.dataset.t;train()};
-function train(){seg($("sub"),"t",tmode);MNOTE="";MSRC="";if(WXD)return realWx();M=null;noWx()}
+function train(){seg($("sub"),"t",tmode);MNOTE="";MSRC="";M=null;if(!WXLOAD&&Date.now()-WXT>300000){WXLOAD=1;noWx();return loadWx()}if(WXD)return realWx();noWx()}
 /* Bausteine für METAR und TAF */
-const AP_DE=[["EDDF", "Frankfurt", ["25R", "25C", "07L"]], ["EDDM", "München", ["26R", "26L", "08L"]], ["EDDB", "Berlin Brandenburg", ["25R", "25L", "07L"]], ["EDDH", "Hamburg", ["23", "05", "33"]], ["EDDL", "Düsseldorf", ["23R", "23L", "05R"]], ["EDDK", "Köln/Bonn", ["14L", "32R", "24"]], ["EDDS", "Stuttgart", ["25", "07"]], ["EDDN", "Nürnberg", ["28", "10"]], ["EDDP", "Leipzig/Halle", ["26R", "26L", "08L"]], ["EDDV", "Hannover", ["27R", "27L", "09L"]], ["EDDW", "Bremen", ["27", "09"]], ["EDDC", "Dresden", ["22", "04"]], ["EDDE", "Erfurt-Weimar", ["28", "10"]], ["EDDG", "Münster/Osnabrück", ["25", "07"]], ["EDLW", "Dortmund", ["24", "06"]], ["EDDR", "Saarbrücken", ["27", "09"]], ["EDNY", "Friedrichshafen", ["24", "06"]], ["EDFH", "Frankfurt-Hahn", ["21", "03"]]],AP_FR=[["LFPG", "Paris-Charles de Gaulle", ["26L", "27R", "09L"]], ["LFPO", "Paris-Orly", ["24", "06"]], ["LFPB", "Paris-Le Bourget", ["27", "07"]], ["LFOB", "Beauvais", ["30", "12"]], ["LFMN", "Nice", ["04L", "22R"]], ["LFLL", "Lyon", ["35R", "17L"]], ["LFML", "Marseille", ["31R", "13L"]], ["LFBO", "Toulouse", ["32L", "14R"]], ["LFSB", "Basel-Mulhouse", ["15", "33"]], ["LFBD", "Bordeaux", ["23", "05"]], ["LFRS", "Nantes", ["21", "03"]], ["LFMT", "Montpellier", ["30R", "12L"]], ["LFQQ", "Lille", ["26", "08"]], ["LFST", "Strasbourg", ["23", "05"]], ["LFRB", "Brest", ["25", "07"]], ["LFRN", "Rennes", ["28", "10"]], ["LFBZ", "Biarritz", ["27", "09"]], ["LFBP", "Pau", ["31", "13"]], ["LFMP", "Perpignan", ["33", "15"]], ["LFLC", "Clermont-Ferrand", ["26", "08"]], ["LFKJ", "Ajaccio", ["02", "20"]], ["LFKB", "Bastia", ["34", "16"]]],AP=[...AP_FR,...AP_DE];let APT=S("apt","");const apt=()=>AP.find(a=>a[0]==APT)||pick(AP_FR);
+const AP_DE=[["EDDF", "Frankfurt", ["25R", "25C", "07L"]], ["EDDM", "München", ["26R", "26L", "08L"]], ["EDDB", "Berlin Brandenburg", ["25R", "25L", "07L"]], ["EDDH", "Hamburg", ["23", "05", "33"]], ["EDDL", "Düsseldorf", ["23R", "23L", "05R"]], ["EDDK", "Köln/Bonn", ["14L", "32R", "24"]], ["EDDS", "Stuttgart", ["25", "07"]], ["EDDN", "Nürnberg", ["28", "10"]], ["EDDP", "Leipzig/Halle", ["26R", "26L", "08L"]], ["EDDV", "Hannover", ["27R", "27L", "09L"]], ["EDDW", "Bremen", ["27", "09"]], ["EDDC", "Dresden", ["22", "04"]], ["EDDE", "Erfurt-Weimar", ["28", "10"]], ["EDDG", "Münster/Osnabrück", ["25", "07"]], ["EDLW", "Dortmund", ["24", "06"]], ["EDDR", "Saarbrücken", ["27", "09"]], ["EDNY", "Friedrichshafen", ["24", "06"]], ["EDFH", "Frankfurt-Hahn", ["21", "03"]]],AP_FR=[["LFPG", "Paris-Charles de Gaulle", ["26L", "27R", "09L"]], ["LFPO", "Paris-Orly", ["24", "06"]], ["LFPB", "Paris-Le Bourget", ["27", "07"]], ["LFOB", "Beauvais", ["30", "12"]], ["LFMN", "Nice", ["04L", "22R"]], ["LFLL", "Lyon", ["35R", "17L"]], ["LFML", "Marseille", ["31R", "13L"]], ["LFBO", "Toulouse", ["32L", "14R"]], ["LFSB", "Basel-Mulhouse", ["15", "33"]], ["LFBD", "Bordeaux", ["23", "05"]], ["LFRS", "Nantes", ["21", "03"]], ["LFMT", "Montpellier", ["30R", "12L"]], ["LFQQ", "Lille", ["26", "08"]], ["LFST", "Strasbourg", ["23", "05"]], ["LFRB", "Brest", ["25", "07"]], ["LFRN", "Rennes", ["28", "10"]], ["LFBZ", "Biarritz", ["27", "09"]], ["LFBP", "Pau", ["31", "13"]], ["LFMP", "Perpignan", ["33", "15"]], ["LFLC", "Clermont-Ferrand", ["26", "08"]], ["LFKJ", "Ajaccio", ["02", "20"]], ["LFKB", "Bastia", ["34", "16"]]],AP=[...AP_FR,...AP_DE];
 const g=(code,en,de)=>({g:code,en,de}),ft=h=>[(h*100).toLocaleString("en-US")+" ft",h*100+" ft"],temp=n=>n<0?"M"+pad(-n,2):pad(n,2),deg=n=>(n<0?"−":"")+Math.abs(n)+" °C";
 const WX={"-RA":["Light rain","Leichter Regen"],"RA":["Moderate rain","Mäßiger Regen"],"+RA":["Heavy rain","Starker Regen"],"-DZ":["Light drizzle","Leichter Sprühregen"],
 "-SHRA":["Light rain showers","Leichte Regenschauer"],"SHRA":["Moderate rain showers","Mäßige Regenschauer"],"+SHRA":["Heavy rain showers","Starke Regenschauer"],
@@ -165,51 +165,36 @@ if(t=="NSW"){add(t,...WX.NSW);continue}
 const w=wxDecode(t);if(w){add(t,...w);continue}
 add(t,"Group not decoded automatically, check it yourself","Gruppe nicht automatisch entschlüsselt, selbst prüfen")}
 return{title:kind,G}}
-/* Steuerung: Flughafen, eigene Meldung */
-let MNOTE="",MSRC="",PASTE=0;try{localStorage.removeItem("dt")}catch(e){}const KIND=()=>tmode=="taf"?"TAF":"METAR";
-const aptSel=()=>`<select id="apt" aria-label="Flughafen" style="width:100%;margin-top:10px"><option value="">Zufälliger Flughafen</option><optgroup label="Deutschland">${AP_DE.map(a=>`<option value="${a[0]}" ${a[0]==APT?"selected":""}>${a[1]} (${a[0]})</option>`).join("")}</optgroup><optgroup label="Frankreich">${AP_FR.map(a=>`<option value="${a[0]}" ${a[0]==APT?"selected":""}>${a[1]} (${a[0]})</option>`).join("")}</optgroup></select>`;
-const pasteBox=()=>{const k=KIND(),url=`https://aviationweather.gov/data/${k.toLowerCase()}/${APT?"?ids="+APT:""}`;
-return`<details class="box" id="pbx" ${PASTE?"open":""}><summary>Eigene ${k} einfügen</summary><p class="hint" style="margin:10px 0">Kostenlos holen, kopieren und hier einfügen:</p><a class="lnk" href="${url}" target="_blank" rel="noopener">aviationweather.gov${APT?" · "+APT:""}</a>
-<textarea id="pm" placeholder="${k=="TAF"?"TAF ":""}${APT||"EDDF"} 161100Z ${k=="TAF"?"1612/1718 24010KT 9999 BKN030 TEMPO 1614/1618 SHRA":"24009KT 9999 -RA BKN012 07/05 Q1009 NOSIG"}" style="font-size:16px;margin-top:10px"></textarea><p class="hint" id="pe" style="margin:6px 0 0"></p><button class="wide" id="pg">Entschlüsseln</button></details>`};
-const ctl=()=>aptSel()+pasteBox();
+/* Steuerung: nur echte Meldungen, keine Einstellungen */
+let MNOTE="",MSRC="";try{["dt","apt"].forEach(k=>localStorage.removeItem(k))}catch(e){}const KIND=()=>tmode=="taf"?"TAF":"METAR";
 function obsDate(raw){const m=raw.match(/\b(\d{2})(\d{2})(\d{2})Z\b/);if(!m)return null;const n=new Date();
 let o=new Date(Date.UTC(n.getUTCFullYear(),n.getUTCMonth(),+m[1],+m[2],+m[3]));if(o-n>86400000)o=new Date(Date.UTC(n.getUTCFullYear(),n.getUTCMonth()-1,+m[1],+m[2],+m[3]));return o}
 const ago=o=>{const a=Math.round((Date.now()-o)/60000);return a<0||a>4320?"":` · vor ${a<120?a+" min":Math.round(a/60)+" h"}`};
-/* Echte Wetterdaten aus data/wx.json (von GitHub automatisch alle 30 min aktualisiert) */
-let WXD=null,WXLOAD=1;
-async function loadWx(){try{if(!/^https?:/.test(location.protocol)||(window.claude&&window.claude.use))return;
+/* Echte Wetterdaten aus data/wx.json (von GitHub alle 15 min bei aviationweather.gov geholt), in der App nach 5 min neu geladen */
+let WXD=null,WXLOAD=1,WXT=0;
+async function loadWx(){WXT=Date.now();try{if(!/^https?:/.test(location.protocol)||(window.claude&&window.claude.use))return;
 const r=await fetch("data/wx.json",{cache:"no-store"});if(!r.ok)return;const j=await r.json();if(j&&j.metar&&Object.keys(j.metar).length)WXD=j}catch(e){}
 finally{WXLOAD=0;if(mode=="train"&&!M)train()}}
-function noWx(msg){$("tr").innerHTML=`<div class="tgrid"><div class="tctl">${ctl()}</div><div class="twork"><div class="ask">${msg||(WXLOAD?"Echte Wetterdaten werden geladen …":"Gerade keine echten Wetterdaten verfügbar. Prüfe die Internetverbindung oder füge eine echte Meldung von aviationweather.gov ein.")}</div>${WXD?`<button class="wide" id="nx">Zufälliger Flughafen</button>`:""}</div></div>`;
-if($("nx"))$("nx").onclick=()=>{APT="";P("apt","");train()};bindAll()}
-function realWx(){const k=KIND(),L=k=="METAR"?WXD.metar:(WXD.taf||{}),has=i=>k=="METAR"?!!(L[i]||[]).length:!!L[i];let ic=APT;
-if(!ic){const all=AP.map(a=>a[0]).filter(has),wet=k=="METAR"?all.filter(i=>/\s(-|\+|VC)?(TS|SH|RA|SN|DZ|FG|BR|FZ)/.test(L[i][0])):[];ic=pick(wet.length&&Math.random()<.7?wet:all)}
-const raw=ic&&(k=="METAR"?(L[ic]||[])[0]:L[ic]);if(!raw){M=null;return noWx(`Für diesen Flughafen gibt es gerade keine echte ${k}.`)}
+function noWx(msg){$("tr").innerHTML=`<div class="twork"><div class="ask">${msg||(WXLOAD?"Echte Wetterdaten werden geladen …":"Gerade keine echten Wetterdaten verfügbar. Bitte Internetverbindung prüfen.")}</div><button class="wide" id="nx">Erneut versuchen</button></div>`;
+$("nx").onclick=()=>{WXLOAD=1;M=null;noWx();loadWx()}}
+function realWx(){const k=KIND(),L=k=="METAR"?WXD.metar:(WXD.taf||{}),has=i=>k=="METAR"?!!(L[i]||[]).length:!!L[i];let ic;
+{const all=AP.map(a=>a[0]).filter(has),wet=k=="METAR"?all.filter(i=>/\s(-|\+|VC)?(TS|SH|RA|SN|DZ|FG|BR|FZ)/.test(L[i][0])):[];ic=pick(wet.length&&Math.random()<.7?wet:all)}
+const raw=ic&&(k=="METAR"?(L[ic]||[])[0]:L[ic]);if(!raw){M=null;return noWx(`Gerade gibt es keine echte ${k}.`)}
 const nm=(AP.find(a=>a[0]==ic)||[0,ic])[1];MNOTE=`Echte ${k} · ${esc(nm)} (${ic})${ago(obsDate(raw))}`;MSRC=ic;coded(parseMetar(raw,nm,k))}
 const srcLine=()=>{if(!MSRC||!WXD)return"";const u=new Date(WXD.updated),age=Math.round((Date.now()-u)/60000),t=isNaN(u)?"":u.toLocaleString("de-DE",{day:"numeric",month:"numeric",hour:"2-digit",minute:"2-digit"})+" Uhr";
-return`<p class="hint" style="margin:6px 0 0">Originaltext von aviationweather.gov (NOAA), abgerufen ${t} · <a href="https://aviationweather.gov/data/${KIND().toLowerCase()}/?ids=${MSRC}" target="_blank" rel="noopener" style="color:var(--cy)">selbst prüfen</a></p>${age>90?`<p class="hint" style="margin:6px 0 0;color:var(--rd)">Achtung: Diese Daten sind ${age<180?age+" min":Math.round(age/60)+" h"} alt. Normal sind höchstens 30 min.</p>`:""}`};
-function pasted(){const k=KIND(),raw=$("pm").value.trim().replace(/\s*=$/,"").replace(/\s+/g," "),
-tm=raw.match(/^(?:(METAR|SPECI|TAF)\s+)?(?:(AMD|COR)\s+)?([A-Z][A-Z0-9]{3}) (\d{2})(\d{2})(\d{2})Z/);
-if(!tm){$("pe").textContent=`Das sieht nicht nach einer ${k} aus. Sie beginnt mit dem Flugplatzkürzel und der Zeit, z. B. ${APT||"EDDF"} 161100Z.`;return}
-const isTaf=tm[1]=="TAF"||/^\S+(\s+(AMD|COR))?\s+\S+\s+\d{6}Z\s+\d{4}\/\d{4}/.test(raw.replace(/^TAF\s+/,"TAF "))||/Z \d{4}\/\d{4}/.test(raw);
-if(isTaf!=(k=="TAF")){$("pe").textContent=isTaf?"Das ist eine TAF. Wechsle oben zu TAF und füge sie dort ein.":"Das ist eine METAR. Wechsle oben zu METAR und füge sie dort ein.";return}
-const now=new Date();let o=new Date(Date.UTC(now.getUTCFullYear(),now.getUTCMonth(),+tm[4],+tm[5],+tm[6]));if(o-now>86400000)o=new Date(Date.UTC(now.getUTCFullYear(),now.getUTCMonth()-1,+tm[4],+tm[5],+tm[6]));
-const age=Math.round((now-o)/60000),nm=(AP.find(x=>x[0]==tm[3])||[0,tm[3]])[1];
-MSRC="";MNOTE=`Eingefügte ${k} · ${esc(nm)}${age>=0&&age<2880?` · vor ${age<120?age+" min":Math.round(age/60)+" h"}`:""}`;PASTE=0;coded(parseMetar(raw,nm,k))}
-function bindAll(){if($("apt"))$("apt").onchange=v=>{APT=v.target.value;P("apt",APT);train()};
-if($("pbx")){$("pbx").ontoggle=()=>{PASTE=$("pbx").open?1:0};$("pg").onclick=pasted}}
+return`<p class="hint" style="margin:6px 0 0">Originaltext von aviationweather.gov (NOAA), abgerufen ${t} · <a href="https://aviationweather.gov/data/${KIND().toLowerCase()}/?ids=${MSRC}" target="_blank" rel="noopener" style="color:var(--cy)">selbst prüfen</a></p>${age>60?`<p class="hint" style="margin:6px 0 0;color:var(--rd)">Achtung: Diese Daten sind ${age<180?age+" min":Math.round(age/60)+" h"} alt. Normal sind 15 bis 30 min.</p>`:""}`};
 /* Entschlüsseln Schritt für Schritt */
 let M=null,mi=0,mres={};
 function coded(msg){M=msg;mi=0;mres={};drawCoded()}
 function drawCoded(){const G=M.G,items=G.map((x,i)=>x.br?`<span class="br"></span>`:`<button data-i="${i}" class="${i==mi?"cur":""} ${i in mres?"k"+mres[i]:""}">${esc(x.g)}</button>`).join("");
 const real=G.filter(x=>!x.br),doneN=Object.keys(mres).length,okN=Object.values(mres).filter(Boolean).length,x=G[mi];
-$("tr").innerHTML=`<div class="tgrid"><div class="tctl">${ctl()}</div><div class="twork">${MNOTE?`<p class="n"><span style="color:var(--gr)">${MNOTE}</span></p>`:""}<p class="n"><span>${M.title} entschlüsseln</span><span>${doneN}/${real.length} · gewusst ${okN}</span></p><div class="msg" id="mg">${items}=</div>
+$("tr").innerHTML=`<div class="twork">${MNOTE?`<p class="n"><span style="color:var(--gr)">${MNOTE}</span></p>`:""}<p class="n"><span>${M.title} entschlüsseln</span><span>${doneN}/${real.length} · gewusst ${okN}</span></p><div class="msg" id="mg">${items}=</div>
 ${doneN==real.length?`<div class="ask">${bi(`Done: ${okN} of ${real.length} groups known`,`Fertig: ${okN} von ${real.length} Gruppen gewusst`)}</div>`:
 `<div class="ask"><div class="hint">Was bedeutet diese Gruppe?</div><code>${esc(x.g)}</code><div class="ans" id="an" hidden>${esc(x.en)}<small>${esc(x.de)}</small></div></div>
 <button class="wide" id="rv">Auflösen</button><div class="two" id="rt" hidden><button class="no" id="r0">Nicht gewusst</button><button class="ok" id="r1">Gewusst</button></div>`}
-<div class="row" style="margin-top:10px"><button id="all">Alles auflösen</button><button id="nx">${MSRC?(APT?"Aktualisieren":"Anderer Flughafen"):"Echte Meldung"}</button></div>${srcLine()}<div id="tb"></div></div></div>`;
+<div class="row" style="margin-top:10px"><button id="all">Alles auflösen</button><button id="nx">Nächste Meldung</button></div>${srcLine()}<div id="tb"></div></div>`;
 $("mg").onclick=v=>{const b=v.target.closest("button");if(b){mi=+b.dataset.i;drawCoded()}};
-$("nx").onclick=()=>{if(MSRC&&APT){WXLOAD=1;M=null;loadWx()}else train()};bindAll();$("all").onclick=()=>{$("tb").innerHTML=`<table>${G.filter(x=>!x.br).map(x=>`<tr><td>${esc(x.g)}</td><td>${esc(x.en)}<small>${esc(x.de)}</small></td></tr>`).join("")}</table>`};
+$("nx").onclick=train;$("all").onclick=()=>{$("tb").innerHTML=`<table>${G.filter(x=>!x.br).map(x=>`<tr><td>${esc(x.g)}</td><td>${esc(x.en)}<small>${esc(x.de)}</small></td></tr>`).join("")}</table>`};
 if($("rv")){$("rv").onclick=()=>{$("an").hidden=0;$("rv").hidden=1;$("rt").hidden=0};$("r0").onclick=()=>rate(0);$("r1").onclick=()=>rate(1)}}
 function rate(ok){mres[mi]=ok?1:0;buzz(ok?15:[30,40,30]);tick();const G=M.G;let n=-1;
 for(let k=1;k<=G.length;k++){const j=(mi+k)%G.length;if(!G[j].br&&!(j in mres)){n=j;break}}if(n>=0)mi=n;drawCoded()}
