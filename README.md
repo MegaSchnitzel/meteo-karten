@@ -17,3 +17,9 @@ Als App auf iPhone/iPad: Link in Safari öffnen → Teilen → „Zum Home-Bilds
 | `tools/fetch_wx.py` | Holt die Wetterdaten vom Aviation Weather Center (NOAA) |
 | `.github/workflows/pages.yml` | Baut die Seite bei jeder Änderung und alle 30 Minuten neu |
 | `sw.js`, `manifest.json`, `icon-*.png` | Offline-Betrieb und App-Icon |
+
+## Test für den Decoder
+
+`node --test` prüft `parseMetar` und `wxDecode` aus `app.js` an allen Meldungen in `data/wx.json` (ohne Abhängigkeiten, Node 18+).
+Ist `data/wx.json` leer (wie im Repo), nimmt der Test die Beispielmeldungen aus `test/fixtures/sample-wx.json`.
+Mit echten Daten: erst `python3 tools/fetch_wx.py`, dann `node --test`. `STRICT=1` lässt den Test auch bei nicht entschlüsselten Gruppen fehlschlagen.
