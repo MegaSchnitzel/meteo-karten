@@ -2,6 +2,8 @@
 const C=window.CARDS,$=i=>document.getElementById(i);
 const S=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}},P=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 let K=S("k",{}),W=S("w",{}),B=S("best",{}),LOG=S("log",{}),GOAL=S("goal",20),THEME=S("theme","auto");
+/* Lernplan: zuletzt bewertet (rv), Tagesziel je Thema (pg), heute gelernt je Thema (lt), Prüfungen (ex) */
+let RV=S("rv",{}),PG=S("pg",{}),LT=S("lt",{}),EX=S("ex",[]);
 if(!S("mig1",0)){const M={"TEMSI WetterRegen · Pluie": "TEMSI WettersymboleRegen · Pluie", "TEMSI WetterSprühregen · Bruine": "TEMSI WettersymboleSprühregen · Bruine", "TEMSI WetterGefrierender Regen · Pluie se congelant": "TEMSI WettersymboleGefrierender Regen · Pluie se congelant", "TEMSI WetterSchnee · Neige": "TEMSI WettersymboleSchnee · Neige", "TEMSI WetterSchauer · Averses": "TEMSI WettersymboleSchauer · Averses", "TEMSI WetterHagel · Grêle": "TEMSI WettersymboleHagel · Grêle", "TEMSI WetterGefrierender Nebel · Brouillard givrant": "TEMSI WettersymboleGefrierender Nebel · Brouillard givrant", "TEMSI WetterMäßige Vereisung · Givrage modéré": "TEMSI WettersymboleMäßige Vereisung · Givrage modéré", "TEMSI WetterStarke Vereisung · Givrage fort": "TEMSI WettersymboleStarke Vereisung · Givrage fort", "TEMSI WetterFeuchter Dunst · Brume": "TEMSI WettersymboleFeuchter Dunst · Brume", "TEMSI WetterAusgedehnter Nebel · Brouillard étendu": "TEMSI WettersymboleAusgedehnter Nebel · Brouillard étendu", "TEMSI WetterAusgedehnter Rauch · Fumée de grande étendue": "TEMSI WettersymboleAusgedehnter Rauch · Fumée de grande étendue", "TEMSI WetterStarker Sandschleier · Forte brume de sable": "TEMSI WettersymboleStarker Sandschleier · Forte brume de sable", "TEMSI WetterRadioaktive Verschmutzung · Pollution radioactive": "TEMSI WettersymboleRadioaktive Verschmutzung · Pollution radioactive", "TEMSI WetterVulkanausbruch · Éruption volcanique": "TEMSI WettersymboleVulkanausbruch · Éruption volcanique", "TEMSI WetterSand-/Staubsturm · Tempête de sable ou de poussière": "TEMSI WettersymboleSand-/Staubsturm · Tempête de sable ou de poussière", "TEMSI WetterAusgedehnter trockener Dunst · Brume sèche": "TEMSI WettersymboleAusgedehnter trockener Dunst · Brume sèche", "TEMSI WetterMäßige Turbulenz · Turbulence modérée": "TEMSI WettersymboleMäßige Turbulenz · Turbulence modérée", "TEMSI WetterStarke Turbulenz · Turbulence forte": "TEMSI WettersymboleStarke Turbulenz · Turbulence forte", "TEMSI WetterLinie starker Böen · Ligne de grains forts": "TEMSI WettersymboleLinie starker Böen · Ligne de grains forts", "TEMSI WetterGewitter · Orages": "TEMSI WettersymboleGewitter · Orages", "TEMSI WetterLeewellen · Ondes orographiques": "TEMSI WettersymboleLeewellen · Ondes orographiques", "TEMSI WetterTropischer Wirbelsturm · Cyclone tropical": "TEMSI WettersymboleTropischer Wirbelsturm · Cyclone tropical", "TEMSI WetterStarkes Schneefegen · Chasse-neige élevé": "TEMSI WettersymboleStarkes Schneefegen · Chasse-neige élevé", "TEMSI WetterBerge in Wolken · Obscurcissement des montagnes": "TEMSI WettersymboleBerge in Wolken · Obscurcissement des montagnes", "TEMSI WetterDoppelte 0 °C-Grenze: die zwei tiefsten Gefrierpunkte (SFC = am Boden), in Hektofuß": "TEMSI 0 °C-GrenzeDoppelte 0 °C-Grenze: die zwei tiefsten Gefrierpunkte (SFC = am Boden), in Hektofuß", "TEMSI Wetter-10 °C bei 11 000 ft, 0 °C bei 3 500 ft (über MSL)": "TEMSI 0 °C-Grenze-10 °C bei 11 000 ft, 0 °C bei 3 500 ft (über MSL)", "TEMSI Wetter-10 °C-Grenze über 15 000 ft (nur in der Kartusche)": "TEMSI 0 °C-Grenze-10 °C-Grenze über 15 000 ft (nur in der Kartusche)", "TEMSI Wetter0 °C und -10 °C beide über 15 000 ft": "TEMSI 0 °C-Grenze0 °C und -10 °C beide über 15 000 ft", "TEMSI AbkürzungenC (vor Buchstabe)": "TEMSI AbkürzungenC", "TEMSI AbkürzungenW (vor Buchstabe)": "TEMSI AbkürzungenW", "WINTEM5 kt": "WINTEMWindfieder: 5 kt", "WINTEM10 kt": "WINTEMWindfieder: 10 kt", "WINTEM15 kt": "WINTEMWindfieder: 15 kt", "WINTEM50 kt": "WINTEMWindfieder: 50 kt", "AllgemeinEUROC": "WINTEMEUROC", "Radar<0,4 mm/h": "Radar-NiederschlagRadarniederschlag: unter 0,4 mm/h", "Radar<2 mm/h": "Radar-NiederschlagRadarniederschlag: unter 2 mm/h", "Radar<11 mm/h": "Radar-NiederschlagRadarniederschlag: unter 11 mm/h", "Radar<20 mm/h": "Radar-NiederschlagRadarniederschlag: unter 20 mm/h", "Radar<65 mm/h": "Radar-NiederschlagRadarniederschlag: unter 65 mm/h", "Radar<115 mm/h": "Radar-NiederschlagRadarniederschlag: unter 115 mm/h", "Radar>365 (so im Guide, vermutlich Druckfehler für >115) mm/h": "Radar-NiederschlagRadarniederschlag: über 115 mm/h (im Guide steht >365, vermutlich Druckfehler)", "Radarnicht verfügbar": "Radar-NiederschlagRadarniederschlag: keine Daten verfügbar", "METAR / SPECIMETAR": "METARMETAR", "METAR / SPECISPECI": "METARSPECI", "METAR / SPECIAUTO": "METARAUTO", "METAR / SPECICOR": "METARCOR", "METAR / SPECIKT": "METARKT", "METAR / SPECIG": "METARG", "METAR / SPECIVRB": "METARVRB", "METAR / SPECI00000KT": "METAR00000KT", "METAR / SPECI350V150": "METAR350V150", "METAR / SPECI/////": "METAR/////", "METAR / SPECI9999": "METAR9999", "METAR / SPECIR": "METARR", "METAR / SPECIL / C / R": "METARL / C / R", "METAR / SPECID": "METARD", "METAR / SPECIU": "METARU", "METAR / SPECIN": "METARN", "METAR / SPECIM0050": "METARM0050", "METAR / SPECIP2400": "METARP2400", "METAR / SPECIM01": "METARM01", "METAR / SPECIQ0995": "METARQ0995", "METAR / SPECIA2992": "METARA2992", "METAR / SPECICAVOK": "METARCAVOK", "METAR / SPECINSC": "METARNSC", "METAR / SPECINCD": "METARNCD", "METAR / SPECIVV///": "METARVV///", "METAR / SPECI///CB": "METAR///CB", "METAR / SPECIRE": "METARRE", "METAR / SPECIWS": "METARWS", "METAR / SPECIWS ALL RWY": "METARWS ALL RWY", "METAR / SPECIW19/S4": "METARW19/S4", "METAR / SPECINOSIG": "METARNOSIG", "METAR / SPECITEND": "METARTEND", "METAR / SPECIBECMG": "METARBECMG", "METAR / SPECITEMPO": "METARTEMPO", "METAR / SPECIFM": "METARFM", "METAR / SPECITL": "METARTL", "METAR / SPECIAT": "METARAT", "Wetter-Codes-": "Wettercodes-", "Wetter-Codes+": "Wettercodes+", "Wetter-CodesVC": "WettercodesVC", "Wetter-CodesMI": "WettercodesMI", "Wetter-CodesBC": "WettercodesBC", "Wetter-CodesPR": "WettercodesPR", "Wetter-CodesDR": "WettercodesDR", "Wetter-CodesBL": "WettercodesBL", "Wetter-CodesSH": "WettercodesSH", "Wetter-CodesTS": "WettercodesTS", "Wetter-CodesFZ": "WettercodesFZ", "Wetter-CodesDZ": "WettercodesDZ", "Wetter-CodesRA": "WettercodesRA", "Wetter-CodesSN": "WettercodesSN", "Wetter-CodesSG": "WettercodesSG", "Wetter-CodesPL": "WettercodesPL", "Wetter-CodesGR": "WettercodesGR", "Wetter-CodesGS": "WettercodesGS", "Wetter-CodesUP": "WettercodesUP", "Wetter-CodesBR": "WettercodesBR", "Wetter-CodesFG": "WettercodesFG", "Wetter-CodesFU": "WettercodesFU", "Wetter-CodesVA": "WettercodesVA", "Wetter-CodesDU": "WettercodesDU", "Wetter-CodesSA": "WettercodesSA", "Wetter-CodesHZ": "WettercodesHZ", "Wetter-CodesPO": "WettercodesPO", "Wetter-CodesSQ": "WettercodesSQ", "Wetter-CodesFC": "WettercodesFC", "Wetter-CodesSS": "WettercodesSS", "Wetter-CodesDS": "WettercodesDS", "Wetter-CodesNSW": "WettercodesNSW", "TAF": "TAF=", "SIGMETSIGMET": "SIGMET & AIRMETSIGMET", "SIGMETAIRMET": "SIGMET & AIRMETAIRMET", "SIGMETWS (Typ)": "SIGMET & AIRMETWS", "SIGMETWC": "SIGMET & AIRMETWC", "SIGMETWV": "SIGMET & AIRMETWV", "SIGMETKennung T": "SIGMET & AIRMETT", "SIGMETKennung U": "SIGMET & AIRMETU", "SIGMETKennung I": "SIGMET & AIRMETI", "SIGMETKennung F": "SIGMET & AIRMETF", "SIGMETKennung M": "SIGMET & AIRMETM", "SIGMETKennung D": "SIGMET & AIRMETD", "SIGMETKennung S": "SIGMET & AIRMETS", "SIGMETKennung R": "SIGMET & AIRMETR", "SIGMETKennung C": "SIGMET & AIRMETC", "SIGMETKennung A": "SIGMET & AIRMETA", "SIGMETOBSC": "SIGMET & AIRMETOBSC", "SIGMETSQL": "SIGMET & AIRMETSQL", "SIGMETTSGR": "SIGMET & AIRMETTSGR", "SIGMETSEV": "SIGMET & AIRMETSEV", "SIGMETTURB": "SIGMET & AIRMETTURB", "SIGMETICE": "SIGMET & AIRMETICE", "SIGMETMTW": "SIGMET & AIRMETMTW", "SIGMETHVY": "SIGMET & AIRMETHVY", "SIGMETRDOACT CLD": "SIGMET & AIRMETRDOACT CLD", "SIGMETTC": "SIGMET & AIRMETTC", "SIGMETFCST": "SIGMET & AIRMETFCST", "SIGMETOBS": "SIGMET & AIRMETOBS", "SIGMETABV": "SIGMET & AIRMETABV", "SIGMETWI": "SIGMET & AIRMETWI", "SIGMETAPRX": "SIGMET & AIRMETAPRX", "SIGMETTOP": "SIGMET & AIRMETTOP", "SIGMETMOV": "SIGMET & AIRMETMOV", "SIGMETSTNR": "SIGMET & AIRMETSTNR", "SIGMETWKN": "SIGMET & AIRMETWKN", "SIGMETINTSF": "SIGMET & AIRMETINTSF", "SIGMETNC": "SIGMET & AIRMETNC", "SIGMETLFBB": "SIGMET & AIRMETLFBB", "SIGMETLFEE": "SIGMET & AIRMETLFEE", "SIGMETLFFF": "SIGMET & AIRMETLFFF", "SIGMETLFMM": "SIGMET & AIRMETLFMM", "SIGMETLFRR": "SIGMET & AIRMETLFRR", "SIGMETLFPW": "SIGMET & AIRMETLFPW", "SIGMETVA CLD": "SIGMET & AIRMETVA CLD", "SIGMETENTIRE FIR": "SIGMET & AIRMETENTIRE FIR", "SIGMETBTW": "SIGMET & AIRMETBTW", "FrontenkarteKaltfront in Auflösung (Frontolyse, Kreuze), wenig aktiv": "FrontenkarteWenig aktive Kaltfront in Auflösung (Frontolyse, Kreuze)", "FrontenkarteWarmfront in Auflösung (Frontolyse, Kreuze), wenig aktiv": "FrontenkarteWenig aktive Warmfront in Auflösung (Frontolyse, Kreuze)", "FrontenkarteQuasistationäre Front in Auflösung (Frontolyse, Kreuze), wenig aktiv": "FrontenkarteWenig aktive quasistationäre Front in Auflösung (Frontolyse, Kreuze)", "FrontenkarteHöhenkaltfront (offene Dreiecke), bei Météo-France unter wenig aktiv": "FrontenkarteHöhenkaltfront (offene Dreiecke)", "Radar-NiederschlagRadarniederschlag: Unter 0,4 mm/h": "Radar-NiederschlagRadarniederschlag: unter 0,4 mm/h", "Radar-NiederschlagRadarniederschlag: Unter 2 mm/h": "Radar-NiederschlagRadarniederschlag: unter 2 mm/h", "Radar-NiederschlagRadarniederschlag: Unter 11 mm/h": "Radar-NiederschlagRadarniederschlag: unter 11 mm/h", "Radar-NiederschlagRadarniederschlag: Unter 20 mm/h": "Radar-NiederschlagRadarniederschlag: unter 20 mm/h", "Radar-NiederschlagRadarniederschlag: Unter 65 mm/h": "Radar-NiederschlagRadarniederschlag: unter 65 mm/h", "Radar-NiederschlagRadarniederschlag: Unter 115 mm/h": "Radar-NiederschlagRadarniederschlag: unter 115 mm/h", "Radar-NiederschlagRadarniederschlag: Über 115 mm/h (im Guide steht >365, vermutlich Druckfehler)": "Radar-NiederschlagRadarniederschlag: über 115 mm/h (im Guide steht >365, vermutlich Druckfehler)", "Radar-NiederschlagRadarniederschlag: Keine Daten verfügbar": "Radar-NiederschlagRadarniederschlag: keine Daten verfügbar"},DM={"TEMSI Wetter":"TEMSI Wettersymbole","Radar":"Radar-Niederschlag","METAR / SPECI":"METAR","Wetter-Codes":"Wettercodes","SIGMET":"SIGMET & AIRMET"};
 const mv=o=>{const n={};for(const k in o)n[M[k]||k]=o[k];return n};K=mv(K);W=mv(W);
 const nb={};for(const k in B){const[d,...rest]=k.split(" rev");nb[(DM[d]||d)+(rest.length?" rev":"")]=B[k]}B=nb;
@@ -18,7 +20,7 @@ btn.dataset.arm=btn.textContent;btn.textContent=msg;btn.classList.add("arm");btn
 /* Karten-Grundlagen */
 const TOPS=window.TOPICS||[["Weather","Wetter",[...new Set(C.map(c=>c[0]))]]],id=c=>c[0]+(isImg(c)?c[2]:c[1]),lv=c=>K[id(c)]||0,isImg=c=>c[1].startsWith("img/"),
 face=c=>isImg(c)?`<img src="${c[1]}" alt="Symbol">`:c[1].includes("|")?`<b class="rule"><small>${esc(c[1].split("|")[0])}</small>${esc(c[1].split("|")[1])}</b>`:`<b>${esc(c[1])}</b>`,txt=c=>bi(c[3],c[2].split(" · ")[0]),
-inD=n=>n=="Alle"?C.filter(inT):n=="Schwierig"?C.filter(c=>inT(c)&&W[id(c)]):C.filter(c=>c[0]==n),mine=()=>inD(deck);
+inD=n=>n=="Heute"?(p=>[...p.due,...p.todayNew])(plan(TP()[0])):n=="Alle"?C.filter(inT):n=="Schwierig"?C.filter(c=>inT(c)&&W[id(c)]):C.filter(c=>c[0]==n),mine=()=>inD(deck);
 /* Themen (Weather, Part-NCO, Part-CAT): jedes Thema hat eigene Kategorien */
 const TP=()=>TOPS.find(t=>t[0]==TOPIC)||TOPS[0],inT=c=>TP()[2].includes(c[0]),bk=n=>(n=="Alle"||n=="Schwierig")&&TP()!=TOPS[0]?TP()[0]+" "+n:n;
 let DECKS=TP()[2];
@@ -34,7 +36,15 @@ const nb={};for(const k in B){const[d,...r]=k.split(" rev"),t=(CM[d]||d)+(r.leng
 P("k",K);P("w",W);P("best",B);P("mig2",1)}
 /* Tagesziel und Serie */
 const day=(o=0)=>{const d=new Date();d.setDate(d.getDate()-o);return d.toLocaleDateString("sv")};
-function tick(){LOG[day()]=(LOG[day()]||0)+1;P("log",LOG);hud()}
+function tick(tp){const d=day();LOG[d]=(LOG[d]||0)+1;P("log",LOG);if(tp){(LT[d]=LT[d]||{})[tp]=(LT[d][tp]||0)+1;for(const x in LT)if(x<day(60))delete LT[x];P("lt",LT)}hud()}
+/* Umzug 3: bisher gelernte Karten bekommen heute als letztes Lerndatum, damit der Lernplan nicht alles auf einmal fällig macht */
+if(!S("mig3",0)){const t=day();for(const k in K)if(K[k]>0&&!RV[k])RV[k]=t;P("rv",RV);P("mig3",1)}
+/* Lernplan: Wiederholung nach Lernstand (Tage je Stufe), neue Karten bis zum Tagesziel des Themas */
+const IV=[0,1,3,7,14,30,60],dAgo=d=>Math.round((new Date(day())-new Date(d))/864e5),
+topOf=c=>(TOPS.find(t=>t[2].includes(c[0]))||TOPS[0])[0],inTop=n=>{const t=TOPS.find(x=>x[0]==n)||TOPS[0];return C.filter(c=>t[2].includes(c[0]))},
+isDue=c=>{const k=id(c),l=lv(c);if(!l)return!!W[k];const r=RV[k];return!r||dAgo(r)>=IV[Math.min(l,6)]},isNew=c=>!lv(c)&&!W[id(c)],
+goalOf=n=>PG[n]==null?10:PG[n],doneOf=n=>(LT[day()]||{})[n]||0,
+plan=n=>{const A=inTop(n),due=A.filter(isDue).sort((a,b)=>lv(a)-lv(b)),nw=A.filter(isNew);return{due,nw,todayNew:nw.slice(0,Math.max(0,goalOf(n)-doneOf(n)-due.length))}};
 function streak(){let o=(LOG[day()]||0)>=GOAL?0:1,s=0;while((LOG[day(o)]||0)>=GOAL){s++;o++}return s}
 function wrong(c){K[id(c)]=0;W[id(c)]=1;P("k",K);P("w",W)}
 function hud(){const t=LOG[day()]||0,g=C.filter(c=>lv(c)>0).length;
@@ -42,7 +52,7 @@ $("hT").firstChild.textContent=`${Math.min(t,999)}/${GOAL}`;$("hT").style.setPro
 $("hS").firstChild.textContent=streak();$("hG").firstChild.textContent=Math.round(100*g/C.length)+" %";
 const A=mine();$("bar").style.width=(A.length?100*A.filter(c=>lv(c)>0).length/A.length:0)+"%";chips()}
 function chips(){$("tp").innerHTML=TOPS.map(t=>`<button data-tp="${esc(t[0])}" class="${t==TP()?"on":""}">${esc(t[0])}</button>`).join("");const hard=inD("Schwierig").length;if(deck=="Schwierig"&&!hard)deck="Alle";
-$("d").innerHTML=["Alle","Schwierig",...DECKS].map(n=>{const A=inD(n);if(n=="Schwierig")return hard?`<button data-d="${n}" class="hard ${n==deck?"on":""}">Schwierig<i>${hard}</i></button>`:"";
+$("d").innerHTML=["Heute","Alle","Schwierig",...DECKS].map(n=>{const A=inD(n);if(n=="Heute")return`<button data-d="Heute" class="today ${n==deck?"on":""}">Heute fällig<i>${A.length}</i></button>`;if(n=="Schwierig")return hard?`<button data-d="${n}" class="hard ${n==deck?"on":""}">Schwierig<i>${hard}</i></button>`:"";
 return`<button data-d="${n}" class="${n==deck?"on":""}">${n}<i>${A.filter(c=>lv(c)>0).length}/${A.length}</i></button>`}).join("")}
 /* Navigation */
 $("tp").onclick=v=>{const b=v.target.closest("button");if(!b)return;TOPIC=b.dataset.tp;P("topic",TOPIC);DECKS=TP()[2];deck="Alle";go()};
@@ -50,16 +60,16 @@ $("d").onclick=v=>{const b=v.target.closest("button");if(!b||b.disabled)return;d
 const seg=(el,attr,val)=>[...el.children].forEach(b=>b.classList.toggle("on",b.dataset[attr]==String(val)));
 $("m").onclick=v=>{const b=v.target.closest("button");if(!b)return;mode=b.dataset.m;go()};
 $("gear").onclick=()=>{mode=mode=="set"?"learn":"set";go()};$("back").onclick=()=>{mode="learn";go()};
-function go(){seg($("m"),"m",mode);["learn","train","prep","list","stat","set"].forEach(s=>$(s).hidden=s!=mode);
+function go(){seg($("m"),"m",mode);["learn","exam","train","prep","list","stat","set"].forEach(s=>$(s).hidden=s!=mode);
 $("decks").hidden=!["learn","list"].includes(mode);
-if(mode=="learn")build();if(mode=="list")list();if(mode=="train")train(1);if(mode=="set")settings();if(mode=="stat")stats();if(mode=="prep")prep();hud();scrollTo(0,0)}
+if(mode=="learn")build();if(mode=="list")list();if(mode=="train")train(1);if(mode=="set")settings();if(mode=="stat")stats();if(mode=="prep")prep();if(mode=="exam")exam();hud();scrollTo(0,0)}
 /* ===== Lernen ===== */
-function build(){Q=shuf(mine().filter(c=>lv(c)<3)).sort((a,b)=>lv(a)-lv(b));flip=0;show()}
+function build(){Q=deck=="Heute"?inD("Heute"):shuf(mine().filter(c=>lv(c)<3)).sort((a,b)=>lv(a)-lv(b));flip=0;show()}
 function show(turn){const c=Q[0],e=$("c");$("ln").innerHTML=c?`<span>${esc(c[0])}</span><span>noch ${Q.length} im Stapel</span>`:"";
-e.innerHTML=!c?bi("Stapel geschafft","Wähle eine andere Kategorie oder setze diese zurück"):flip?face(c)+txt(c):(rev?txt(c):face(c))+`<span class="hint">Tippen zum Umdrehen</span>`;
+$("z").hidden=deck=="Heute";e.innerHTML=!c?(deck=="Heute"?bi("Done for today","Für heute ist alles erledigt. Morgen kommen die nächsten Karten."):bi("Stapel geschafft","Wähle eine andere Kategorie oder setze diese zurück")):flip?face(c)+txt(c):(rev?txt(c):face(c))+`<span class="hint">Tippen zum Umdrehen</span>`;
 e.style.transform="";e.style.borderColor="";e.className="card"+(flip?" f":"");$("det").hidden=!(c&&isRule(c));if(turn){void e.offsetWidth;e.classList.add("turn")}}
-function mark(ok){const c=Q.shift();if(!c)return;const k=id(c);if(ok){K[k]=lv(c)+1;if(K[k]>=3)delete W[k]}else{K[k]=0;W[k]=1}
-P("k",K);P("w",W);buzz(ok?15:[30,40,30]);if(!ok)Q.splice(Math.min(4,Q.length),0,c);else if(K[k]<3)Q.push(c);flip=0;show();tick()}
+function mark(ok){const c=Q.shift();if(!c)return;const k=id(c);if(ok){K[k]=lv(c)+1;if(K[k]>=3)delete W[k]}else{K[k]=0;W[k]=1}RV[k]=day();
+P("k",K);P("w",W);P("rv",RV);buzz(ok?15:[30,40,30]);if(!ok)Q.splice(Math.min(4,Q.length),0,c);else if(K[k]<3&&deck!="Heute")Q.push(c);flip=0;show();tick(topOf(c))}
 const cd=$("c");cd.onclick=()=>{if(Q[0]){flip^=1;show(1)}};
 $("no").onclick=()=>mark(0);$("ok").onclick=()=>mark(1);
 $("s").onclick=()=>{shuf(Q);flip=0;show()};$("r").onclick=v=>{rev^=1;flip=0;v.target.classList.toggle("on",!!rev);show()};
@@ -76,11 +86,14 @@ loadR=()=>RJ?Promise.resolve(RJ):RJP||(RJP=fetch("data/rules.json").then(r=>{if(
 
 /* Schlüssel in rules.json zu einer Karten-Regel: Hauptteil + passende AMC/GM bzw. Grundregel */
 function rKeys(ref,R){const m=ref.match(/^(Art\. 2|Annex I) \((\w+)\)$/);if(m)return{main:[m[1]],rel:[],only:"("+m[2]+")"};
+/* Sprechfunk-Phraseologie: nur die Tabellenzeilen des Abschnitts, z. B. "SERA App.1 (1.4.13)" */
+const ph=ref.match(/^(SERA App\.1) \(([\d.]+)\)$/);if(ph)return{main:R[ph[1]]?[ph[1]]:[],rel:[],only:ph[2]};
 const ks=Object.keys(R),base=ref.replace(/^(AMC|GM)\d+ /,""),e=x=>x.replace(/[.()]/g,"\\$&");
 if(ref!=base){const main=ks.filter(k=>k==ref||k.startsWith(ref+"("));return{main,rel:R[base]?[base]:[]}}
 const re=new RegExp("^(AMC|GM)\\d+ "+e(base)+"($|\\()");return{main:R[ref]?[ref]:[],rel:ks.filter(k=>re.test(k))}}
 function rLvl(t,p){if(/^\((i|ii|iii|iv|v|vi|vii|viii|ix|x|xi|xii)\)/.test(t)&&(p>=2||!/^\((i|v|x)\)/.test(t)))return 3;if(/^\([a-z]{1,2}\)/.test(t))return 1;if(/^\(\d+\)/.test(t))return 2;return 0}
-function rBody(x,only){if(only){const i=x.findIndex(t=>typeof t=="string"&&t.startsWith(only+" "));if(i<0)return"";let j=i+1;while(j<x.length&&!(typeof x[j]=="string"&&/^\(\d+[a-z]*\) ['‘’]/.test(x[j])))j++;x=x.slice(i,j)}
+function rBody(x,only){if(only&&/^\d+(\.\d+)+$/.test(only)){const out=[];for(const t of x){if(typeof t=="string")continue;const i=t.findIndex(r=>r[0]==only);if(i<0)continue;let j=i+1;while(j<t.length&&!(t[j][0]||"").trim())j++;out.push([t[0],...t.slice(i,j)])}x=out}
+else if(only){const i=x.findIndex(t=>typeof t=="string"&&t.startsWith(only+" "));if(i<0)return"";let j=i+1;while(j<x.length&&!(typeof x[j]=="string"&&/^\(\d+[a-z]*\) ['‘’]/.test(x[j])))j++;x=x.slice(i,j)}
 let p=0;return x.map(t=>{if(typeof t!="string")return`<div class="rt"><table>${t.map(r=>`<tr>${r.map(d=>`<td>${esc(d)}</td>`).join("")}</tr>`).join("")}</table></div>`;
 const l=rLvl(t,p);if(l)p=l;return`<p class="l${l}">${esc(t)}</p>`}).join("")}
 function rSec(k,R,open,only){const r=R[k];return`<details class="rs"${open?" open":""}><summary><b>${esc(k)}</b> ${esc(r.t)}</summary>${rBody(r.x,only)}<p class="rsrc">${esc(r.s)}${r.d?" · applicable from "+esc(r.d):""}</p></details>`}
@@ -91,7 +104,7 @@ return`<div class="box rexp"><h3>Erklärung</h3>${X[0].split("\n\n").map(p=>`<p>
 function rNat(ref){const N=window.NATIONAL;if(!N||!/^SERA\./.test(ref))return"";const E=N.rules[ref]||{};
 return`<div class="box rnat"><h3>Nationale Abweichungen</h3>${Object.keys(N.countries).map(cc=>{const C=N.countries[cc],L=E[cc];
 return`<div class="nc" data-cc="${cc}"><h4><span class="ncc">${cc}</span>${esc(C.name)}</h4>${L&&L.length?L.map(e=>`<div class="ne${e.same?" same":""}">${e.t.split("\n\n").map(p=>`<p>${esc(p)}</p>`).join("")}${e.v.length?`<dl class="rval">${e.v.map(v=>`<dt>${esc(v[0])}</dt><dd>${esc(v[1])}</dd>`).join("")}</dl>`:""}<p class="rsrc">Quelle: ${esc(C.src)}, ${esc(e.s)} · ${esc(C.stand)}</p></div>`).join(""):`<p class="none">Keine Abweichung bekannt.</p><p class="rsrc">Geprüft: ${esc(C.checked)} · ${esc(C.stand)}</p>`}</div>`}).join("")}<p class="rsrc">${Object.values(N.countries).map(C=>`<a href="${esc(C.url)}" target="_blank" rel="noopener">${esc(C.src)}</a>`).join(" · ")}</p></div>`}
-function rSet(J,k){const S=J.sets||{"air-ops":{rev:J.rev,source:J.source,url:J.url}};return S[/SERA\./.test(k)?"sera":"air-ops"]||S["air-ops"]}
+function rSet(J,k){const S=J.sets||{"air-ops":{rev:J.rev,source:J.source,url:J.url}};return S[/SERA[. ]/.test(k)?"sera":/(^|\s)(FCL|MED)\./.test(k)?"aircrew":"air-ops"]||S["air-ops"]}
 function details(c){const ref=c[1].split("|")[0],P=$("rd");P.hidden=false;document.body.classList.add("noscroll");
 $("rdh").innerHTML=`<small>${esc(ref)}</small>${esc(c[1].split("|")[1])}`;
 const top=`<div class="box rsum">${txt(c)}</div>`+rExp(ref)+rNat(ref);
@@ -495,24 +508,75 @@ $("lqx").innerHTML=`<div class="ask" style="min-height:0">${ex}${q.ty=="cat"?FCH
 <p class="hint" style="margin:6px 0 0"><a href="https://aviationweather.gov/data/metar/?ids=${q.f.ic}" target="_blank" rel="noopener" style="color:var(--cy)">selbst prüfen auf aviationweather.gov</a></p>`;$("lqn").onclick=lqAsk;subBadge()}
 function lqDone(){const best=Math.max(B["Live-METAR"]||0,lqs);B["Live-METAR"]=best;P("best",B);
 $("tr").innerHTML=`<div class="card res"><b>${lqs} / ${LQ.length}</b>${bi(lqs==LQ.length?"Perfect, you read real METAR like a pro":lqs>=7?"Good, almost exam ready":"Keep practising",(lqs==LQ.length?"Perfekt":lqs>=7?"Gut, fast prüfungsreif":"Noch etwas üben")+` · Bestwert: ${best} / 10`)}</div><button class="wide" id="lqn">Neues Live-Quiz</button>`;$("lqn").onclick=liveQuiz}
+/* ===== Prüfung: gemischte Fragen aus allen Karten mit Zeitlimit (1 min pro Frage), bestanden ab 75 % (FCL.025) ===== */
+let XM=null,XT=null,XSC=S("xs","Alle"),XN=S("xn",20);
+const XPASS=75,mmss=s=>`${Math.floor(s/60)}:${pad(Math.max(0,s)%60,2)}`;
+function xOpts(c){const seen=new Set([c[3]]),o=[],add=A=>{for(const d of shuf(A.slice())){if(o.length>=3)break;if(!seen.has(d[3])&&isImg(d)==isImg(c)){seen.add(d[3]);o.push(d)}}};
+add(C.filter(d=>d[0]==c[0]));add(inTop(topOf(c)));add(C);return shuf([c,...o])}
+function exam(){if(XM&&!XM.done)return xAsk();if(XM&&XM.done)return xRes();xStart()}
+function xStart(){XM=null;const sc=["Alle",...TOPS.map(t=>t[0])];if(!sc.includes(XSC))XSC="Alle";
+$("exam").innerHTML=`<h2>Exam mode <small>Prüfungsmodus</small></h2>
+<div class="box"><p>Gemischte Fragen wie in der Theorieprüfung: ohne Hilfe, mit Zeitlimit, die Auflösung kommt am Ende. Bestanden ab ${XPASS} % (Part-FCL, FCL.025).</p><p class="hint" style="margin:6px 0 0">Zeit: 1 Minute pro Frage. Das ist ein Übungswert: Fragenzahl und Zeit der echten Prüfung legt deine Behörde fest.</p></div>
+<h2>Topics <small>Themen</small></h2><nav class="seg wrap" id="xs">${sc.map(n=>`<button data-x="${esc(n)}" class="${n==XSC?"on":""}">${n=="Alle"?"All topics":esc(n)}</button>`).join("")}</nav>
+<h2>Length <small>Umfang</small></h2><nav class="seg" id="xn">${[10,20,40].map(n=>`<button data-n="${n}" class="${n==XN?"on":""}">${n} Fragen<small style="display:block;font-size:12px">${n} min</small></button>`).join("")}</nav>
+<button class="wide ok" id="xgo">${bi("Start exam","Prüfung starten")}</button>
+${EX.length?`<h2>Last exams <small>Letzte Prüfungen</small></h2><div class="box xl">${EX.slice(0,8).map(e=>`<div><span>${esc(e.d.slice(8,10)+"."+e.d.slice(5,7)+".")} · ${esc(e.s=="Alle"?"All topics":e.s)}</span><b class="${100*e.ok/e.n>=XPASS?"ps":"fl"}">${Math.round(100*e.ok/e.n)} %</b><small>${e.ok}/${e.n} · ${mmss(e.t)}</small></div>`).join("")}</div>`:""}`;
+$("xs").onclick=v=>{const b=v.target.closest("button");if(!b)return;XSC=b.dataset.x;P("xs",XSC);xStart()};
+$("xn").onclick=v=>{const b=v.target.closest("button");if(!b)return;XN=+b.dataset.n;P("xn",XN);xStart()};
+$("xgo").onclick=xGo}
+function xGo(){const pool=shuf((XSC=="Alle"?C:inTop(XSC)).slice()).slice(0,XN);
+XM={q:pool.map(c=>({c,o:xOpts(c),p:-1})),i:0,s:XSC,t0:Date.now(),end:Date.now()+pool.length*60000,done:0};clearInterval(XT);XT=setInterval(xTick,1000);xAsk()}
+function xLeft(){return Math.round((XM.end-Date.now())/1000)}
+function xTick(){if(!XM||XM.done)return clearInterval(XT);const l=xLeft();if(l<=0)return xDone(1);const e=$("xtm");if(e){e.firstChild.textContent=mmss(l);e.classList.toggle("low",l<60)}}
+function xAsk(){const q=XM.q[XM.i],n=XM.q.length,l=xLeft(),a=XM.q.filter(x=>x.p>=0).length;
+$("exam").innerHTML=`<p class="n xh"><span>Frage ${XM.i+1}/${n} · beantwortet ${a}</span><span id="xtm" class="${l<60?"low":""}">${mmss(l)}<small> Restzeit</small></span></p><div class="xtape"><div class="xbar" style="width:${100*a/n}%"></div></div>
+<div class="ask xq">${face(q.c)}<small class="xc">${esc(q.c[0])}</small></div>
+<div class="opts xo" id="xo">${q.o.map((o,i)=>`<button class="o${q.p==i?" on":""}" data-i="${i}"><kbd>${i+1}</kbd>${txt(o)}</button>`).join("")}</div>
+<div class="two"><button id="xb" ${XM.i?"":"disabled"}>← Zurück</button><button id="xf">${XM.i<n-1?"Weiter →":"Abgeben"}</button></div>
+<button class="wide no" id="xx">Prüfung abbrechen</button>`;
+$("xo").onclick=v=>{const b=v.target.closest(".o");if(b)xPick(+b.dataset.i)};
+$("xb").onclick=()=>{if(XM.i){XM.i--;xAsk()}};
+$("xf").onclick=v=>{if(XM.i<n-1){XM.i++;xAsk()}else{const open=n-a;if(open)sure(v.currentTarget,`${open} offen – trotzdem abgeben? Nochmal tippen`,()=>xDone());else xDone()}};
+$("xx").onclick=v=>sure(v.currentTarget,"Wirklich abbrechen? Nochmal tippen",()=>{clearInterval(XT);XM=null;xStart()});scrollTo(0,0)}
+function xPick(i){const q=XM.q[XM.i];if(!q||!q.o[i])return;const first=q.p<0;q.p=i;if(first)tick(topOf(q.c));buzz(10);
+[...$("xo").children].forEach((b,j)=>b.classList.toggle("on",j==i));clearTimeout(xPick.t);
+xPick.t=setTimeout(()=>{if(!XM||XM.done||mode!="exam")return;if(XM.i<XM.q.length-1){XM.i++;xAsk()}else xAsk()},260)}
+function xDone(timeout){clearInterval(XT);if(!XM||XM.done)return;XM.done=1;XM.to=!!timeout;XM.sec=Math.min(Math.round((Date.now()-XM.t0)/1000),XM.q.length*60);
+const ok=XM.q.filter(q=>q.o[q.p]==q.c).length;XM.ok=ok;XM.q.forEach(q=>{if(q.o[q.p]!=q.c)wrong(q.c)});
+EX.unshift({d:day(),s:XM.s,n:XM.q.length,ok,t:XM.sec});EX=EX.slice(0,30);P("ex",EX);xRes()}
+function xRes(){const n=XM.q.length,pc=Math.round(100*XM.ok/n),pass=pc>=XPASS,bad=XM.q.filter(q=>q.o[q.p]!=q.c),byT={};
+XM.q.forEach(q=>{const t=topOf(q.c);byT[t]=byT[t]||[0,0];byT[t][1]++;if(q.o[q.p]==q.c)byT[t][0]++});
+$("exam").innerHTML=`<div class="card res xr ${pass?"ps":"fl"}"><b>${pc} %</b>${bi(pass?"Passed":"Not passed",(pass?"Bestanden":"Nicht bestanden")+` · ${XM.ok} von ${n} richtig · Zeit ${mmss(XM.sec)}${XM.to?" · Zeit abgelaufen":""}`)}</div>
+<div class="box xl">${Object.entries(byT).map(([t,v])=>`<div><span>${esc(t)}</span><b class="${100*v[0]/v[1]>=XPASS?"ps":"fl"}">${Math.round(100*v[0]/v[1])} %</b><small>${v[0]}/${v[1]}</small></div>`).join("")}</div>
+${bad.length?`<h2>To review <small>Falsch oder offen · stehen jetzt unter „Schwierig“</small></h2>${bad.map(q=>`<div class="box xw"><div class="xwq">${face(q.c)}</div><p class="xa">${q.p<0?"Nicht beantwortet":"Deine Antwort: "+esc(q.o[q.p][3])}</p><div class="xok">${txt(q.c)}</div>${isRule(q.c)?`<button class="dl" data-r="${C.indexOf(q.c)}">Details</button>`:""}</div>`).join("")}`:""}
+<button class="wide ok" id="xnew">Neue Prüfung</button>`;
+scrollTo(0,0);$("xnew").onclick=xStart;$("exam").querySelectorAll(".dl").forEach(b=>b.onclick=()=>details(C[+b.dataset.r]))}
+/* Lernplan heute: je Thema fällige und neue Karten, Tagesziel einstellbar */
+function planBox(){return`<h2>Study plan today <small style="display:inline;font-size:14px">Lernplan heute</small></h2><div class="box plan">${TOPS.map(t=>{const n=t[0],p=plan(n),g=goalOf(n),d=doneOf(n),todo=p.due.length+p.todayNew.length;
+return`<div class="lpr" data-t="${esc(n)}"><div class="lpn"><b>${esc(n)}</b><small>${esc(t[1])} · ${p.due.length} fällig · ${p.todayNew.length} neu</small><div class="lpb"><i class="${g&&d>=g?"hit":""}" style="width:${g?Math.min(100,100*d/g):0}%"></i></div><small>heute ${d} von ${g}</small></div>
+<div class="lpg"><button data-pg="-5" aria-label="Ziel weniger">−</button><span>${g}</span><button data-pg="5" aria-label="Ziel mehr">+</button></div><button class="lpl" data-pl="1"${todo?"":" disabled"}>${todo?`Lernen<small>${todo}</small>`:"✓"}</button></div>`}).join("")}
+<p class="hint" style="margin:8px 0 0">Fällig: Karten, die nach deinem Lernstand wieder dran sind (nach 1, 3, 7, 14, 30 und 60 Tagen) und schwierige Karten. Neu: neue Karten, bis das Tagesziel des Themas erreicht ist. − und + ändern das Ziel.</p></div>`}
+$("stat").addEventListener("click",v=>{const r=v.target.closest(".lpr"),b=v.target.closest("button");if(!r||!b)return;const n=r.dataset.t;
+if(b.dataset.pg){PG[n]=Math.max(0,Math.min(100,goalOf(n)+ +b.dataset.pg));P("pg",PG);stats()}
+if(b.dataset.pl){TOPIC=n;P("topic",TOPIC);DECKS=TP()[2];deck="Heute";mode="learn";go()}});
 /* ===== Statistik ===== */
 function stats(){const t=LOG[day()]||0,rows=["Alle",...DECKS].map(n=>{const A=inD(n),s=A.filter(c=>lv(c)>=3).length,l=A.filter(c=>lv(c)>0&&lv(c)<3).length,h=A.filter(c=>W[id(c)]&&lv(c)==0).length,o=A.length-s-l-h,w=v=>100*v/A.length+"%";
 return`<div class="sr${n=="Alle"?" all":""}"><span class="sl">${esc(n=="Alle"?"Alle · "+TP()[0]:n)}<small>${s+l}/${A.length} gelernt</small></span><div class="sb"><i class="s3" style="width:${w(s)}"></i><i class="s1" style="width:${w(l)}"></i><i class="sh" style="width:${w(h)}"></i></div></div>`}).join("");
 const days=[...Array(14)].map((_,i)=>13-i).map(o=>({o,n:LOG[day(o)]||0})),mx=Math.max(GOAL,...days.map(d=>d.n));
 const pc=k=>{const s=TS[k];return s&&s[1]?`${Math.round(100*s[0]/s[1])} %<small>${s[0]} von ${s[1]}</small>`:`–<small>noch nichts</small>`};
-$("stat").innerHTML=`<h2>Progress by category <small style="display:inline;font-size:14px">Fortschritt pro Kategorie</small></h2>
+$("stat").innerHTML=planBox()+`<h2>Progress by category <small style="display:inline;font-size:14px">Fortschritt pro Kategorie</small></h2>
 <div class="box"><div class="lg"><span><i class="s3"></i>sicher (3× gewusst)</span><span><i class="s1"></i>gelernt</span><span><i class="sh"></i>schwierig</span><span><i></i>offen</span></div>${rows}</div>
 <h2>Last 14 days <small style="display:inline;font-size:14px">Letzte 14 Tage</small></h2>
 <div class="box"><div class="days" style="--g:${102*GOAL/mx}px">${days.map(d=>`<div title="${day(d.o)}: ${d.n}"><i class="${d.n>=GOAL?"hit":""}" style="height:${100*d.n/mx}%"></i><span>${+day(d.o).slice(8)}.</span></div>`).join("")}</div>
 <p class="hint" style="margin:8px 0 0">Heute ${t} von ${GOAL} · Serie ${streak()} Tage · gestrichelte Linie = Tagesziel</p></div>
 <h2>Training <small style="display:inline;font-size:14px">Gruppen gewusst</small></h2>
-<div class="tiles"><div><span>METAR</span><b>${pc("metar")}</b></div><div><span>TAF</span><b>${pc("taf")}</b></div><div><span>Live-Quiz</span><b>${pc("lq")}</b></div><div><span>Fehlerliste</span><b>${Object.keys(ERR).length}<small>Gruppen offen${B["Live-METAR"]!=null?` · Live-Bestwert ${B["Live-METAR"]}/10`:""}</small></b></div></div>`}
+<div class="tiles"><div><span>METAR</span><b>${pc("metar")}</b></div><div><span>TAF</span><b>${pc("taf")}</b></div><div><span>Live-Quiz</span><b>${pc("lq")}</b></div><div><span>Prüfung</span><b>${EX.length?Math.round(100*EX[0].ok/EX[0].n)+" %":"–"}<small>${EX.length?`zuletzt · bester ${Math.max(...EX.map(e=>Math.round(100*e.ok/e.n)))} %`:"noch keine"}</small></b></div><div><span>Fehlerliste</span><b>${Object.keys(ERR).length}<small>Gruppen offen${B["Live-METAR"]!=null?` · Live-Bestwert ${B["Live-METAR"]}/10`:""}</small></b></div></div>`}
 /* ===== Einstellungen ===== */
 function applyTheme(){const r=document.documentElement;if(THEME=="auto")delete r.dataset.theme;else r.dataset.theme=THEME}
 function settings(){seg($("th"),"th",THEME);seg($("gl"),"g",GOAL);loadR().then(J=>{$("rst").textContent=`Offizieller Text: ${Object.values(J.sets||{a:J}).map(x=>x.source+", Stand "+x.rev).join("; ")}. Jede Woche automatisch geprüft, zuletzt neu erstellt am ${J.built}.`+(Object.keys(J.changed).length?` Geänderte Regeln seitdem: ${Object.keys(J.changed).length} (an der Karte markiert).`:"")}).catch(()=>{})}
 $("th").onclick=v=>{const b=v.target.closest("button");if(!b)return;THEME=b.dataset.th;P("theme",THEME);applyTheme();settings()};
 $("gl").onclick=v=>{const b=v.target.closest("button");if(!b)return;GOAL=+b.dataset.g;P("goal",GOAL);settings();hud()};
-const dump=()=>btoa(unescape(encodeURIComponent(JSON.stringify({v:1,k:K,w:W,best:B,log:LOG,goal:GOAL,err:ERR,ts:TS}))));
+const dump=()=>btoa(unescape(encodeURIComponent(JSON.stringify({v:1,k:K,w:W,best:B,log:LOG,goal:GOAL,err:ERR,ts:TS,rv:RV,pg:PG,lt:LT,ex:EX}))));
 $("exC").onclick=async()=>{const c=dump();try{await navigator.clipboard.writeText(c);toast("Code kopiert")}catch(e){$("imT").value=c;$("imT").select();toast("Code unten markiert, bitte kopieren")}};
 let DL=null;const inClaude=!!(window.claude&&window.claude.use);
 if(inClaude)window.claude.use("downloads").then(d=>{DL=d;$("exF").hidden=!d}).catch(()=>{$("exF").hidden=true});
@@ -522,13 +586,15 @@ try{await DL.save({filename:name,data:dump()});toast("Datei gespeichert")}catch(
 try{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([dump()],{type:"text/plain"}));a.download=name;document.body.append(a);a.click();a.remove();toast("Datei gespeichert")}catch(e){toast("Speichern nicht möglich, nutze „Code kopieren“")}};
 function load(code){try{const d=JSON.parse(decodeURIComponent(escape(atob(code.trim()))));if(!d||d.v!=1)throw 0;
 K=d.k||{};W=d.w||{};B=d.best||{};LOG=d.log||{};GOAL=d.goal||20;ERR=d.err||{};TS=d.ts||{};P("err",ERR);P("ts",TS);
+RV=d.rv||{};PG=d.pg||{};LT=d.lt||{};EX=d.ex||[];if(!d.rv){const t=day();for(const k in K)if(K[k]>0)RV[k]=t}P("rv",RV);P("pg",PG);P("lt",LT);P("ex",EX);
 P("k",K);P("w",W);P("best",B);P("log",LOG);P("goal",GOAL);$("imT").value="";toast("Lernstand geladen");settings();hud()}catch(e){toast("Code ungültig, bitte vollständig einfügen")}}
 $("imC").onclick=v=>{if(!$("imT").value.trim())return toast("Bitte zuerst einen Code einfügen");sure(v.currentTarget,"Aktuellen Lernstand ersetzen? Nochmal tippen",()=>load($("imT").value))};$("imF").onclick=()=>$("imFile").click();
 $("imFile").onchange=v=>{const f=v.target.files[0];if(!f)return;f.text().then(s=>{$("imT").value=s.trim();toast("Datei geladen, jetzt „Code laden“ tippen")});v.target.value=""};
-$("wipe").onclick=v=>sure(v.currentTarget,"Wirklich alles löschen? Nochmal tippen",()=>{K={};W={};B={};LOG={};ERR={};TS={};["k","w","best","log","err","ts"].forEach(k=>P(k,{}));toast("Lernstand gelöscht");hud()});
+$("wipe").onclick=v=>sure(v.currentTarget,"Wirklich alles löschen? Nochmal tippen",()=>{K={};W={};B={};LOG={};ERR={};TS={};RV={};PG={};LT={};EX=[];["k","w","best","log","err","ts","rv","pg","lt"].forEach(k=>P(k,{}));P("ex",[]);toast("Lernstand gelöscht");hud()});
 /* Tastatur */
 document.onkeydown=v=>{if(/INPUT|TEXTAREA/.test(v.target.tagName))return;if(!$("rd").hidden){if(v.key=="Escape")closeD();return}
 if(mode=="learn"){if(v.key=="ArrowLeft")mark(0);if(v.key=="ArrowRight"||v.key=="ArrowUp")mark(1);if(v.key==" "){v.preventDefault();cd.click()}}
+if(mode=="exam"&&XM&&!XM.done&&"1234".includes(v.key))xPick(+v.key-1);
 if(mode=="train"&&tmode=="lq"){if("1234".includes(v.key)&&$("lqo"))lqAnswer(+v.key-1);if(v.key=="Enter"&&$("lqn"))$("lqn").click()}
 };
 /* Neue Version erkennen: beim Start merken, beim Zurückkehren in die App vergleichen und dann neu laden */

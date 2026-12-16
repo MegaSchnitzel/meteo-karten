@@ -42,6 +42,15 @@ SETS = {
         "link": "Easy Access Rules for Standardised European Rules of the Air (XML)",
         "source": "EASA Easy Access Rules for Standardised European Rules of the Air (SERA, Regulation (EU) No 923/2012, AMC & GM)",
         "keep": re.compile(r"^((AMC|GM)\d* )?SERA\."),
+        # Sprechfunk-Phraseologie (Tabellen nach Abschnitt 1.1.1, 1.4.13 ...)
+        "extra": {"Appendix 1 to AMC1 SERA.14001": "SERA App.1"},
+    },
+    "aircrew": {
+        "page": BASE + "/en/document-library/easy-access-rules/easy-access-rules-aircrew",
+        "link": "Easy Access Rules for Aircrew (Regulation (EU) No 1178/2011) (XML)",
+        "source": "EASA Easy Access Rules for Aircrew (Regulation (EU) No 1178/2011: Part-FCL, Part-MED, AMC & GM)",
+        # Lizenz allgemein, PPL/LAPL, Klassenberechtigungen, Zusatzberechtigungen, Medical allgemein
+        "keep": re.compile(r"^((AMC|GM)\d* )?(FCL\.(0\d\d|1\d\d|2\d\d|7[0-4]\d|8[0-3]\d)|MED\.A\.)(?!.*;)"),
         "extra": {},
     },
 }
@@ -173,7 +182,7 @@ def main(argv):
         rules.update(part)
         setof.update({k: name for k in part})
         sets[name] = {"rev": rev, "source": cfg["source"], "url": cfg["page"]}
-    if "NCO.OP.125" not in rules or "SERA.5001" not in rules:
+    if any(k not in rules for k in ("NCO.OP.125", "SERA.5001", "SERA App.1", "FCL.740.A", "MED.A.045")):
         raise SystemExit(f"Zu wenige Regeln gelesen ({len(rules)}), Datei nicht überschrieben")
     today = datetime.date.today().isoformat()
     changed = dict(old.get("changed", {}))
