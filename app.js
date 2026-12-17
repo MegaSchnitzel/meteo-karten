@@ -98,7 +98,7 @@ const re=new RegExp("^(AMC|GM)\\d+ "+e(base)+"($|\\()");return{main:R[ref]?[ref]
 function rLvl(t,p){if(/^\((i|ii|iii|iv|v|vi|vii|viii|ix|x|xi|xii)\)/.test(t)&&(p>=2||!/^\((i|v|x)\)/.test(t)))return 3;if(/^\([a-z]{1,2}\)/.test(t))return 1;if(/^\(\d+\)/.test(t))return 2;return 0}
 function rBody(x,only){if(only&&/^\d+(\.\d+)+$/.test(only)){const out=[];for(const t of x){if(typeof t=="string")continue;const i=t.findIndex(r=>r[0]==only);if(i<0)continue;let j=i+1;while(j<t.length&&!(t[j][0]||"").trim())j++;out.push([t[0],...t.slice(i,j)])}x=out}
 else if(only){const i=x.findIndex(t=>typeof t=="string"&&t.startsWith(only+" "));if(i<0)return"";let j=i+1;while(j<x.length&&!(typeof x[j]=="string"&&/^\(\d+[a-z]*\) ['‘’]/.test(x[j])))j++;x=x.slice(i,j)}
-let p=0;return x.map(t=>{if(typeof t!="string")return`<div class="rt"><table>${t.map(r=>`<tr>${r.map(d=>`<td>${escI(d)}</td>`).join("")}</tr>`).join("")}</table></div>`;
+let p=0;return x.map(t=>{if(typeof t!="string"){const cd=window.aipCards&&t.length>=6&&Math.max(...t.map(r=>r.length))>=4?window.aipCards(t,esc,bi):null;if(cd)return cd;return`<div class="rt"><table>${t.map(r=>`<tr>${r.map(d=>`<td>${escI(d)}</td>`).join("")}</tr>`).join("")}</table></div>`}
 const l=rLvl(t,p);if(l)p=l;return`<p class="l${l}">${escI(t)}</p>`}).join("")}
 /* Abbildungen aus dem Originaltext: [[img:datei.png]] -> Bild aus img/rules/ */
 const IMGRX=/\[\[img:((?:fr\/)?[0-9a-f]{12}\.(?:png|jpg))\]\]/g,escI=t=>esc(t).replace(IMGRX,(m,f)=>`<img class="rimg" src="img/rules/${f}" loading="lazy" alt="Abbildung aus dem Originaltext">`);
@@ -622,7 +622,7 @@ const LIBTABS=[{id:"Lufträume",kind:"air",en:"Airspace",de:"Lufträume im Bild:
 {id:"Part-CAT",kind:"rules",en:"Commercial air transport",de:"Gewerblicher Luftverkehr (Part-CAT)",m:k=>/(^|\s)CAT\./.test(k)||k=="Annex I"},
 {id:"AIP DE",kind:"aip",cc:"DE",en:"AIP Germany",de:"AIP Deutschland"},{id:"AIP FR",kind:"rules",aip:1,cc:"FR",en:"AIP France – En-route (ENR)",de:"AIP Frankreich, Teil ENR: Erklärung auf Deutsch, Vergleich mit SERA, Originaltext",m:k=>isFR(k)}],
 AIPT={"SERA.3105":["Minimum heights","Mindesthöhen"],"SERA.3110":["Cruising levels","Reiseflughöhen"],"SERA.4001":["Flight plan","Flugplan"],"SERA.4020":["Closing a flight plan","Flugplan schließen"],"SERA.5001":["VMC minima","Sichtflug-Mindestbedingungen"],"SERA.5005":["Visual flight rules","Sichtflugregeln"],"SERA.5010":["Special VFR","Sonder-VFR in Kontrollzonen"],"SERA.6001":["Airspace classes","Luftraumklassen"],"SERA.13005":["Transponder codes","Transpondercodes"],"SERA.14083":["Radio failure","Funkausfall"]};
-let LTAB=S("ltab","SERA"),LBQ="",ACS={cc:"DE",sel:"G"};if(!LIBTABS.some(x=>x.id==LTAB))LTAB="SERA";
+let LTAB=S("ltab","SERA"),LBQ="",ACS={cc:"FR",sel:"G",blocks:true,blk:null};if(!LIBTABS.some(x=>x.id==LTAB))LTAB="SERA";
 const cutW=(t,n)=>t.length<=n?t:t.slice(0,n).replace(/\s+\S*$/,"")+" …",
 libDE=k=>(window.LIBDE||{})[k]||(window.EXPLAIN||{})[k]||null,
 libTeaser=k=>{const X=libDE(k);if(!X)return"";const p=X[0].split("\n\n")[0],m=p.match(/^.+?[.!?](\s|$)/);return cutW((m?m[0]:p).trim(),150)};
@@ -646,7 +646,7 @@ $("lib").innerHTML=`<nav class="seg wrap" id="lbt">${LIBTABS.map(x=>`<button dat
 if($("lq"))$("lq").oninput=v=>{LBQ=v.target.value.trim().toLowerCase();libBody()};libBody()}
 /* Kurzüberblick der nationalen Abweichungen (national.js) über dem AIP-Text, zugeklappt */
 const libAipDev=T=>`<details class="box aipd"${LBQ?" open":""}><summary>${bi("Differences from SERA at a glance","Abweichungen von SERA auf einen Blick")}</summary>${libAip(T.cc)}</details>`;
-function libAir(){$("lbody").innerHTML=window.airView(ACS,esc,bi);$("lbody").onclick=v=>{const b=v.target.closest("[data-ac],[data-acc]");if(!b)return;if(b.dataset.acc){ACS.cc=b.dataset.acc;if(!window.AIRSPACE.countries[ACS.cc].used.includes(ACS.sel))ACS.sel=window.AIRSPACE.countries[ACS.cc].used[0]}else ACS.sel=b.dataset.ac;libAir()}}
+function libAir(){$("lbody").innerHTML=window.airView(ACS,esc,bi);$("lbody").onclick=v=>{const b=v.target.closest("[data-ac],[data-acc],[data-ab],[data-abt]");if(!b)return;ACS.blk=null;if(b.dataset.acc){ACS.cc=b.dataset.acc;if(!window.AIRSPACE.countries[ACS.cc].used.includes(ACS.sel))ACS.sel=window.AIRSPACE.countries[ACS.cc].used[0]}else if(b.dataset.abt)ACS.blocks=!ACS.blocks;else if(b.dataset.ab)ACS.blk=b.dataset.ab;else ACS.sel=b.dataset.ac;libAir()}}
 function libBody(){const T=LIBTABS.find(x=>x.id==LTAB);if(T.kind=="air"){libAir();return}if(T.kind=="aip"){$("lbody").innerHTML=libAip(T.cc);return}
 (T.aip?loadA():loadR()).then(J=>{if(LTAB==T.id)$("lbody").innerHTML=(T.cc?libAipDev(T):"")+(libRules(T,J)||`<p class="n">Nichts gefunden.</p>`)}).catch(()=>{$("lbody").innerHTML=`<p class="n">Die Regeltexte konnten nicht geladen werden. Öffne die App einmal mit Internet, danach geht es auch offline.</p>`})}
 /* Text mit Absätzen (Leerzeile) und Listen (Zeilen mit "- " oder "1. ") */
@@ -657,8 +657,13 @@ return`<div class="box lsec${main?" main":""}" data-k="${esc(k)}"><h3><small>${e
 ${X?`<div class="rexp">${libTxt(X[0])}${libFig(r.x,X[0])}${X[1].length?`<dl class="rval">${X[1].map(v=>`<dt>${esc(v[0])}</dt><dd>${esc(v[1])}</dd>`).join("")}</dl>`:""}</div>`:`<p class="n">Die deutsche Erklärung zu diesem Abschnitt folgt. Bis dahin steht unten der Originaltext.</p>`}
 ${libOrig(k,r)}</div>`}
 /* Originaltext zum Aufklappen. AIP: mit Suchbegriff nur passende Zeilen (lange Tabellen wie Sperrgebiete) */
+/* Tabelle nach Suchbegriff: Treffer-Zeilen, dazu ihre Überschrift; passt die Überschrift, bleibt die ganze Gruppe */
+function libFilt(t,q){const m=w=>w.join(" ").toLowerCase().includes(q),ttl=w=>w[0]&&w[0].trim()&&w.slice(2).every(c=>!c||!c.trim());
+const out=[t[0]],groups=[];let cur={t:null,r:[]};for(const w of t.slice(1)){if(ttl(w)){groups.push(cur);cur={t:w,r:[]}}else cur.r.push(w)}groups.push(cur);
+for(const G of groups){if(G.t&&m(G.t)){out.push(G.t,...G.r);continue}const keep=[];G.r.forEach((w,i)=>{if(m(w)){if(w.length==2&&i&&!keep.includes(G.r[i-1]))keep.push(G.r[i-1]);keep.push(w)}});if(keep.length){if(G.t)out.push(G.t);out.push(...keep)}}
+return out}
 function libOrig(k,r){let x=r.x,q=isFR(k)&&LBQ&&JSON.stringify(x).toLowerCase().includes(LBQ)?LBQ:"",n="";
-if(q){x=x.map(t=>typeof t=="string"?(t.toLowerCase().includes(q)?t:null):(t=t.filter((w,i)=>!i||w.join(" ").toLowerCase().includes(q))).length>1?t:null).filter(Boolean);n=`<p class="rchg lflt">${bi("Only lines with “"+LBQ+"”","Nur Zeilen mit „"+LBQ+"“. Suche leeren für den ganzen Text.")}</p>`}
+if(q){x=x.map(t=>typeof t=="string"?(t.toLowerCase().includes(q)?t:null):(t=libFilt(t,q)).length>1?t:null).filter(Boolean);n=`<p class="rchg lflt">${bi("Only lines with “"+LBQ+"”","Nur Zeilen mit „"+LBQ+"“. Suche leeren für den ganzen Text.")}</p>`}
 return`<details class="orig"${q?" open":""}><summary>${bi("Show original text",isFR(k)?"Originaltext anzeigen (Englisch, Tabellen zweisprachig)":"Originaltext anzeigen (Englisch)")}</summary>${n}${rBody(x,null)}<p class="rsrc">${esc(r.s)}${r.d?" · applicable from "+esc(r.d):""}</p></details>`}
 /* Bilder des Originals, die die deutsche Erklärung nicht selbst zeigt */
 function libFig(x,de){const f=rImgs(x).filter(i=>!de.includes(i));return f.length?`<div class="rfig"><h4>${bi("Figures","Abbildungen aus dem Original")}</h4>${f.map(escI).join("")}</div>`:""}
