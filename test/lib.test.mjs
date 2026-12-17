@@ -28,6 +28,7 @@ const SETS = {
   "Part-CAT": k => /(^|\s)CAT\./.test(k) || k == "Annex I",
   "AIP-FR-ENR1": k => /^FR ENR 1\./.test(k),
   "AIP-FR-ENR": k => /^FR ENR /.test(k),
+  "AIP-FR-AD": k => /^FR AD /.test(k),
 };
 const COMPLETE = (process.env.LIB_COMPLETE || readFileSync(join(ROOT, "lib", "complete.txt"), "utf8")).split(/\s+/).filter(Boolean);
 
@@ -46,7 +47,7 @@ for (const [k, X] of Object.entries(LIBDE)) {
     assert.ok(Array.isArray(X) && typeof X[0] == "string" && Array.isArray(X[1]), "Format [Text, [[Wert, wofür]]]");
     assert.ok(X[0].length >= 40, "Erklärung zu kurz");
     // AIP-Erklärungen vergleichen mit SERA: Zahlen aus den genannten SERA-Regeln (z. B. "SERA.5005") zählen dann auch
-    const cited = k.startsWith("FR ENR ") ? [...new Set(X[0].match(/SERA\.\d+/g) || [])].filter(c => R[c]) : [];
+    const cited = k.startsWith("FR ") ? [...new Set(X[0].match(/SERA\.\d+/g) || [])].filter(c => R[c]) : [];
     const have = new Set(nums(k + " " + R[k].t + "\n" + flat(R[k].x) + cited.map(c => "\n" + c + " " + flat(R[c].x)).join("")));
     const miss = [...new Set([...nums(X[0]), ...X[1].flatMap(v => nums(v[0] + " " + v[1]))])].filter(n => !have.has(n));
     assert.deepEqual(miss, [], `Zahlen nicht im Originaltext von ${k}: ${miss}`);
@@ -80,9 +81,9 @@ test("AIP Frankreich: Aufbau", () => {
   assert.ok(ks.length > 90, `nur ${ks.length} Abschnitte`);
   for (const k of ks) {
     const r = A.rules[k];
-    assert.match(k, /^FR ENR \d\.\d+/);
+    assert.match(k, /^FR (ENR|AD) \d\.\d+/);
     assert.ok(r.t && Array.isArray(r.x) && r.x.length && r.s && A.toc[r.h], k);
     assert.ok(!J.rules[k], `${k} auch in rules.json`);
   }
-  for (const k of ["FR ENR 1.2.2", "FR ENR 1.2.5", "FR ENR 5.1-1", "FR ENR 2.1"]) assert.ok(A.rules[k], k);
+  for (const k of ["FR ENR 1.2.2", "FR ENR 1.2.5", "FR ENR 5.1-1", "FR ENR 2.1", "FR AD 1.1.1", "FR AD 1.7"]) assert.ok(A.rules[k], k);
 });

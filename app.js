@@ -86,7 +86,7 @@ const isRule=c=>!isImg(c)&&c[1].includes("|"),
 loadR=()=>RJ?Promise.resolve(RJ):RJP||(RJP=fetch("data/rules.json").then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>RJ=j).catch(e=>{RJP=null;throw e}));
 /* AIP Frankreich (data/aip-fr.json aus tools/fetch_aip_fr.py, gleicher Aufbau) wird erst bei Bedarf geladen und an rules.json angehängt */
 let AJ=null,AJP=null;const loadA=()=>AJ?Promise.resolve(AJ):AJP||(AJP=Promise.all([loadR(),fetch("data/aip-fr.json").then(r=>{if(!r.ok)throw 0;return r.json()})]).then(([J,A])=>{const o=J.toc.length,R={};for(const k in A.rules)R[k]={...A.rules[k],h:A.rules[k].h+o};return AJ={...J,toc:J.toc.concat(A.toc),rules:{...J.rules,...R},sets:{...J.sets,...A.sets},changed:{...J.changed,...A.changed}}}).catch(e=>{AJP=null;throw e})),
-isFR=k=>/^FR ENR /.test(k),loadK=k=>isFR(k)?loadA():loadR();
+isFR=k=>/^FR (ENR|AD) /.test(k),loadK=k=>isFR(k)?loadA():loadR();
 
 /* Schlüssel in rules.json zu einer Karten-Regel: Hauptteil + passende AMC/GM bzw. Grundregel */
 function rKeys(ref,R){const m=ref.match(/^(Art\. 2|Annex I) \((\w+)\)$/);if(m)return{main:[m[1]],rel:[],only:"("+m[2]+")"};
@@ -620,7 +620,8 @@ applyTheme();go();loadWx();setTimeout(()=>verCheck(1),1500);
 const LIBTABS=[{id:"Lufträume",kind:"air",en:"Airspace",de:"Lufträume im Bild: darf ich als VFR-Pilot rein?"},{id:"SERA",kind:"rules",en:"Standardised European Rules of the Air",de:"Luftverkehrsregeln (SERA) mit AMC und GM",m:k=>/^((AMC|GM)\d* )?SERA[. ]/.test(k)||k=="SERA App.1"},
 {id:"Part-NCO",kind:"rules",en:"Non-commercial operations",de:"Nichtgewerblicher Flugbetrieb (Part-NCO) mit AMC und GM",m:k=>/(^|\s)NCO\./.test(k)||k=="Annex I"},
 {id:"Part-CAT",kind:"rules",en:"Commercial air transport",de:"Gewerblicher Luftverkehr (Part-CAT)",m:k=>/(^|\s)CAT\./.test(k)||k=="Annex I"},
-{id:"AIP DE",kind:"aip",cc:"DE",en:"AIP Germany",de:"AIP Deutschland"},{id:"AIP FR",kind:"rules",aip:1,cc:"FR",en:"AIP France – En-route (ENR)",de:"AIP Frankreich, Teil ENR: Erklärung auf Deutsch, Vergleich mit SERA, Originaltext",m:k=>isFR(k)}],
+{id:"AIP DE",kind:"aip",cc:"DE",en:"AIP Germany",de:"AIP Deutschland"},{id:"AIP FR",kind:"rules",aip:1,cc:"FR",en:"AIP France – En-route (ENR)",de:"AIP Frankreich, Teil ENR: Erklärung auf Deutsch, Vergleich mit SERA, Originaltext",m:k=>/^FR ENR /.test(k)},
+{id:"AIP FR AD",kind:"rules",aip:1,en:"AIP France – Aerodromes (AD 1)",de:"AIP Frankreich, Teil AD 1: Bedingungen für Flugplätze und andere Lufträume",m:k=>/^FR AD /.test(k)}],
 AIPT={"SERA.3105":["Minimum heights","Mindesthöhen"],"SERA.3110":["Cruising levels","Reiseflughöhen"],"SERA.4001":["Flight plan","Flugplan"],"SERA.4020":["Closing a flight plan","Flugplan schließen"],"SERA.5001":["VMC minima","Sichtflug-Mindestbedingungen"],"SERA.5005":["Visual flight rules","Sichtflugregeln"],"SERA.5010":["Special VFR","Sonder-VFR in Kontrollzonen"],"SERA.6001":["Airspace classes","Luftraumklassen"],"SERA.13005":["Transponder codes","Transpondercodes"],"SERA.14083":["Radio failure","Funkausfall"]};
 let LTAB=S("ltab","SERA"),LBQ="",ACS={cc:"FR",sel:"G",blocks:true,blk:null};if(!LIBTABS.some(x=>x.id==LTAB))LTAB="SERA";
 const cutW=(t,n)=>t.length<=n?t:t.slice(0,n).replace(/\s+\S*$/,"")+" …",
@@ -647,8 +648,9 @@ if($("lq"))$("lq").oninput=v=>{LBQ=v.target.value.trim().toLowerCase();libBody()
 /* Kurzüberblick der nationalen Abweichungen (national.js) über dem AIP-Text, zugeklappt */
 const libAipDev=T=>`<details class="box aipd"${LBQ?" open":""}><summary>${bi("Differences from SERA at a glance","Abweichungen von SERA auf einen Blick")}</summary>${libAip(T.cc)}</details>`;
 function libAir(){$("lbody").innerHTML=window.airView(ACS,esc,bi);$("lbody").onclick=v=>{const b=v.target.closest("[data-ac],[data-acc],[data-ab],[data-abt]");if(!b)return;ACS.blk=null;if(b.dataset.acc){ACS.cc=b.dataset.acc;if(!window.AIRSPACE.countries[ACS.cc].used.includes(ACS.sel))ACS.sel=window.AIRSPACE.countries[ACS.cc].used[0]}else if(b.dataset.abt)ACS.blocks=!ACS.blocks;else if(b.dataset.ab)ACS.blk=b.dataset.ab;else ACS.sel=b.dataset.ac;libAir()}}
+const libVac=J=>{const u=((J.sets||{})["aip-fr"]||{}).url;return u?`<div class="box aiph"><p>${bi("Charts for every single aerodrome (VAC atlas)","Karten der einzelnen Flugplätze (VAC-Atlas) stehen beim SIA")}</p><p class="rsrc">Frequenzen, Platzrunden und Besonderheiten eines bestimmten Platzes stehen dort, nicht in der App. <a href="${esc(u.replace(/FRANCE\/.*$/,"Atlas-VAC/FR/home.htm"))}" target="_blank" rel="noopener">VAC-Atlas des SIA öffnen</a></p></div>`:""};
 function libBody(){const T=LIBTABS.find(x=>x.id==LTAB);if(T.kind=="air"){libAir();return}if(T.kind=="aip"){$("lbody").innerHTML=libAip(T.cc);return}
-(T.aip?loadA():loadR()).then(J=>{if(LTAB==T.id)$("lbody").innerHTML=(T.cc?libAipDev(T):"")+(libRules(T,J)||`<p class="n">Nichts gefunden.</p>`)}).catch(()=>{$("lbody").innerHTML=`<p class="n">Die Regeltexte konnten nicht geladen werden. Öffne die App einmal mit Internet, danach geht es auch offline.</p>`})}
+(T.aip?loadA():loadR()).then(J=>{if(LTAB==T.id)$("lbody").innerHTML=(T.cc?libAipDev(T):"")+(T.id=="AIP FR AD"?libVac(J):"")+(libRules(T,J)||`<p class="n">Nichts gefunden.</p>`)}).catch(()=>{$("lbody").innerHTML=`<p class="n">Die Regeltexte konnten nicht geladen werden. Öffne die App einmal mit Internet, danach geht es auch offline.</p>`})}
 /* Text mit Absätzen (Leerzeile) und Listen (Zeilen mit "- " oder "1. ") */
 function libTxt(t){return t.split("\n\n").map(p=>{let h="",L=null;for(const l of p.split("\n")){const m=l.match(/^(- |\d+\. )(.*)/),g=m?(m[1]=="- "?"ul":"ol"):null;if(g!=L){if(L)h+=`</${L}>`;if(g)h+=`<${g}>`;L=g}h+=m?`<li>${escI(m[2])}</li>`:`<p>${escI(l)}</p>`}return h+(L?`</${L}>`:"")}).join("")}
 /* Ein Abschnitt: deutsche Erklärung mit Werten, darunter der Originaltext zum Aufklappen */
