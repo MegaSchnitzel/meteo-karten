@@ -617,12 +617,12 @@ applyTheme();go();loadWx();setTimeout(()=>verCheck(1),1500);
    Kapitel aus rules.json "toc", AMC/GM hängen über "p" an ihrer Grundregel. Deutsche Erklärung je Abschnitt in
    window.LIBDE (lib-*.js), sonst der alte Text aus explain.js. kind "aip": nationale Regeln aus national.js.
    Später kommen eigene Dokumente (AFM, SOP, QRH) als weiterer kind dazu. */
-const LIBTABS=[{id:"SERA",kind:"rules",en:"Standardised European Rules of the Air",de:"Luftverkehrsregeln (SERA) mit AMC und GM",m:k=>/^((AMC|GM)\d* )?SERA[. ]/.test(k)||k=="SERA App.1"},
+const LIBTABS=[{id:"Lufträume",kind:"air",en:"Airspace",de:"Lufträume im Bild: darf ich als VFR-Pilot rein?"},{id:"SERA",kind:"rules",en:"Standardised European Rules of the Air",de:"Luftverkehrsregeln (SERA) mit AMC und GM",m:k=>/^((AMC|GM)\d* )?SERA[. ]/.test(k)||k=="SERA App.1"},
 {id:"Part-NCO",kind:"rules",en:"Non-commercial operations",de:"Nichtgewerblicher Flugbetrieb (Part-NCO) mit AMC und GM",m:k=>/(^|\s)NCO\./.test(k)||k=="Annex I"},
 {id:"Part-CAT",kind:"rules",en:"Commercial air transport",de:"Gewerblicher Luftverkehr (Part-CAT)",m:k=>/(^|\s)CAT\./.test(k)||k=="Annex I"},
 {id:"AIP DE",kind:"aip",cc:"DE",en:"AIP Germany",de:"AIP Deutschland"},{id:"AIP FR",kind:"rules",aip:1,cc:"FR",en:"AIP France – En-route (ENR)",de:"AIP Frankreich, Teil ENR: Erklärung auf Deutsch, Vergleich mit SERA, Originaltext",m:k=>isFR(k)}],
 AIPT={"SERA.3105":["Minimum heights","Mindesthöhen"],"SERA.3110":["Cruising levels","Reiseflughöhen"],"SERA.4001":["Flight plan","Flugplan"],"SERA.4020":["Closing a flight plan","Flugplan schließen"],"SERA.5001":["VMC minima","Sichtflug-Mindestbedingungen"],"SERA.5005":["Visual flight rules","Sichtflugregeln"],"SERA.5010":["Special VFR","Sonder-VFR in Kontrollzonen"],"SERA.6001":["Airspace classes","Luftraumklassen"],"SERA.13005":["Transponder codes","Transpondercodes"],"SERA.14083":["Radio failure","Funkausfall"]};
-let LTAB=S("ltab","SERA"),LBQ="";if(!LIBTABS.some(x=>x.id==LTAB))LTAB="SERA";
+let LTAB=S("ltab","SERA"),LBQ="",ACS={cc:"DE",sel:"G"};if(!LIBTABS.some(x=>x.id==LTAB))LTAB="SERA";
 const cutW=(t,n)=>t.length<=n?t:t.slice(0,n).replace(/\s+\S*$/,"")+" …",
 libDE=k=>(window.LIBDE||{})[k]||(window.EXPLAIN||{})[k]||null,
 libTeaser=k=>{const X=libDE(k);if(!X)return"";const p=X[0].split("\n\n")[0],m=p.match(/^.+?[.!?](\s|$)/);return cutW((m?m[0]:p).trim(),150)};
@@ -642,11 +642,12 @@ return`<div class="box aiph"><p>${esc(K0.src)} · ${esc(K0.stand)}</p><p class="
 refs.filter(r=>!LBQ||(r+" "+(AIPT[r]||[]).join(" ")+" "+N.rules[r][cc].map(e=>e.t).join(" ")).toLowerCase().includes(LBQ)).map(r=>{const T=AIPT[r]||[r,""];return`<div class="box aipe"><h3>${bi(T[0],T[1])}</h3>${N.rules[r][cc].map(e=>`<div class="ne${e.same?" same":""}">${e.t.split("\n\n").map(p=>`<p>${esc(p)}</p>`).join("")}${e.v.length?`<dl class="rval">${e.v.map(v=>`<dt>${esc(v[0])}</dt><dd>${esc(v[1])}</dd>`).join("")}</dl>`:""}<p class="rsrc">Quelle: ${esc(K0.src)}, ${esc(e.s)}</p></div>`).join("")}<button class="lsr" data-k="${esc(r)}">${bi("Show "+r,"Grundregel "+r+" in SERA ansehen")}</button></div>`}).join("")+
 (none.length&&!LBQ?`<p class="rsrc">Keine Abweichung zu SERA bekannt bei: ${none.map(r=>esc(AIPT[r][1])).join(", ")}.</p>`:"")}
 function lib(){const T=LIBTABS.find(x=>x.id==LTAB)||LIBTABS[0];LTAB=T.id;
-$("lib").innerHTML=`<nav class="seg wrap" id="lbt">${LIBTABS.map(x=>`<button data-l="${esc(x.id)}" class="${x==T?"on":""}">${esc(x.id)}</button>`).join("")}</nav><h2 class="lht">${bi(T.en,T.de)}</h2>${T.note?`<p class="box lnote">${esc(T.note)}</p>`:""}<input id="lq" type="search" placeholder="In der Bibliothek suchen" value="${esc(LBQ)}" autocomplete="off"><div id="lbody"><p class="n">Lädt …</p></div>`;
-$("lq").oninput=v=>{LBQ=v.target.value.trim().toLowerCase();libBody()};libBody()}
+$("lib").innerHTML=`<nav class="seg wrap" id="lbt">${LIBTABS.map(x=>`<button data-l="${esc(x.id)}" class="${x==T?"on":""}">${esc(x.id)}</button>`).join("")}</nav><h2 class="lht">${bi(T.en,T.de)}</h2>${T.note?`<p class="box lnote">${esc(T.note)}</p>`:""}${T.kind=="air"?"":`<input id="lq" type="search" placeholder="In der Bibliothek suchen" value="${esc(LBQ)}" autocomplete="off">`}<div id="lbody"><p class="n">Lädt …</p></div>`;
+if($("lq"))$("lq").oninput=v=>{LBQ=v.target.value.trim().toLowerCase();libBody()};libBody()}
 /* Kurzüberblick der nationalen Abweichungen (national.js) über dem AIP-Text, zugeklappt */
 const libAipDev=T=>`<details class="box aipd"${LBQ?" open":""}><summary>${bi("Differences from SERA at a glance","Abweichungen von SERA auf einen Blick")}</summary>${libAip(T.cc)}</details>`;
-function libBody(){const T=LIBTABS.find(x=>x.id==LTAB);if(T.kind=="aip"){$("lbody").innerHTML=libAip(T.cc);return}
+function libAir(){$("lbody").innerHTML=window.airView(ACS,esc,bi);$("lbody").onclick=v=>{const b=v.target.closest("[data-ac],[data-acc]");if(!b)return;if(b.dataset.acc){ACS.cc=b.dataset.acc;if(!window.AIRSPACE.countries[ACS.cc].used.includes(ACS.sel))ACS.sel=window.AIRSPACE.countries[ACS.cc].used[0]}else ACS.sel=b.dataset.ac;libAir()}}
+function libBody(){const T=LIBTABS.find(x=>x.id==LTAB);if(T.kind=="air"){libAir();return}if(T.kind=="aip"){$("lbody").innerHTML=libAip(T.cc);return}
 (T.aip?loadA():loadR()).then(J=>{if(LTAB==T.id)$("lbody").innerHTML=(T.cc?libAipDev(T):"")+(libRules(T,J)||`<p class="n">Nichts gefunden.</p>`)}).catch(()=>{$("lbody").innerHTML=`<p class="n">Die Regeltexte konnten nicht geladen werden. Öffne die App einmal mit Internet, danach geht es auch offline.</p>`})}
 /* Text mit Absätzen (Leerzeile) und Listen (Zeilen mit "- " oder "1. ") */
 function libTxt(t){return t.split("\n\n").map(p=>{let h="",L=null;for(const l of p.split("\n")){const m=l.match(/^(- |\d+\. )(.*)/),g=m?(m[1]=="- "?"ul":"ol"):null;if(g!=L){if(L)h+=`</${L}>`;if(g)h+=`<${g}>`;L=g}h+=m?`<li>${escI(m[2])}</li>`:`<p>${escI(l)}</p>`}return h+(L?`</${L}>`:"")}).join("")}
