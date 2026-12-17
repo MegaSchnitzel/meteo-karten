@@ -80,6 +80,12 @@ test("Deutschland: Abschrift ENR 1-1 / ENR 1-3 und national.js", () => {
   assert.ok(n("SERA.5001").includes("FL 100") && n("SERA.5001").includes("1,5 km") && n("SERA.5001").includes("800 m"));
   assert.ok(de.extra.E.includes("5 000 ft MSL") && de.extra.E.includes("3 500 ft") && de.extra.D.includes("5 Minuten"));
 });
+test("FL 195: VFR-Obergrenze und Klasse C darüber (SERA)", () => {
+  assert.ok(flat(R["SERA.5005"].x).includes("above FL 195"));
+  assert.ok(flat(R["SERA.6001"].x).includes("above FL 195 shall be classified as Class C"));
+  assert.ok(AS.countries.DE.note.includes("SERA.5005(d)") && AS.countries.FR.note.includes("SERA.5005(d)"));
+  for (const c of ["DE","FR"]) assert.ok(AS.countries[c].ticks.some(x => x[0] == 19500 && x[1] == "FL 195"));
+});
 test("Aufbau: Bänder lückenlos, Höhen aufsteigend", () => {
   for (const c of ["DE", "FR"]) for (const col of AS.countries[c].cols) { let last = 0; for (const [f, t] of col.bands) { assert.equal(f, last); assert.ok(t > f); last = t } }
   const s = AS.scale; for (let i = 1; i < s.length; i++) assert.ok(s[i][0] > s[i - 1][0] && s[i][1] > s[i - 1][1]);
