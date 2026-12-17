@@ -616,7 +616,7 @@ applyTheme();go();loadWx();setTimeout(()=>verCheck(1),1500);
    Später kommen eigene Dokumente (AFM, SOP, QRH) als weiterer kind dazu. */
 const LIBTABS=[{id:"SERA",kind:"rules",en:"Standardised European Rules of the Air",de:"Luftverkehrsregeln (SERA) mit AMC und GM",m:k=>/^((AMC|GM)\d* )?SERA[. ]/.test(k)||k=="SERA App.1"},
 {id:"Part-NCO",kind:"rules",en:"Non-commercial operations",de:"Nichtgewerblicher Flugbetrieb (Part-NCO) mit AMC und GM",m:k=>/(^|\s)NCO\./.test(k)||k=="Annex I"},
-{id:"Part-CAT",kind:"rules",en:"Commercial air transport",de:"Gewerblicher Luftverkehr (Part-CAT)",note:"Nicht vollständig: Part-CAT ist noch nicht auf Deutsch erklärt. Hier steht vorerst der Originaltext, ältere Erklärungen nur bei einzelnen Regeln.",m:k=>/(^|\s)CAT\./.test(k)||k=="Annex I"},
+{id:"Part-CAT",kind:"rules",en:"Commercial air transport",de:"Gewerblicher Luftverkehr (Part-CAT)",m:k=>/(^|\s)CAT\./.test(k)||k=="Annex I"},
 {id:"AIP DE",kind:"aip",cc:"DE",en:"AIP Germany",de:"AIP Deutschland"},{id:"AIP FR",kind:"aip",cc:"FR",en:"AIP France",de:"AIP Frankreich"}],
 AIPT={"SERA.3105":["Minimum heights","Mindesthöhen"],"SERA.3110":["Cruising levels","Reiseflughöhen"],"SERA.4001":["Flight plan","Flugplan"],"SERA.4020":["Closing a flight plan","Flugplan schließen"],"SERA.5001":["VMC minima","Sichtflug-Mindestbedingungen"],"SERA.5005":["Visual flight rules","Sichtflugregeln"],"SERA.5010":["Special VFR","Sonder-VFR in Kontrollzonen"],"SERA.6001":["Airspace classes","Luftraumklassen"],"SERA.13005":["Transponder codes","Transpondercodes"],"SERA.14083":["Radio failure","Funkausfall"]};
 let LTAB=S("ltab","SERA"),LBQ="";if(!LIBTABS.some(x=>x.id==LTAB))LTAB="SERA";
