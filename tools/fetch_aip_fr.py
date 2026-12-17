@@ -18,7 +18,7 @@ IMGDIR = os.path.join(ROOT, "img", "rules", "fr")
 SIA = "https://www.sia.aviation-civile.gouv.fr"
 UA = {"User-Agent": "Mozilla/5.0 (meteo-karten AIP fetch)"}
 PAGES = [("ENR", f"1.{i}") for i in range(1, 15)] + [("ENR", x) for x in ["2.1", "2.2", "3.0", "3.1", "3.2", "3.3", "3.4",
-         "4.1", "4.2", "4.3", "4.4", "4.5", "5.1", "5.2", "5.3", "5.4", "5.5", "5.6", "5.7", "6.1", "6.2"]] + [("AD", "1.1"), ("AD", "1.7")]
+         "4.1", "4.2", "4.3", "4.4", "4.5", "5.1", "5.2", "5.3", "5.4", "5.5", "5.6", "5.7", "6.1", "6.2"]] + [("AD", "1.1"), ("AD", "1.2"), ("AD", "1.4"), ("AD", "1.7")]
 VOID = {"br", "img", "col", "hr", "meta", "link", "input"}
 MON = ["JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC"]
 
