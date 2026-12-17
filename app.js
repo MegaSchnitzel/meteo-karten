@@ -84,6 +84,9 @@ $("f").oninput=list;$("l").onclick=v=>{const b=v.target.closest(".dl");if(b)deta
 let RJ=null,RJP=null;
 const isRule=c=>!isImg(c)&&c[1].includes("|"),
 loadR=()=>RJ?Promise.resolve(RJ):RJP||(RJP=fetch("data/rules.json").then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>RJ=j).catch(e=>{RJP=null;throw e}));
+/* AIP Frankreich (data/aip-fr.json aus tools/fetch_aip_fr.py, gleicher Aufbau) wird erst bei Bedarf geladen und an rules.json angehängt */
+let AJ=null,AJP=null;const loadA=()=>AJ?Promise.resolve(AJ):AJP||(AJP=Promise.all([loadR(),fetch("data/aip-fr.json").then(r=>{if(!r.ok)throw 0;return r.json()})]).then(([J,A])=>{const o=J.toc.length,R={};for(const k in A.rules)R[k]={...A.rules[k],h:A.rules[k].h+o};return AJ={...J,toc:J.toc.concat(A.toc),rules:{...J.rules,...R},sets:{...J.sets,...A.sets},changed:{...J.changed,...A.changed}}}).catch(e=>{AJP=null;throw e})),
+isFR=k=>/^FR ENR /.test(k),loadK=k=>isFR(k)?loadA():loadR();
 
 /* Schlüssel in rules.json zu einer Karten-Regel: Hauptteil + passende AMC/GM bzw. Grundregel */
 function rKeys(ref,R){const m=ref.match(/^(Art\. 2|Annex I) \((\w+)\)$/);if(m)return{main:[m[1]],rel:[],only:"("+m[2]+")"};
@@ -98,7 +101,7 @@ else if(only){const i=x.findIndex(t=>typeof t=="string"&&t.startsWith(only+" "))
 let p=0;return x.map(t=>{if(typeof t!="string")return`<div class="rt"><table>${t.map(r=>`<tr>${r.map(d=>`<td>${escI(d)}</td>`).join("")}</tr>`).join("")}</table></div>`;
 const l=rLvl(t,p);if(l)p=l;return`<p class="l${l}">${escI(t)}</p>`}).join("")}
 /* Abbildungen aus dem Originaltext: [[img:datei.png]] -> Bild aus img/rules/ */
-const IMGRX=/\[\[img:([0-9a-f]{12}\.png)\]\]/g,escI=t=>esc(t).replace(IMGRX,(m,f)=>`<img class="rimg" src="img/rules/${f}" loading="lazy" alt="Abbildung aus dem Originaltext">`);
+const IMGRX=/\[\[img:((?:fr\/)?[0-9a-f]{12}\.(?:png|jpg))\]\]/g,escI=t=>esc(t).replace(IMGRX,(m,f)=>`<img class="rimg" src="img/rules/${f}" loading="lazy" alt="Abbildung aus dem Originaltext">`);
 const rImgs=x=>[...new Set(JSON.stringify(x).match(IMGRX)||[])];
 function rSec(k,R,open,only){const r=R[k];return`<details class="rs"${open?" open":""}><summary><b>${esc(k)}</b> ${esc(r.t)}</summary>${rBody(r.x,null)}<p class="rsrc">${esc(r.s)}${r.d?" · applicable from "+esc(r.d):""}</p></details>`}
 /* Erklärung auf Deutsch (explain.js) zuerst, Originaltext (rules.json) zum Aufklappen am Ende */
@@ -108,7 +111,7 @@ return`<div class="box rexp"><h3>Erklärung</h3>${X[0].split("\n\n").map(p=>`<p>
 function rNat(ref){const N=window.NATIONAL;if(!N||!/^SERA\./.test(ref))return"";const E=N.rules[ref]||{};
 return`<div class="box rnat"><h3>Nationale Abweichungen</h3>${Object.keys(N.countries).map(cc=>{const C=N.countries[cc],L=E[cc];
 return`<div class="nc" data-cc="${cc}"><h4><span class="ncc">${cc}</span>${esc(C.name)}</h4>${L&&L.length?L.map(e=>`<div class="ne${e.same?" same":""}">${e.t.split("\n\n").map(p=>`<p>${esc(p)}</p>`).join("")}${e.v.length?`<dl class="rval">${e.v.map(v=>`<dt>${esc(v[0])}</dt><dd>${esc(v[1])}</dd>`).join("")}</dl>`:""}<p class="rsrc">Quelle: ${esc(C.src)}, ${esc(e.s)} · ${esc(C.stand)}</p></div>`).join(""):`<p class="none">Keine Abweichung bekannt.</p><p class="rsrc">Geprüft: ${esc(C.checked)} · ${esc(C.stand)}</p>`}</div>`}).join("")}<p class="rsrc">${Object.values(N.countries).map(C=>`<a href="${esc(C.url)}" target="_blank" rel="noopener">${esc(C.src)}</a>`).join(" · ")}</p></div>`}
-function rSet(J,k){const S=J.sets||{"air-ops":{rev:J.rev,source:J.source,url:J.url}};return S[/SERA[. ]/.test(k)?"sera":/(^|\s)(FCL|MED)\./.test(k)?"aircrew":"air-ops"]||S["air-ops"]}
+function rSet(J,k){const S=J.sets||{"air-ops":{rev:J.rev,source:J.source,url:J.url}};return S[isFR(k)?"aip-fr":/SERA[. ]/.test(k)?"sera":/(^|\s)(FCL|MED)\./.test(k)?"aircrew":"air-ops"]||S["air-ops"]}
 function details(c,lb){const ref=c[1].split("|")[0],P=$("rd");P.hidden=false;document.body.classList.add("noscroll");
 $("rdh").innerHTML=`<small>${esc(ref)}</small>${esc(c[1].split("|")[1])}`;
 const top=(lb?"":`<div class="box rsum">${txt(c)}</div>`)+rExp(ref)+rNat(ref);
@@ -617,7 +620,7 @@ applyTheme();go();loadWx();setTimeout(()=>verCheck(1),1500);
 const LIBTABS=[{id:"SERA",kind:"rules",en:"Standardised European Rules of the Air",de:"Luftverkehrsregeln (SERA) mit AMC und GM",m:k=>/^((AMC|GM)\d* )?SERA[. ]/.test(k)||k=="SERA App.1"},
 {id:"Part-NCO",kind:"rules",en:"Non-commercial operations",de:"Nichtgewerblicher Flugbetrieb (Part-NCO) mit AMC und GM",m:k=>/(^|\s)NCO\./.test(k)||k=="Annex I"},
 {id:"Part-CAT",kind:"rules",en:"Commercial air transport",de:"Gewerblicher Luftverkehr (Part-CAT)",m:k=>/(^|\s)CAT\./.test(k)||k=="Annex I"},
-{id:"AIP DE",kind:"aip",cc:"DE",en:"AIP Germany",de:"AIP Deutschland"},{id:"AIP FR",kind:"aip",cc:"FR",en:"AIP France",de:"AIP Frankreich"}],
+{id:"AIP DE",kind:"aip",cc:"DE",en:"AIP Germany",de:"AIP Deutschland"},{id:"AIP FR",kind:"rules",aip:1,cc:"FR",en:"AIP France – En-route (ENR)",de:"AIP Frankreich, Teil ENR: Erklärung auf Deutsch, Vergleich mit SERA, Originaltext",m:k=>isFR(k)}],
 AIPT={"SERA.3105":["Minimum heights","Mindesthöhen"],"SERA.3110":["Cruising levels","Reiseflughöhen"],"SERA.4001":["Flight plan","Flugplan"],"SERA.4020":["Closing a flight plan","Flugplan schließen"],"SERA.5001":["VMC minima","Sichtflug-Mindestbedingungen"],"SERA.5005":["Visual flight rules","Sichtflugregeln"],"SERA.5010":["Special VFR","Sonder-VFR in Kontrollzonen"],"SERA.6001":["Airspace classes","Luftraumklassen"],"SERA.13005":["Transponder codes","Transpondercodes"],"SERA.14083":["Radio failure","Funkausfall"]};
 let LTAB=S("ltab","SERA"),LBQ="";if(!LIBTABS.some(x=>x.id==LTAB))LTAB="SERA";
 const cutW=(t,n)=>t.length<=n?t:t.slice(0,n).replace(/\s+\S*$/,"")+" …",
@@ -627,9 +630,10 @@ function libIdx(T,J){const R=J.rules,toc=J.toc||[],keys=Object.keys(R).filter(T.
 for(const k of keys){const p=R[k].p;if(p&&ks.has(p)&&p!=k){(kids[p]=kids[p]||[]).push(k);continue}
 const c=(toc[R[k].h]||"").split(" › ").slice(1).join(" › ")||toc[R[k].h]||"";if(!by[c]){by[c]=[];ch.push(c)}by[c].push(k)}
 return{keys,ch,by,kids}}
-function libHit(k,J,kids){if(!LBQ)return 1;const f=x=>{const X=libDE(x);return(x+" "+J.rules[x].t+" "+(X?X[0]:"")).toLowerCase().includes(LBQ)};return f(k)||(kids[k]||[]).some(f)}
+const LOT={},libOT=(x,J)=>LOT[x]||(LOT[x]=JSON.stringify(J.rules[x].x).toLowerCase());
+function libHit(k,J,kids){if(!LBQ)return 1;const f=x=>{const X=libDE(x);return(x+" "+J.rules[x].t+" "+(X?X[0]:"")).toLowerCase().includes(LBQ)||isFR(x)&&libOT(x,J).includes(LBQ)};return f(k)||(kids[k]||[]).some(f)}
 function libRules(T,J){const I=libIdx(T,J),done=I.keys.filter(k=>(window.LIBDE||{})[k]).length;
-let h=`<p class="rsrc lprog">${done} von ${I.keys.length} Abschnitten (Regeln, AMC, GM) einzeln auf Deutsch erklärt.</p>`;
+let h=`<p class="rsrc lprog">${done} von ${I.keys.length} Abschnitten${T.aip?"":" (Regeln, AMC, GM)"} einzeln auf Deutsch erklärt.</p>`;
 for(const c of I.ch){const ks=I.by[c].filter(k=>libHit(k,J,I.kids));if(!ks.length)continue;
 h+=`<h3 class="lch">${esc(c)}<i>${ks.length}</i></h3><div class="lgr">${ks.map(k=>{const n=(I.kids[k]||[]).length,t=libTeaser(k);return`<button class="le" data-k="${esc(k)}"><small>${esc(k)}</small><b>${esc(J.rules[k].t)}</b><span>${t?esc(t):"Deutsche Erklärung folgt."}</span>${n?`<em>+ ${n} AMC/GM</em>`:""}</button>`}).join("")}</div>`}
 return h}
@@ -640,20 +644,26 @@ refs.filter(r=>!LBQ||(r+" "+(AIPT[r]||[]).join(" ")+" "+N.rules[r][cc].map(e=>e.
 function lib(){const T=LIBTABS.find(x=>x.id==LTAB)||LIBTABS[0];LTAB=T.id;
 $("lib").innerHTML=`<nav class="seg wrap" id="lbt">${LIBTABS.map(x=>`<button data-l="${esc(x.id)}" class="${x==T?"on":""}">${esc(x.id)}</button>`).join("")}</nav><h2 class="lht">${bi(T.en,T.de)}</h2>${T.note?`<p class="box lnote">${esc(T.note)}</p>`:""}<input id="lq" type="search" placeholder="In der Bibliothek suchen" value="${esc(LBQ)}" autocomplete="off"><div id="lbody"><p class="n">Lädt …</p></div>`;
 $("lq").oninput=v=>{LBQ=v.target.value.trim().toLowerCase();libBody()};libBody()}
+/* Kurzüberblick der nationalen Abweichungen (national.js) über dem AIP-Text, zugeklappt */
+const libAipDev=T=>`<details class="box aipd"${LBQ?" open":""}><summary>${bi("Differences from SERA at a glance","Abweichungen von SERA auf einen Blick")}</summary>${libAip(T.cc)}</details>`;
 function libBody(){const T=LIBTABS.find(x=>x.id==LTAB);if(T.kind=="aip"){$("lbody").innerHTML=libAip(T.cc);return}
-loadR().then(J=>{if(LTAB==T.id)$("lbody").innerHTML=libRules(T,J)||`<p class="n">Nichts gefunden.</p>`}).catch(()=>{$("lbody").innerHTML=`<p class="n">Die Regeltexte konnten nicht geladen werden. Öffne die App einmal mit Internet, danach geht es auch offline.</p>`})}
+(T.aip?loadA():loadR()).then(J=>{if(LTAB==T.id)$("lbody").innerHTML=(T.cc?libAipDev(T):"")+(libRules(T,J)||`<p class="n">Nichts gefunden.</p>`)}).catch(()=>{$("lbody").innerHTML=`<p class="n">Die Regeltexte konnten nicht geladen werden. Öffne die App einmal mit Internet, danach geht es auch offline.</p>`})}
 /* Text mit Absätzen (Leerzeile) und Listen (Zeilen mit "- " oder "1. ") */
 function libTxt(t){return t.split("\n\n").map(p=>{let h="",L=null;for(const l of p.split("\n")){const m=l.match(/^(- |\d+\. )(.*)/),g=m?(m[1]=="- "?"ul":"ol"):null;if(g!=L){if(L)h+=`</${L}>`;if(g)h+=`<${g}>`;L=g}h+=m?`<li>${escI(m[2])}</li>`:`<p>${escI(l)}</p>`}return h+(L?`</${L}>`:"")}).join("")}
 /* Ein Abschnitt: deutsche Erklärung mit Werten, darunter der Originaltext zum Aufklappen */
 function libSec(k,J,main){const R=J.rules,r=R[k],X=libDE(k),ch=J.changed[k];
 return`<div class="box lsec${main?" main":""}" data-k="${esc(k)}"><h3><small>${esc(k)}</small>${esc(r.t)}</h3>${ch?`<p class="rchg">${bi("Changed on "+ch+": the explanation may be outdated, compare with the original","Am "+ch+" geändert: Erklärung kann veraltet sein, mit dem Original vergleichen")}</p>`:""}
 ${X?`<div class="rexp">${libTxt(X[0])}${libFig(r.x,X[0])}${X[1].length?`<dl class="rval">${X[1].map(v=>`<dt>${esc(v[0])}</dt><dd>${esc(v[1])}</dd>`).join("")}</dl>`:""}</div>`:`<p class="n">Die deutsche Erklärung zu diesem Abschnitt folgt. Bis dahin steht unten der Originaltext.</p>`}
-<details class="orig"><summary>${bi("Show original text","Originaltext anzeigen (Englisch)")}</summary>${rBody(r.x,null)}<p class="rsrc">${esc(r.s)}${r.d?" · applicable from "+esc(r.d):""}</p></details></div>`}
+${libOrig(k,r)}</div>`}
+/* Originaltext zum Aufklappen. AIP: mit Suchbegriff nur passende Zeilen (lange Tabellen wie Sperrgebiete) */
+function libOrig(k,r){let x=r.x,q=isFR(k)&&LBQ&&JSON.stringify(x).toLowerCase().includes(LBQ)?LBQ:"",n="";
+if(q){x=x.map(t=>typeof t=="string"?(t.toLowerCase().includes(q)?t:null):(t=t.filter((w,i)=>!i||w.join(" ").toLowerCase().includes(q))).length>1?t:null).filter(Boolean);n=`<p class="rchg lflt">${bi("Only lines with “"+LBQ+"”","Nur Zeilen mit „"+LBQ+"“. Suche leeren für den ganzen Text.")}</p>`}
+return`<details class="orig"${q?" open":""}><summary>${bi("Show original text",isFR(k)?"Originaltext anzeigen (Englisch, Tabellen zweisprachig)":"Originaltext anzeigen (Englisch)")}</summary>${n}${rBody(x,null)}<p class="rsrc">${esc(r.s)}${r.d?" · applicable from "+esc(r.d):""}</p></details>`}
 /* Bilder des Originals, die die deutsche Erklärung nicht selbst zeigt */
 function libFig(x,de){const f=rImgs(x).filter(i=>!de.includes(i));return f.length?`<div class="rfig"><h4>${bi("Figures","Abbildungen aus dem Original")}</h4>${f.map(escI).join("")}</div>`:""}
 function libOpen(k){const P=$("rd");P.hidden=false;document.body.classList.add("noscroll");$("rdh").innerHTML=`<small>${esc(k)}</small>`;$("rdb").innerHTML=`<p class="n">Lädt …</p>`;$("rdx").focus();$("rd").scrollTop=0;
-loadR().then(J=>{const R=J.rules;if(!R[k]){$("rdb").innerHTML=`<p class="n">Abschnitt ${esc(k)} nicht gefunden.</p>`;return}
+loadK(k).then(J=>{const R=J.rules;if(!R[k]){$("rdb").innerHTML=`<p class="n">Abschnitt ${esc(k)} nicht gefunden.</p>`;return}
 const kids=Object.keys(R).filter(x=>R[x].p==k&&x!=k),st=rSet(J,k);$("rdh").innerHTML=`<small>${esc(k)}</small>${esc(R[k].t)}`;
 $("rdb").innerHTML=libSec(k,J,1)+rNat(k)+(kids.length?`<h3 class="lkh">${bi("AMC & GM","Nachweisverfahren (AMC) und Erläuterungen (GM)")}</h3>`+kids.map(x=>libSec(x,J,0)).join(""):"")+
-`<p class="rsrc">Quelle: ${esc(st.source)}, ${esc(st.rev)} · wird jede Woche automatisch geprüft<br><a href="${esc(st.url)}" target="_blank" rel="noopener">easa.europa.eu</a></p>`}).catch(()=>{$("rdb").innerHTML=`<p class="n">Der Originaltext konnte nicht geladen werden. Öffne die App einmal mit Internet, danach geht es auch offline.</p>`})}
+`<p class="rsrc">Quelle: ${esc(st.source)}, ${esc(st.rev)} · wird jede Woche automatisch geprüft<br><a href="${esc(st.url)}" target="_blank" rel="noopener">${isFR(k)?"sia.aviation-civile.gouv.fr":"easa.europa.eu"}</a></p>`}).catch(()=>{$("rdb").innerHTML=`<p class="n">Der Originaltext konnte nicht geladen werden. Öffne die App einmal mit Internet, danach geht es auch offline.</p>`})}
 $("lib").onclick=v=>{const b=v.target.closest("button");if(!b)return;if(b.dataset.l){LTAB=b.dataset.l;LBQ="";P("ltab",LTAB);lib();return}if(b.dataset.k)libOpen(b.dataset.k)};

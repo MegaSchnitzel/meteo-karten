@@ -17,13 +17,17 @@ const files = readdirSync(join(ROOT, "lib")).filter(f => /^de-.*\.js$/.test(f)).
 for (const f of files) vm.runInContext(readFileSync(join(ROOT, "lib", f), "utf8"), ctx);
 const LIBDE = ctx.window.LIBDE || {};
 const J = JSON.parse(readFileSync(join(ROOT, "data/rules.json"), "utf8"));
-const R = J.rules;
+// AIP Frankreich (data/aip-fr.json) hat denselben Aufbau und wird wie in der App angehängt
+const A = JSON.parse(readFileSync(join(ROOT, "data/aip-fr.json"), "utf8"));
+const R = { ...J.rules, ...A.rules };
 
 // Sammlungen, die schon komplett auf Deutsch sein müssen
 const SETS = {
   SERA: k => /^((AMC|GM)\d* )?SERA[. ]/.test(k) || k == "SERA App.1",
   "Part-NCO": k => /(^|\s)NCO\./.test(k) || k == "Annex I",
   "Part-CAT": k => /(^|\s)CAT\./.test(k) || k == "Annex I",
+  "AIP-FR-ENR1": k => /^FR ENR 1\./.test(k),
+  "AIP-FR-ENR": k => /^FR ENR /.test(k),
 };
 const COMPLETE = (process.env.LIB_COMPLETE || readFileSync(join(ROOT, "lib", "complete.txt"), "utf8")).split(/\s+/).filter(Boolean);
 
@@ -41,7 +45,9 @@ for (const [k, X] of Object.entries(LIBDE)) {
     assert.ok(R[k], `Abschnitt ${k} nicht in rules.json`);
     assert.ok(Array.isArray(X) && typeof X[0] == "string" && Array.isArray(X[1]), "Format [Text, [[Wert, wofür]]]");
     assert.ok(X[0].length >= 40, "Erklärung zu kurz");
-    const have = new Set(nums(k + " " + R[k].t + "\n" + flat(R[k].x)));
+    // AIP-Erklärungen vergleichen mit SERA: Zahlen aus den genannten SERA-Regeln (z. B. "SERA.5005") zählen dann auch
+    const cited = k.startsWith("FR ENR ") ? [...new Set(X[0].match(/SERA\.\d+/g) || [])].filter(c => R[c]) : [];
+    const have = new Set(nums(k + " " + R[k].t + "\n" + flat(R[k].x) + cited.map(c => "\n" + c + " " + flat(R[c].x)).join("")));
     const miss = [...new Set([...nums(X[0]), ...X[1].flatMap(v => nums(v[0] + " " + v[1]))])].filter(n => !have.has(n));
     assert.deepEqual(miss, [], `Zahlen nicht im Originaltext von ${k}: ${miss}`);
   });
@@ -53,9 +59,9 @@ for (const name of COMPLETE) test(`${name} ist vollständig auf Deutsch erklärt
 
 // Abbildungen: jedes [[img:…]] im Originaltext und in der deutschen Erklärung gibt es als Datei in img/rules,
 // und die deutsche Erklärung zeigt nur Bilder, die auch im Original dieses Abschnitts stehen.
-const IMG = /\[\[img:([0-9a-f]{12}\.png)\]\]/g;
+const IMG = /\[\[img:((?:fr\/)?[0-9a-f]{12}\.(?:png|jpg))\]\]/g;
 const imgs = s => [...s.matchAll(IMG)].map(m => m[1]);
-const IMGFILES = new Set(readdirSync(join(ROOT, "img", "rules")));
+const IMGFILES = new Set([...readdirSync(join(ROOT, "img", "rules")).filter(f => f != "fr"), ...readdirSync(join(ROOT, "img", "rules", "fr")).map(f => "fr/" + f)]);
 test("Abbildungen im Originaltext sind vorhanden", () => {
   const all = new Set(imgs(JSON.stringify(R)));
   assert.ok(all.size > 0, "keine Abbildungen in rules.json");
@@ -65,4 +71,18 @@ test("Abbildungen im Originaltext sind vorhanden", () => {
 test("Abbildungen in den deutschen Erklärungen stehen im Original", () => {
   const bad = Object.entries(LIBDE).flatMap(([k, X]) => imgs(JSON.stringify(X)).filter(f => !R[k] || !JSON.stringify(R[k]).includes(f)).map(f => `${k}: ${f}`));
   assert.deepEqual(bad, []);
+});
+
+// AIP Frankreich: Aufbau wie rules.json, jeder Abschnitt mit Titel, Text, Quelle und Kapitel
+test("AIP Frankreich: Aufbau", () => {
+  assert.match(A.sets["aip-fr"].rev, /^AIRAC \d{4}-\d{2}-\d{2}$/);
+  const ks = Object.keys(A.rules);
+  assert.ok(ks.length > 90, `nur ${ks.length} Abschnitte`);
+  for (const k of ks) {
+    const r = A.rules[k];
+    assert.match(k, /^FR ENR \d\.\d+/);
+    assert.ok(r.t && Array.isArray(r.x) && r.x.length && r.s && A.toc[r.h], k);
+    assert.ok(!J.rules[k], `${k} auch in rules.json`);
+  }
+  for (const k of ["FR ENR 1.2.2", "FR ENR 1.2.5", "FR ENR 5.1-1", "FR ENR 2.1"]) assert.ok(A.rules[k], k);
 });
