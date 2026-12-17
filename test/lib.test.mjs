@@ -23,6 +23,7 @@ const R = J.rules;
 const SETS = {
   SERA: k => /^((AMC|GM)\d* )?SERA[. ]/.test(k) || k == "SERA App.1",
   "Part-NCO": k => /(^|\s)NCO\./.test(k) || k == "Annex I",
+  "Part-CAT": k => /(^|\s)CAT\./.test(k) || k == "Annex I",
 };
 const COMPLETE = (process.env.LIB_COMPLETE || readFileSync(join(ROOT, "lib", "complete.txt"), "utf8")).split(/\s+/).filter(Boolean);
 
