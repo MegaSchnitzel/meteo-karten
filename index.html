@@ -232,6 +232,17 @@ b.rule small{font:600 13px/1.2 system-ui,sans-serif;letter-spacing:.06em;color:v
 .lpb{height:6px;background:var(--p2);border-radius:3px;margin:5px 0 3px;overflow:hidden}.lpb i{display:block;height:100%;background:var(--cy)}.lpb i.hit{background:var(--gr)}
 .lpg{display:flex;align-items:center;gap:4px}.lpg button{width:34px;height:34px;padding:0;font-size:18px}.lpg span{min-width:26px;text-align:center;font-variant-numeric:tabular-nums}
 .lpl{color:var(--gr);border-color:var(--gr);padding:8px 12px;min-width:76px}.lpl small{display:block;font-size:12px}.lpl:disabled{opacity:.6}
+.ac-svg{width:100%;max-width:420px;display:block;margin:0 auto}.ac-tk{stroke:var(--line);stroke-dasharray:2 3}.ac-tt{fill:var(--mut);font:11px Barlow,system-ui,sans-serif}.ac-gr{fill:#8b5a2b;opacity:.7}.ac-c{fill:var(--mut);font:600 12px Barlow,system-ui,sans-serif}
+.ac-b{cursor:pointer;--c:var(--mut)}.ac-b rect{fill:color-mix(in srgb,var(--c) 22%,var(--p));stroke:var(--c);stroke-width:1.5}.ac-b.on rect{stroke-width:3;fill:color-mix(in srgb,var(--c) 38%,var(--p))}.ac-b:focus-visible{outline:none}.ac-b:focus-visible rect{stroke:var(--ink);stroke-width:3}
+.ac-b .ac-k{fill:var(--c);font:700 24px 'Barlow Condensed',Barlow,system-ui,sans-serif}.ac-b .ac-s{fill:var(--ink);font:10.5px Barlow,system-ui,sans-serif}
+.ac-A,.ac-B{--c:var(--rd)}.ac-C{--c:var(--mg)}.ac-D{--c:var(--cy)}.ac-E{--c:var(--am)}.ac-F,.ac-G{--c:var(--gr)}
+.ac-l{fill:var(--mut);background:var(--mut)}.ac-lg{fill:var(--gr);background:var(--gr)}.ac-la{fill:var(--am);background:var(--am)}.ac-lr{fill:var(--rd);background:var(--rd)}
+i.ac-l,span.ac-l{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:8px;vertical-align:-1px}
+.ac-pick{display:flex;gap:8px;justify-content:center;margin-top:8px}.ac-p{display:flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:8px;background:var(--p2);color:var(--ink);padding:8px 14px;min-height:44px}.ac-p b{font:700 20px 'Barlow Condensed',system-ui;color:var(--c)}.ac-p i{margin:0}.ac-p.on{border-color:var(--c);box-shadow:inset 0 -2px var(--c)}
+.ac-card{border-color:var(--c)}.ac-h{display:flex;align-items:center;gap:14px}.ac-h b{font:700 54px/1 'Barlow Condensed',system-ui;color:var(--c)}.ac-v{font:700 20px 'Barlow Condensed',system-ui;display:flex;align-items:center}.ac-vg{color:var(--gr)}.ac-va{color:var(--am)}.ac-vr{color:var(--rd)}.ac-v i{width:16px;height:16px}
+.ac-t{font-size:16px;line-height:1.45;margin:8px 0}.ac-x{font-size:14.5px;line-height:1.45;border-top:1px solid var(--line);padding-top:8px}.ac-card h4{margin:12px 0 0;font-size:15px}
+.ac-z{display:grid;gap:8px}@media(min-width:768px){.ac-z{grid-template-columns:1fr 1fr}}.ac-zn{margin:0}.ac-zn h4{margin:0 0 6px;display:flex;align-items:center}.ac-zn p{margin:0 0 6px;font-size:14.5px;line-height:1.45}.ac-zn small{color:var(--mut)}
+.ac-all p{margin:8px 0;font-size:14.5px;line-height:1.4}.ac-fig{padding:10px}#acc{margin-top:8px}
 </style>
 <main>
 <header><h1>Flugausbildung</h1><button id="gear" aria-label="Einstellungen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button></header>
@@ -273,7 +284,7 @@ b.rule small{font:600 13px/1.2 system-ui,sans-serif;letter-spacing:.06em;color:v
 </main>
 <div id="rd" hidden role="dialog" aria-modal="true" aria-labelledby="rdh"><div class="rdi"><header class="rdt"><h2 id="rdh"></h2><button id="rdx">Schließen</button></header><div id="rdb"></div></div></div>
 <div id="toast" role="status"></div>
-<script src="cards.js"></script><script src="explain.js"></script><script src="national.js"></script><script src="lib/de-sera.js"></script><script src="lib/de-nco.js"></script><script src="lib/de-cat.js"></script><script src="lib/de-aipfr.js"></script>
+<script src="cards.js"></script><script src="explain.js"></script><script src="national.js"></script><script src="lib/airspace.js"></script><script src="lib/de-sera.js"></script><script src="lib/de-nco.js"></script><script src="lib/de-cat.js"></script><script src="lib/de-aipfr.js"></script>
 <script src="app.js"></script><script src="prep.js"></script>
 <script>/* Neue Version sofort laden: wenn ein neuer Offline-Speicher übernimmt, Seite einmal neu laden */
 if("serviceWorker" in navigator){const had=!!navigator.serviceWorker.controller;let done=0;
