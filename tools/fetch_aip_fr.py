@@ -17,8 +17,8 @@ OUT = os.path.join(ROOT, "data", "aip-fr.json")
 IMGDIR = os.path.join(ROOT, "img", "rules", "fr")
 SIA = "https://www.sia.aviation-civile.gouv.fr"
 UA = {"User-Agent": "Mozilla/5.0 (meteo-karten AIP fetch)"}
-PAGES = [f"1.{i}" for i in range(1, 15)] + ["2.1", "2.2", "3.0", "3.1", "3.2", "3.3", "3.4",
-         "4.1", "4.2", "4.3", "4.4", "4.5", "5.1", "5.2", "5.3", "5.4", "5.5", "5.6", "5.7", "6.1", "6.2"]
+PAGES = [("ENR", f"1.{i}") for i in range(1, 15)] + [("ENR", x) for x in ["2.1", "2.2", "3.0", "3.1", "3.2", "3.3", "3.4",
+         "4.1", "4.2", "4.3", "4.4", "4.5", "5.1", "5.2", "5.3", "5.4", "5.5", "5.6", "5.7", "6.1", "6.2"]] + [("AD", "1.1"), ("AD", "1.7")]
 VOID = {"br", "img", "col", "hr", "meta", "link", "input"}
 MON = ["JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC"]
 
@@ -135,7 +135,7 @@ def ws(x):
     return x.strip()
 
 
-def sections(html, fn):
+def sections(html, fn, part="ENR"):
     """Abschnitte einer Seite: je Unterkapitel fn.N ein Abschnitt; Text vor dem ersten Unterkapitel gehört zum Kapitel fn."""
     p = Page(); p.feed(html)
     title, secs, cur, tab, tabno = None, [], None, None, None
@@ -149,8 +149,8 @@ def sections(html, fn):
         cur["x"].append(item)
     for row in p.rows:
         if row[0] == "h":
-            if re.match(r"ENR \d+\.\d+\b", row[1]) and title is None: title = row[1]
-            m = re.match(r"ENR " + re.escape(fn) + r"-(\S+)\s+(.*?)\s*(?:\|\|\s*(.*))?$", row[1])
+            if re.match(part + r" \d+\.\d+\b", row[1]) and title is None: title = row[1]
+            m = re.match(part + " " + re.escape(fn) + r"-(\S+)\s+(.*?)\s*(?:\|\|\s*(.*))?$", row[1])
             if m:  # Unterteil einer Liste, z. B. ENR 5.1-3
                 cur = {"n": f"{fn}-{m.group(1)}", "t": (m.group(3) or m.group(2)).strip(), "x": []}; secs.append(cur); tab = None
             continue
@@ -174,8 +174,8 @@ def sections(html, fn):
             if tab is None or tabno != tn:
                 tab = []; tabno = tn; add(tab)
             tab.append([re.sub(r"( / )+", " / ", c.replace("\n", " / ")).strip(" /") for c in r])
-    if title is None: raise SystemExit(f"ENR {fn}: keine Überschrift gefunden")
-    m = re.match(r"ENR \d+\.\d+\s+(.*?)\s*\|\|\s*(.*)", title)
+    if title is None: raise SystemExit(f"{part} {fn}: keine Überschrift gefunden")
+    m = re.match(part + r" \d+\.\d+\s+(.*?)\s*\|\|\s*(.*)", title)
     return (m.group(2) if m else title), (m.group(1) if m else ""), secs
 
 
@@ -195,12 +195,12 @@ def main():
     if os.path.exists(OUT):
         with open(OUT, encoding="utf-8") as f: old = json.load(f)
     rules, toc, used = {}, [], set()
-    for fn in PAGES:
-        url = B + f"FR-ENR-{fn}-fr-FR.html"
-        if a.dir: html = open(os.path.join(a.dir, f"ENR-{fn}.html"), encoding="utf-8").read()
+    for part, fn in PAGES:
+        url = B + f"FR-{part}-{fn}-fr-FR.html"
+        if a.dir: html = open(os.path.join(a.dir, f"{part}-{fn}.html"), encoding="utf-8").read()
         else: html = get(url).decode("utf-8")
-        en, fr, secs = sections(html, fn)
-        h = len(toc); toc.append(f"ENR {fn} {nice(en)}")
+        en, fr, secs = sections(html, fn, part)
+        h = len(toc); toc.append(f"{part} {fn} {nice(en)}")
         def img(m):
             src = m.group(1)
             if "image_pdf" in src.lower(): return ""          # nur ein PDF-Symbol vor einem Link
@@ -214,7 +214,7 @@ def main():
             used.add(name)
             return f"[[img:fr/{name}]]"
         for s in secs:
-            k = f"FR ENR {s['n']}"
+            k = f"FR {part} {s['n']}"
             x = []
             for it in s["x"]:
                 if isinstance(it, str): x.append(re.sub(r"\s*\[\[IMG:([^\]]+)\]\]\s*", lambda m: " " + img(m) + " ", it).strip())
@@ -222,7 +222,7 @@ def main():
             x = [t for t in x if t]
             if not x or all(isinstance(t, str) and re.match(re.escape(fn) + r"\s", t) and len(t) < 80 for t in x): continue  # nur die Kapitelüberschrift
             if k in rules: raise SystemExit(f"{k} doppelt")
-            rules[k] = {"t": nice(s["t"] or en), "x": x, "s": f"AIP France ENR {fn}", "h": h}
+            rules[k] = {"t": nice(s["t"] or en), "x": x, "s": f"AIP France {part} {fn}", "h": h}
     today = datetime.date.today().isoformat()
     changed = dict(old.get("changed", {}))
     for k, r in rules.items():
@@ -230,7 +230,7 @@ def main():
         # nur bei neuem AIRAC-Zyklus markieren (nicht, wenn nur dieses Werkzeug anders liest)
         if o and o.get("x") != r["x"] and old.get("airac") != airac: changed[k] = today
     if old.get("rules") == rules and old.get("airac") == airac: today = old.get("built", today)  # nichts Neues: Datei bleibt gleich
-    out = {"sets": {"aip-fr": {"rev": f"AIRAC {airac}", "source": "AIP France, partie ENR (SIA, eAIP)", "url": B + "FR-menu-fr-FR.html"}},
+    out = {"sets": {"aip-fr": {"rev": f"AIRAC {airac}", "source": "AIP France, Teile ENR und AD 1 (SIA, eAIP)", "url": B + "FR-menu-fr-FR.html"}},
            "airac": airac, "built": today, "changed": {k: v for k, v in changed.items() if k in rules}, "toc": toc, "rules": rules}
     with open(OUT, "w", encoding="utf-8") as f: json.dump(out, f, ensure_ascii=False, separators=(",", ":"))
     for n in os.listdir(IMGDIR) if os.path.isdir(IMGDIR) else []:

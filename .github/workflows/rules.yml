@@ -31,16 +31,19 @@ jobs:
       - name: Regeltext von der EASA holen
         id: fetch
         run: python3 tools/fetch_rules.py ${{ inputs.force && '--force' || '' }}
-      - name: AIP Frankreich (ENR) vom SIA holen
+      - name: AIP Frankreich (ENR und AD 1) vom SIA holen
         continue-on-error: true
         run: python3 tools/fetch_aip_fr.py
+      - name: Funk der VFR-Plätze (AD 1.6) und VAC-Links vom SIA holen
+        continue-on-error: true
+        run: python3 tools/fetch_aerodromes_fr.py
       - name: Speichern und Seite neu bauen
         id: commit
         run: |
-          if git diff --quiet -- data/rules.json data/aip-fr.json && [ -z "$(git status --porcelain img/rules)" ]; then echo "Keine Änderung"; exit 0; fi
+          if git diff --quiet -- data/rules.json data/aip-fr.json data/aerodromes-fr.json && [ -z "$(git status --porcelain img/rules)" ]; then echo "Keine Änderung"; exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/rules.json data/aip-fr.json img/rules
+          git add data/rules.json data/aip-fr.json data/aerodromes-fr.json img/rules
           git commit -m "Regeltexte: $(python3 -c 'import json;print(json.load(open("data/rules.json"))["rev"])')"
           git push
           echo "pushed=1" >> "$GITHUB_OUTPUT"
