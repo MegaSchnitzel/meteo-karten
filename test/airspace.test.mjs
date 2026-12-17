@@ -86,6 +86,33 @@ test("FL 195: VFR-Obergrenze und Klasse C darüber (SERA)", () => {
   assert.ok(AS.countries.DE.note.includes("SERA.5005(d)") && AS.countries.FR.note.includes("SERA.5005(d)"));
   for (const c of ["DE","FR"]) assert.ok(AS.countries[c].ticks.some(x => x[0] == 19500 && x[1] == "FL 195"));
 });
+vm.runInContext(rd("lib/abbr-fr.js"), ctx);
+test("Frankreich Blöcke: ENR 1.4.2, ENR 2.1, ENR 5.1, 5.2 belegen die Aussagen", () => {
+  const t2 = flat(FR["FR ENR 1.4.2"].x);
+  for (const s of ["terminal control area and airways", "control traffic areas (CTA)", "cross-border areas (CBA)", "temporary reserved areas (TRA)", "temporary segregated areas (TSA)", "restricted, dangerous and prohibited areas", "classified D", "classified E"]) assert.ok(t2.includes(s), s);
+  const rows = FR["FR ENR 2.1"].x;
+  const cta = rows[1].filter(r => r.length == 5 && /^FL 145 \/ -+ \/ FL 115$/.test(r[2]));
+  assert.ok(cta.length >= 30 && cta.some(r => r[1] == "D") && cta.some(r => r[1] == "C"));
+  assert.ok(flat(rows[1]).includes("CTA AJACCIO") && flat(rows[1]).includes("CTA AQUITAINE"));
+  const tma = rows[2].filter(r => r.length == 5 && /^[A-G]$/.test(r[1]));
+  assert.equal([...new Set(tma.map(r => r[1]))].sort().join(), "A,C,D,E");
+  assert.ok(flat(rows[2]).includes("TMA PARIS") && flat(rows[2]).includes("TMA VILLACOUBLAY") && flat(rows[2]).includes("TA : 5000 ft"));
+  let cur = "", aIn = new Set(); for (const r of rows[2]) { if (r.length == 2 || (r.length == 5 && !r[1] && !r[2])) cur = r[0]; if (r.length == 5 && r[1] == "A") aIn.add(cur.split(" ").slice(0, 2).join(" ")); }
+  assert.ok(aIn.has("TMA PARIS") && aIn.has("TMA VILLACOUBLAY"));
+  assert.ok(rows[2].some(r => r[1] == "D" && /^FL 115 \/ -+ \/ 2500ft AMSL/.test(r[2]) && /AJACCIO/.test(r[3])));
+  assert.ok(flat(FR["FR ENR 5.1-1"].x).includes("Entry prohibited H24"));
+  assert.ok(flat(FR["FR ENR 5.2-1"].x).includes("may be allowed to transit through it"));
+  for (const k of ["FR ENR 5.2-1", "FR ENR 5.2-2"]) assert.ok(flat(FR[k].x).includes("considered as impervious"));
+  const b = AS.fr.blocks.map(x => x.id).join(); assert.equal(b, "LTA,CTA,TMA,CTR,PRD,TRA");
+  assert.ok(AS.fr.blocks.find(x => x.id == "LTA").t.includes("FL 115 oder 3 000 ft"));
+});
+test("Abkürzungen: GEN 2.2 liefert EN und FR zu jeder Erklärung", () => {
+  const K = ctx.window.ABBRFR.k; assert.ok(ctx.window.ABBRFR.airac);
+  const EN = { FIR: "Flight information region", UIR: "Upper flight information region", UTA: "Upper control area", LTA: "Lower control area", CTA: "Control area", TMA: "Terminal control area", CTR: "Control zone", RMZ: "Radio mandatory zone", TMZ: "Transponder mandatory zone", TRA: "Temporary reserved area", TSA: "Temporary segregated area", CBA: "Cross Border Area", FL: "Flight level", AMSL: "Above mean sea level", ASFC: "Above surface", UNL: "Unlimited", ATZ: "Aerodrome traffic zone", TA: "Transition altitude" };
+  for (const [k, en] of Object.entries(EN)) assert.equal(K[k][0], en, k);
+  for (const [k] of AS.fr.gloss) if (k != "PRD") assert.ok(K[k] && K[k][0] && K[k][1], "GEN 2.2: " + k);
+  assert.ok(AS.fr.gloss.length >= 30);
+});
 test("Aufbau: Bänder lückenlos, Höhen aufsteigend", () => {
   for (const c of ["DE", "FR"]) for (const col of AS.countries[c].cols) { let last = 0; for (const [f, t] of col.bands) { assert.equal(f, last); assert.ok(t > f); last = t } }
   const s = AS.scale; for (let i = 1; i < s.length; i++) assert.ok(s[i][0] > s[i - 1][0] && s[i][1] > s[i - 1][1]);
