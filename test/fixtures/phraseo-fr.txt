@@ -1,0 +1,6200 @@
+##### phraseo_chap00_2017_pr_ambule_v2
+12 octobre 2017
+
+Direction des Opérations
+DSNA
+9 rue Champagne
+91205 Athis Mons Cedex
+
+PHRASÉOLOGIE
+Manuel de formation à la phraséologie
+à l’usage de la circulation aérienne générale
+À jour au 12 octobre 2017
+
+Édité et imprimé par :
+
+Service
+de l’Information
+Aéronautique
+8 avenue Roland Garros - CS 90048
+33693 Mérignac Cedex
+Tél. : +33 (0)5 57 92 56 68 - Fax : +33 (0)5 57 92 56 69
+E-mail : sia-direction@aviation-civile.gouv.fr
+Site : www.sia.aviation-civile.gouv.fr
+
+12 octobre 2017
+
+Manuel de formation à la phraséologie à l’usage
+de la circulation aérienne générale
+PRÉAMBULE
+Ce manuel de phraséologie est un document de référence pour la formation initiale
+et continue du personnel de la DSNA à l’École Nationale de l’Aviation Civile (ENAC),
+dans les centres en-route, les approches et les aérodromes.
+En conformité avec les procédures de radiotéléphonie à l’usage de la circulation
+aérienne générale incluses dans les règlements d’exécution (UE n°923/2012 modifié
+et n° 2016/1185) et dans l’arrêté du 11/12/2014 relatif à la mise en œuvre du règlement 923/2012, il a pour objectif de proposer, par des exemples, au personnel de la
+DSNA une phraséologie de référence correspondant aux situations les plus courantes. Cette phraséologie pourra être adaptée si les circonstances l’exigent, car il est
+impossible de donner des exemples portant sur toutes les situations concevables.
+L’utilisation systématique de cette phraséologie de référence dans les situations les
+plus courantes développe des automatismes garants d’une bonne compréhension
+des messages radiotéléphoniques et, par suite, d’une gestion plus sûre des aéronefs
+en vol comme au sol.
+Il découle essentiellement des AMC EASA et des textes suivants :
+- Annexe à la décision de l’EASA 2016-023-R/AMC 1 SERA 14001
+- Altmoc DSNA/DSAC 2017/06/06 - SERA - AMOC FR N°01
+- Appendice 1 de l’arrêté du 1102/2014 modifié
+- Consignes DO en vigueur
+
+3
+
+
+##### phraseo_chap01_v12
+CHAPITRE 1
+GÉNÉRALITÉS
+
+13
+
+1 - A - INTRODUCTION
+
+L’utilisation d’une phraséologie adaptée lors des communications
+radiotéléphoniques entre les agents des organismes de la circulation aérienne
+et les pilotes est essentielle à l’écoulement sûr, rapide et ordonné du trafic
+aérien.
+La présente phraséologie, conforme aux procédures de radiotéléphonie à
+l’usage de la circulation aérienne générale, doit être utilisée en complément
+des expressions conventionnelles.
+
+15
+
+1 - B - TEXTES RÉGLEMENTAIRES
+
+Lorsqu’il est fait référence à des textes réglementaires, ces derniers sont, bien
+entendu, en vigueur à la seule date de parution du présent manuel. Ces
+références devront donc, si nécessaire, être actualisées.
+Les sigles utilisés sont les suivants :
+• RDA : Règles de l’air ;
+• SCA : Services de la Circulation Aérienne ;
+• RCA3 : Organismes de la Circulation Aérienne ;
+• RTA : Règlement des Transports Aériens ;
+• CHEA : Conditions d’Homologation et Procédures d’Exploitation des
+Aérodromes.
+
+16
+
+1 - C - CLÉS DE LECTURE
+
+Dans le présent document, le mot “contrôleur” est un terme générique.
+Dans le cadre du service du contrôle de la circulation aérienne, il ne peut
+désigner qu’un contrôleur de la circulation aérienne.
+Le symbole
+
+indique une communication d’un pilote.
+
+Le symbole
+
+indique une communication d’un contrôleur.
+
+Le symbole
+indique une communication d’un agent coordonnant le tractage
+d’un aéronef.
+Les traductions en langue anglaise sont en italique. Dans certains cas, à des
+fins opérationnelles, elles ne sont pas toujours la traduction littérale de la
+version française.
+Les expressions qui apparaissent sur fond grisé sont à lire comme des échanges
+pilote-contrôleur.
+
+17
+
+1 - C - CLÉS DE LECTURE
+1 - C1 - NOMBRES
+
+Tous les nombres sont soulignés.
+Ils sont, par convention, à lire comme dans les exemples suivants :
+1
+12
+12
+123
+12 35
+7 37
+
+unité
+unité deux
+douze
+cent vingt-trois
+douze trente-cinq
+sept trente-sept
+
+one
+one two
+twelve
+one hundred twenty-three
+twelve thirty-five
+seven thirty-seven
+
+Lorsque un nombre représentant une fréquence comporte une virgule, cette
+dernière s'énonce décimale/ decimal.
+
+18
+
+1 - C - CLÉS DE LECTURE
+1 - C2 - LETTRES ET MOTS
+
+- des lettres majuscules et espacées par un tiret bas sont à épeler
+alphabétiquement :
+I_L_S se dit i, l, s/ i, l, s
+- des lettres majuscules et soulignées sont à épeler selon le code d’épellation
+figurant dans l’annexe à l’arrêté relatif aux procédures de radiotéléphonie
+à l’usage de la circulation aérienne générale :
+A B se dit alpha bravo/ alpha bravo
+- une suite de lettres majuscules non soulignées se lit comme le mot ainsi formé :
+MERLU se dit merlu/ merlu
+
+19
+
+1 - C - CLÉS DE LECTURE
+1 - C3 - AIDES DE RADIONAVIGATION
+
+Lorsqu’un nom en langage clair a été attribué à une aide de radionavigation,
+c’est ce nom qu’il faut utiliser. Cette aide est présentée sous la forme d’une
+suite de lettres majuscules, entre guillemets.
+Exemple : “MTL” se dit : Montélimar/ Montélimar
+Note : il s’agit ici du VOR de Montélimar Ancône.
+Note : En cas de difficulté de compréhension, l'indicatif de l'aide radio est épelé comme lorsqu'un
+nom en langage clair n'a pas été attribué
+
+En l’absence de nom en langage clair, une aide de radionavigation est présentée
+sous la forme d’une suite de lettres majuscules et soulignées.
+Dans ce cas, le nom de l’aide radio doit être épelé selon le code d’épellation
+figurant dans l’annexe à l’arrêté relatif aux procédures de radiotéléphonie à
+l’usage de la circulation aérienne générale.
+Exemple :
+
+B L M se dit : Bravo Lima Mike/ Bravo Lima Mike
+
+Note : il s’agit ici d’un VOR/DME auquel un nom en langage clair n’a pas été attribué.
+
+20
+
+1 - D - ÉNONCIATION DE CERTAINS SIGLES USUELS
+
+Énonciation Française
+
+Énonciation Anglaise
+
+ACAS
+
+A_CAS
+
+A_CAS
+
+ACC
+
+A_C_C
+
+A_C_C
+
+AFIS
+
+A_FIS
+
+A_FIS
+
+APP
+
+Approche
+
+Approach
+
+ATFM
+
+A_T_F_M
+
+A_T_F_M
+
+ATIS
+
+A_TIS
+
+A_TIS
+
+ATS
+
+A_T_S
+
+A_T_S
+
+CAVOK
+
+CAV_O_Kay
+
+CAV_O_Kay
+
+Cb
+
+Ci_Bi/Cumulonimbus/Cunimb
+
+CB
+
+CCR
+
+C_C_R
+
+-
+
+CDO
+
+C_D_O
+
+C_D_O
+
+CTOT
+
+C_TOT/C_T_O_T
+
+C_TOT/C_T_O_T
+
+DME
+
+D_M_E
+
+D_M_E
+
+ELT
+
+prononciation anglaise
+
+E_L_T
+
+FIR
+
+FIR
+
+F_I_R
+
+HAP
+
+H_A_P
+
+Expected approach time
+
+HF
+
+H_F
+
+H_F
+
+IFR
+
+I_F_R
+
+I_F_R
+
+ILS
+
+I_L_S
+
+I_L_S
+
+IMC
+
+I_M_C
+
+I_M_C
+
+LVP
+
+L_V_P
+
+Low visibility procedures
+
+MSAW
+
+prononciation anglaise
+
+M_SAW
+
+NDB
+
+N_D_B
+
+N_D_B
+
+NM
+
+Nautiques
+
+Miles
+
+NOTAM
+
+NOTAM
+
+NOTAM
+21
+
+1 - D - ÉNONCIATION DE CERTAINS SIGLES USUELS
+
+Énonciation Française
+
+Énonciation Anglaise
+
+QFE
+
+Q_F_E
+
+Q_F_E
+
+QFU
+
+Q_F_U/Piste en service
+
+Runway in use
+
+QNH
+
+Q_N_H
+
+Q_N_H
+
+RNAV
+
+R_NAV
+
+R_NAV
+
+RVR
+
+R_V_R
+
+R_V_R
+
+RVSM
+
+R_V_S_M
+
+R_V_S_M
+
+SIV
+
+S_I_V
+
+-
+
+SSR
+
+S_S_R
+
+S_S_R
+
+TCAS
+
+T_CAS
+
+T_CAS
+
+TMA
+
+T_M_A
+
+T_M_A
+
+TWR
+
+Tour
+
+Tower
+
+UHF
+
+U_H_F
+
+U_H_F
+
+UIR
+
+U_I_R
+
+U_I_R
+
+UTC
+
+U_T_C
+
+U_T_C
+
+VFR
+
+V_F_R
+
+V_F_R
+
+VHF
+
+V_H_F
+
+V_H_F
+
+VMC
+
+V_M_C
+
+V_M_C
+
+VOR
+
+VOR/V_O_R
+
+V_O_R
+
+VPT
+
+V_P_T
+
+V_P_T
+
+22
+
+1 - E - TRANSMISSION DES NOMBRES
+
+Les exemples ci-dessous sont conformes aux règles du § 6.2 (Transmission des
+nombres) de l’arrêté relatif aux procédures de radiotéléphonie à l’usage de
+la circulation aérienne générale.
+Il est rappelé que dès que la lisibilité des transmissions n’est pas satisfaisante
+et/ou en cas d’ambiguïté, les nombres sont transmis par énonciation de chacun
+des chiffres qui les composent.
+Exemple :
+
+ÉLÉMENT
+
+Altitude
+
+Altitude
+
+3500 pieds :
+3500 feet :
+
+trois cinq zéro zéro
+three five zero zero
+
+FRANÇAIS
+
+ANGLAIS
+
+150 pieds : cent cinquante
+455 pieds : quatre cent cinquante-cinq
+3500 pieds : trois mille cinq cents
+12000 pieds : douze mille
+
+150 feet : one five zero
+455 feet : four five five
+3500 feet : three thousand five hundred
+12000 feet : one two thousand
+
+Calage altimétrique QNH 1022 : mille vingt-deux
+
+QNH 1022 : one zero two two
+
+Cap absolu
+
+cap 180 : cent quatre-vingts
+cap 100 : cent
+
+heading 180 : one eight zero
+heading 100 : one hundred
+
+Cap relatif
+
+tournez à droite 15 degrés : quinze
+tournez à droite 10 degrés : dix
+
+turn right 15 degrees : one five
+turn right 10 degrees : one zero
+
+Code horaire
+
+trafic 11 heures : onze heures
+
+traffic 11 o'clock : eleven o'clock
+
+Code transpondeur transpondeur 3254 : trente-deux,
+cinquante-quatre
+
+23
+
+squawk 3254 : three two five four
+
+1 - E - TRANSMISSION DES NOMBRES
+
+ÉLÉMENT
+
+FRANÇAIS
+
+ANGLAIS
+
+45 NM : quarante-cinq
+850 mètres : huit cent cinquante
+
+45 NM : four five
+850 metres : eight five zero
+
+100 m : cent
+1000 m : mille
+
+100 m : one hundred
+1000 m : one thousand
+
+Heure
+
+10h55 : cinquante-cinq
+ou dix cinquante-cinq
+
+10h55 : five five
+one zero five five
+
+Niveau de vol
+
+niveau 100 : cent
+niveau 180 : cent quatre-vingts
+niveau 240 : deux quarante
+ou deux cent quarante
+
+level 100 : one hundred
+level 180 : one eight zero
+level 240 : two four zero
+
+Piste
+
+piste 15 : quinze
+piste 05 : zéro cinq
+
+runway 15 : one five
+runway 05 : zero five
+
+Radiale
+
+radiale 182 : cent quatre-vingt-deux
+
+radial 182 : one eight two
+
+Température
+
+0°C : zéro
+18°C : dix-huit
+- 15°C : moins quinze
+
+0°C : zero
+18°C : one eight
+- 15°C : minus one five
+
+Vent
+
+180/10 : cent quatre-vingts degrés,
+dix nœuds
+
+180/10 : one eight zero degrees,
+one zero knots
+
+Vitesse
+
+vitesse 250 nœuds : deux cent cinquante
+vitesse 200 nœuds : deux cents
+Mach 0.84 : quatre-vingt-quatre
+Mach 1.05 : unité décimale zéro cinq
+
+speed 250 knots : two five zero
+speed 200 knots : two hundred
+Mach 0.84 : eight four
+Mach 1.05 : one decimal zero five
+
+Vitesse verticale
+
+taux 1500 pieds/min : mille cinq cents
+
+rate 1500 feet/min : one
+thousand five hundred
+
+Distance
+
+24
+
+1 - F - BONNES PRATIQUES
+
+Le plan d’action européen pour la sécurité des communications Air-Sol
+(EAPAGCS – European Action Plan for Air Ground Communication Safety) est le
+résultat de l’effort conjoint de différentes organisations représentant
+l’ensemble des acteurs aériens : IFATCA (International Federation of Air Traffic Controllers
+Assocations), FSF (Flight Safety Foundation), ECA (European Cockpit Association),
+ERA (European Regions Airline Association) et EUROCONTROL.
+L’EAPAGCS a permis d’identifier une majorité de « bonnes pratiques » qui contribuent à
+l’amélioration de la sécurité aérienne.
+Les contrôleurs aériens seront en particulier attentifs aux bonnes pratiques
+suivantes.
+Elément non standard
+Mettre l’accent, en le répétant, sur tout élément non standard d’un message pour
+garantir sa bonne compréhension.
+Exemple :
+Citron Air 32 45, tournez à droite, je répète à droite cap 2 7 0
+
+Citron Air 3 2 4 5, turn right, I say again right heading 2 7 0
+Transmission d’une fréquence :
+Ne pas délivrer dans une même clairance une fréquence et d’autres éléments (par exemple un niveau)
+Exemple :
+Citron Air 32 45, montez niveau 1 8 0
+Montons niveau 1 8 0, Citron Air 32 45,
+
+puis
+Citron Air 32 45, contactez Paris 133 décimale 3 7 5
+
+«Citron Air 3 2 4 5, climb level 1 8 0»
+«Climbing level 1 8 0, Citron Air 3 2 4 5»
+puis
+«Citron Air 3 2 4 5, contact Paris 1 3 3 decimal 3 7 5»
+
+24 a
+
+1 - F - BONNES PRATIQUES
+
+Confusion d’indicatifs d’appel :
+Au premier contact d’un aéronef dont l’indicatif prête à confusion avec celui d’un
+autre aéronef déjà sur la fréquence, informer les pilotes d’une possible confusion
+d’indicatifs. Prononcer les indicatifs d’appel lentement et distinctement.
+Exemple :
+Citron Air 32 45, attention, indicatif Orange Air 32 45 également sur la fréquence
+Citron Air 3 2 4 5, caution, callsign Orange Air 3 2 4 5 also on
+frequency
+
+Transmissions simultanées :
+
+Si après avoir délivré une clairance, des transmissions simultanées sont
+suspectées, demander aux pilotes supposés de retransmettre leurs
+messages et s’assurer qu’aucun pilote ne s’est conformé à une clairance
+qui ne lui était pas destinée.
+
+24 b
+
+25
+
+
+##### phraseo_chap03_v12
+CHAPITRE 3
+DÉROULEMENT CHRONOLOGIQUE
+D’UN VOL
+
+31
+
+3 - A - PRÉVOL
+3 - A1 - GÉNÉRALITÉS
+
+E XPRESSIONS
+Demandons paramètres pour le
+départ
+Requesting departure information
+Demandons heure exacte
+Requesting time check
+
+Il est 10 heures 22
+Time 1 0 2 2
+
+Avez-vous notre plan de vol pour
+L F M L?
+Do you have our flight plan
+destination L F M L ?
+Niveau de transition 5 0
+Transition level 5 0
+
+E XEMPLE
+Saint-Ex Prévol, Citron Air 32 45, demandons paramètres pour
+le départ.
+Citron Air 32 45, piste 36 droite, vent 240 degrés 10 nœuds,
+visibilité 5 kilomètres, température 1 6, point de rosée 1 4,
+Q_N_H 1 0 2 0, Q_F_E 1 0 0 9, niveau de transition 5 0, il est
+10 heures 22.
+Piste 36 droite, Q_N_H 1 0 2 0, Citron Air 32 45.
+
+Saint-Ex Delivery, Citron Air 3 2 4 5, requesting departure information.
+Citron Air 3 2 4 5, runway 3 6 right, wind 2 4 0 degrees 1 0 knots, visibility
+5 kilometres, temperature 1 6, dew point 1 4, Q_N_H 1 0 2 0, Q_F_E 1 0 0 9,
+transition level 5 0, time 1 0 2 2.
+Runway 3 6 right, Q_N_H 1 0 2 0, Citron Air 3 2 4 5.
+
+32
+
+3 - A - PRÉVOL
+3 - A2a - MISE EN ROUTE - CLAIRANCE INITIALE - SID
+
+E XPRESSIONS
+Mise en route approuvée
+Start-up approved
+
+Demandons mise en route
+Requesting start-up
+
+Mise en route approuvée
+C_T_ O_T 0 9 30
+Start-up approved
+C_TOT 0 9 3 0
+Prévoyez mise en route 15 0 5
+Expect start-up time 1 5 0 5
+Prévoyez envol 10 10
+Expect airborne time 1 0 1 0
+
+E XEMPLE n°1
+Mérignac Prévol, Citron Air 32 45, en D 8, demandons mise en
+route pour Lyon, information L.
+Citron Air 32 45, mise en route approuvée, C_T_O_T 12 50,
+départ Sauveterre 3 A, niveau 1 1 0, transpondeur 23 20.
+Roger, mise en route approuvée, C_T_O_T 12 50, Sauveterre 3 A,
+niveau 1 1 0, transpondeur 23 20, Citron Air 32 45.
+Citron Air 32 45, correct, rappelez prêt pour repoussage sur
+Mérignac Sol 121, 9.
+
+Mérignac Delivery, Citron Air 3 2 4 5, stand D 8, requesting start-up,
+destination Lyon, information L.
+Citron Air 3 2 4 5, start-up approved, C_TOT 1 2 5 0,
+Sauveterre 3 A departure, level 1 1 0, squawk 2 3 2 0.
+Roger, start-up approved, C_TOT 1 2 5 0, Sauveterre 3 A, level 1 1 0,
+squawk 2 3 2 0, Citron Air 3 2 4 5.
+Citron Air 3 2 4 5, correct, report ready for push-back with Mérignac Ground 1 2 1, 9.
+
+33
+
+3 - A - PRÉVOL
+3 - A2b - MISE EN ROUTE - CLAIRANCE INITIALE - SID
+
+E XEMPLE n°2
+Saint-Étienne Tour, Citron Air 32 45, demandons mise en route.
+Citron Air 32 45, prévoyez mise en route 18 10 cause trafic à
+l'arrivée.
+
+Saint-Etienne Tower, Citron Air 3 2 4 5, requesting start-up.
+Citron Air 3 2 4 5, expect start-up time 1 8 1 0 due inbound traffic.
+
+34
+
+3 - A - PRÉVOL
+3 - A2c - MISE EN ROUTE - CLAIRANCE INITIALE - NON RNAV
+
+E XEMPLE n°1
+• En cas de non capacité RNAV1 (RNAV zone terminale)
+
+Citron Air 32 45, impossible R_NAV zone terminale.
+Citron Air 32 45, prévoyez un départ conventionnel.
+
+Citron Air 3 2 4 5, unable R_NAV terminal area.
+Citron Air 3 2 4 5, expect conventional departure.
+
+• En cas de doute du contrôleur sur la capacité RNAV confirmé par le pilote
+
+Citron Air 32 45, confirmez si capable départ R_NAV BASIP 5 Z.
+Départ BASIP 5 Z impossible cause équipement, Citron Air 32 45.
+Citron Air 32 45, roger, mise en route approuvée, prévoyez
+départ BASIP 5 B.
+
+Citron Air 3 2 4 5, confirm if able R_NAV BASIP 5 Z departure.
+Unable BASIP 5 Z departure due equipment, Citron Air 3 2 4 5.
+Citron Air 3 2 4 5, roger, start-up approved, expect BASIP 5 B departure.
+
+34 a
+
+Page laissée intentionnellement blanche
+
+34 b
+
+3 - B - CIRCULATION AU SOL
+3 - B1 - REPOUSSAGE
+
+E XPRESSIONS
+Demandons repoussage
+Requesting push-back
+Repoussage approuvé
+Push-back approved
+Repoussage approuvé en fonction de...
+... push-back approved accordingly
+Repoussage au moteur
+Power back
+
+E XEMPLE
+Mérignac Sol, Citron Air 32 45, demandons repoussage.
+Citron Air 32 45, repoussage approuvé en fonction du Boeing 7
+37 passant derrière vous.
+
+Mérignac Ground, Citron Air 3 2 4 5, requesting push-back.
+Citron Air 3 2 4 5, Boeing 7 3 7 taxiing behind you, push-back approved
+accordingly.
+
+35
+
+3 - B - CIRCULATION AU SOL
+3 - B2a - ROULAGE
+
+E XPRESSIONS
+Demandons roulage
+Requesting taxi
+Roulez point d'arrêt piste 27
+Taxi holding point runway 2 7
+
+Roulons point d'arrêt piste 27
+Taxiing holding point runway 2 7
+
+Tournez deuxième taxiway gauche
+Turn second left
+Roulez via A 3
+Taxi via A 3
+
+Roulons via taxiway A 3
+Taxiing via taxiway A 3
+
+Roulez via piste 29
+Taxi via runway 2 9
+
+Roulons via piste 29
+Taxiing via runway 2 9
+
+Suivez
+Follow
+Roulez avec précaution
+Taxi with caution
+Accélérez le roulage
+Expedite taxi
+Ralentissez
+Taxi slower
+Placez-vous sur l'aire d'attente
+Taxi onto holding bay
+Roulez parking
+Taxi apron
+Remontez piste 27
+Backtrack runway 2 7
+
+Remontons piste 27
+Backtracking runway 2 7
+
+36
+
+3 - B - CIRCULATION AU SOL
+3 - B2b - ROULAGE
+
+E XEMPLE
+Cas d’un vol IFR
+Citron Air 32 45, demandons roulage.
+Citron Air 32 45, laissez passer l'Airbus d'Air France venant de
+votre droite, roulez point d'arrêt piste 27 via B 7.
+Airbus en vue, laissons le passage, roulons point d'arrêt piste 27
+via B 7, Citron Air 32 45.
+
+Citron Air 3 2 4 5, requesting taxi.
+Citron Air 3 2 4 5, give way to Air France Airbus coming from your right, taxi
+holding point runway 2 7 via B 7.
+Airbus in sight, giving way, taxiing holding point runway 2 7 via B 7,
+Citron Air 3 2 4 5.
+Cas d’un vol VFR
+Etampes tour, F B X, bonjour.
+F B X, Etampes tour, bonjour,
+F B G B X, T B .10, parking club, demandons consignes roulage
+pour vol à destination de Guéret avec information B
+F B X, roulez aire d’attente 24 et rappelez prêt.
+Roulons aire d’attente 24 et rappelons prêt, F B X.
+
+Etampes tower, F B X, good day.
+F B X, Etampes tower, good day,
+F B G B X, T B .10, club apron, requesting taxi clearance flight to Guéret with information B
+F B X, taxi holding area 2 4 and report ready.
+Taxiing holding area 2 4 and will report ready, F B X.
+
+37
+
+3 - B - CIRCULATION AU SOL
+3 - B3 - MAINTIEN DE POSITION
+
+E XPRESSIONS
+a) Cas général
+Maintenez position
+Hold position
+
+Maintenons position
+Holding position
+
+Maintenez position avant la
+prochaine intersection
+Hold position before next
+intersection
+
+Maintenons position avant la
+prochaine intersection
+Holding position before next
+intersection
+
+E XEMPLE
+Citron Air 32 45, maintenez position avant la prochaine intersection
+pour
+laisser passer l'Airbus 321.
+Maintenons position avant la prochaine intersection, Citron Air 32 45.
+
+Citron Air 3 2 4 5, hold position before next intersection to give way to the Airbus 3 2 1.
+
+Holding position before next intersection, Citron Air 3 2 4 5.
+
+b) Avant une piste
+Le mot "position/position" ne doit pas figurer dans le message.
+Maintenez point d’arrêt C1
+Maintain holding point C1
+
+Maintenons point d’arrêt C1
+Maintaining holding point C1
+
+ou
+
+ou
+
+Maintenez point d’arrêt piste 27
+Maintain holding point runway 2 7
+
+Maintenons point d’arrêt piste 27
+Maintaining holding point
+runway 2 7
+
+38
+
+3 - B - CIRCULATION AU SOL
+3 - B4 - TRAVERSÉE DE PISTE
+
+E XPRESSIONS
+Demandons à traverser piste 36 gauche
+Requesting to cross runway 3 6 left
+
+Traversez piste 36 gauche
+Cross runway 3 6 left
+
+Traversons piste 36 gauche
+Crossing runway 3 6 left
+
+Accélérez traversée piste 36 gauche
+Expedite crossing runway 3 6 left
+
+Accélérons traversée piste 36 gauche
+Expediting crossing runway 3 6 left
+
+E XEMPLE
+Citron Air 32 45, accélérez traversée piste 36 gauche, trafic D_C
+10,
+4 nautiques en finale, rappelez piste dégagée.
+Accélérons traversée piste 36 gauche, rappellerons piste
+dégagée,
+Citron Air 32 45.
+
+Citron Air 3 2 4 5, expedite crossing runway 3 6 left, traffic D_C 10, 4 miles on
+final, report runway vacated.
+Expediting crossing runway 3 6 left, will report runway vacated, Citron Air 3 2 4 5.
+
+39
+
+3 - B - CIRCULATION AU SOL
+3 - B5 - TRACTAGE
+
+E XPRESSIONS
+Demandons tractage
+Requesting tow
+Tractage approuvé
+Tow approved
+
+Tractons
+Towing
+
+Tractage approuvé via A 5
+Tow approved via A 5
+
+Tractons via A 5
+Towing via A 5
+
+E XEMPLE
+Saint-Ex Sol, bonjour, F G E.
+F G E, j'écoute.
+Parking D 1, demandons tractage pour la zone de frêt, F G E.
+F G E, tractage approuvé via taxiway T F, rappelez tractage
+terminé.
+Tractons via taxiway T F, F G E.
+
+Saint-Ex Ground, good morning, F G E.
+F G E, pass your message.
+Stand D 1, requesting tow to cargo area, F G E.
+F G E, tow approved via T F, report tow terminated.
+Towing via T F, F G E.
+
+40
+
+3 - C - ALIGNEMENT - DÉCOLLAGE
+3 - C1a - PRÉPARATIFS AU DÉPART
+
+E XPRESSIONS
+Rappelez prêt au départ
+Report ready for departure
+Êtes-vous prêt pour un départ immédiat ?
+Are you ready for immediate departure ?
+Êtes-vous prêt pour un départ dans
+moins de deux minutes ?
+Are you ready for departure
+within two minutes ?
+
+Demandons un départ à partir du
+taxiway B 1, quelle est la distance
+disponible ?
+Requesting departure from taxiway
+B 1, say distance available.
+Affirme, 1800 mètres disponibles,
+roulez point d’arrêt taxiway B 1.
+Affirm, 1 8 0 0 metres available,
+taxi holding point taxiway B 1.
+
+41
+
+3 - C - ALIGNEMENT - DÉCOLLAGE
+3 - C1b - PRÉPARATIFS AU DÉPART
+
+E XEMPLE
+Citron Air 32 45, êtes-vous prêt pour un départ dans moins de
+deux minutes ?
+Négatif, Citron Air 32 45.
+
+Citron Air 3 2 4 5, say if ready for departure within two minutes.
+Negative, Citron Air 3 2 4 5.
+
+42
+
+3 - C2a - ALIGNEMENT
+
+E XPRESSIONS
+Alignez-vous piste 33 droite et
+attendez.
+Line up runway 3 3 right and wait.
+
+Nous alignons piste 33 droite et
+attendons.
+Lining up runway 3 3 right
+and waiting.
+
+Remontez piste 0 4, alignez-vous et
+attendez.
+Backtrack runway 0 4, line up and
+wait.
+
+Remontons piste 0 4, nous alignons
+et attendons.
+Backtracking runway 0 4, lining up
+and waiting.
+
+Alignez-vous piste 23 et attendez,
+trafic au départ piste sécante.
+Line up runway 2 3 and wait,
+traffic departing intersecting runway.
+
+Nous alignons piste 23
+et attendons.
+Lining up runway 2 3 and waiting.
+
+E XEMPLE
+Citron Air 32 45, alignez-vous piste 33 gauche et attendez,
+finale en cours piste parallèle.
+Nous alignons piste 33 gauche et attendons, Citron Air 32 45.
+
+Citron Air 3 2 4 5, line up runway 3 3 left and wait, traffic on final parallel
+runway.
+Lining up runway 3 3 left and waiting, Citron Air 3 2 4 5.
+
+43
+
+3 - C2b - ALIGNEMENT : cas de plusieurs voies de circulation
+
+E MPLOI
+• Utilisé pour permettre un lever de doute sur la position de l’aéronef avant alignement
+
+A CTIONS
+CONTRÔLEUR
+
+PILOTE
+
+• Il délivre une clairance d’alignement
+en précisant le point d’arrêt ou la
+voie de circulation
+
+• Il collationne la clairance
+• Le cas échéant, il signale au contrôleur
+ne pas être au point d’arrêt ou sur la
+voie de circulation indiqués
+
+E XEMPLE n°1
+• L’aéronef se trouve sur la voie de circulation indiquée par le contrôleur
+Citron Air 32 45, depuis la voie S 3, alignez-vous piste 27 et attendez.
+Depuis la voie S 3, nous alignons piste 27 et attendons, Citron Air 32 45
+
+Citron Air 3 2 4 5, from taxiway S 3, line up runway 2 7 and wait.
+From taxiway S 3, lining up runway 2 7 and waiting, Citron Air 3 2 4 5
+
+• L’aéronef n’est pas sur la voie de circulation indiquée par le contrôleur
+Citron Air 32 45, depuis la voie A 7, alignez-vous piste 27 et attendez.
+Négatif, nous sommes sur la voie A 6, Citron Air 32 45.
+Citron Air 32 45 maintenez la voie A 6, je vous rappelle.
+
+Citron Air 3 2 4 5, from taxiway A 7, line up runway 2 7 and wait.
+Negative, we are on taxiway A 6, Citron Air 3 2 4 5
+Citron Air 3 2 4 5, maintain taxiway A 6, I call you back.
+
+44
+
+3 – C2c – ALIGNEMENT : cas de plusieurs voies de circulation
+
+E XEMPLE n°2
+Citron Air 32 45, acceptez-vous un départ depuis la voie S 3 ? 1800
+mètres disponibles.
+Affirm, Citron Air 32 45.
+Citron Air 32 45, depuis la voie S 3, alignez-vous piste 27 et attendez.
+Depuis la voie S 3, nous alignons piste 27 et attendons, Citron Air 32 45.
+
+Citron Air 3 2 4 5, can you accept departure from taxiway S 3? 1800 metres available.
+Affirm, Citron Air 32 45.
+Citron Air 3 2 4 5, from taxiway S 3, line up runway 2 7 and wait.
+From taxiway S 3, lining up runway 2 7 and waiting, Citron Air 3 2 4 5.
+
+45
+
+3 - C2d - MULTIALIGNEMENT
+
+E XEMPLE n°1
+• L’avion au seuil de piste s’aligne derrière un autre avion, aligné depuis une voie
+intermédiaire.
+Citron Air 32 45, alignez vous piste 26 droite, voie W 9, numéro deux
+derrière un Boeing 737 intersection W 7.
+Nous alignons piste 26 droite, voie W 9, numéro deux derrière un
+Boeing 737 intersection W 7, Citron Air 32 45.
+
+Citron Air 3 2 4 5, line-up runway 2 6 right, taxiway W 9, number two behind a Boeing
+7 3 7 intersection W 7.
+Lining up runway 2 6 right, taxiway W 9, number tow behind a Boeing 7 3 7 intersection
+W 7, Citron Air 3 2 4 5.
+
+E XEMPLE n°2
+• L’avion aligné au seuil de piste (Citron Air 50 32) attend qu’un autre avion (Citron
+Air 32 45) s’aligne depuis une intersection.
+Citron Air 32 45, alignez vous piste 26 droite, intersection W 7, numéro
+un devant un Boeing 737 au seuil de piste.
+Nous alignons piste 26 droite, intersection W 7, numéro un devant un
+Boeing 737 au seuil de piste, Citron Air 32 45.
+Citron Air 50 32, un Airbus 3 20 au départ devant vous, intersection W 7.
+Airbus 320 en vue, Citron Air 50 32
+
+Citron Air 3 2 4 5, line-up runway 2 6 right, intersection W 7, number one before a
+Boeing 7 3 7 at threshold
+Lining up runway 2 6 right, intersection W 7, number one before a Boeing 7 3 7 at
+threshold, Citron Air 3 2 4 5.
+Citron Air 5 0 3 2, Airbus 3 2 0 departing before you, intersection W 7.
+Airbus 3 2 0 in sight, Citron Air 5 0 3 2.
+
+46
+
+3 - C - ALIGNEMENT - DÉCOLLAGE
+3 - C3 - ALIGNEMENT CONDITIONNEL
+
+E MPLOI
+• Utilisé pour délivrer une clairance avec mentions conditionnelles
+
+C ONDITIONSD’UTILISATION
+• Le contrôleur voit l’aéronef (ou le véhicule) et le pilote signale voir ce même aéronef
+(ou véhicule).
+
+A CTIONS
+C O N T R Ô L E U R
+
+P
+
+• Il demande au pilote de rappeler
+en vue de l’aéronef (ou du
+véhicule).
+
+I
+
+L
+
+O
+
+T
+
+E
+
+• Il rappelle en vue de l’aéronef (ou
+du véhicule).
+• Il collationne la clairance avec la
+mention conditionnelle.
+
+• Il délivre la clairance dans l’ordre
+suivant :
+- condition précise ;
+- clairance ;
+- rappel abrégé de la condition.
+
+47
+
+P HRASÉOLOGIE DE BASE :
+• Exemple d’un vol au départ, autorisé à s’aligner derrière un vol à l’arrivée :
+Citron Air 32 45, A_T_R en finale, rappelez en vue.
+A_T_R en vue, Citron Air 32 45.
+Citron Air 32 45, derrière A_T_R en finale, alignez-vous piste 33
+droite et attendez derrière.
+Derrière A_T_R en finale, nous alignerons piste 33 droite et
+attendrons, Citron Air 32 45.
+
+Citron Air 3 2 4 5, A_T_R on final, report in sight.
+A_T_R in sight, Citron Air 3 2 4 5.
+Citron Air 3 2 4 5, behind A_T_R on final, line up runway 3 3 right and wait
+behind
+Behind A_T_R on final, will line up runway 3 3 right and wait, Citron Air 3 2 4 5.
+• Exemple d’un vol au départ, autorisé à s’aligner à partir d’une voie intermédiaire,
+derrière un vol au départ du seuil de piste :
+Citron Air 32 45, A320 au départ du seuil, rappelez en vue.
+A320 en vue, Citron Air 32 45.
+Citron Air 32 45, derrière A320 au départ, alignez-vous piste 33
+droite et attendez derrière.
+Derrière A320 au départ, nous alignerons piste 33 droite et attendrons,
+Citron Air 32 45.
+
+Citron Air 3 2 4 5, A 3 2 0 departing from threshold, report in sight.
+A 3 2 0 in sight, Citron Air 3 2 4 5.
+Citron Air 3 2 4 5, behind A 3 2 0 departing, line up runway 3 3 right
+and wait behind.
+Behind A 3 2 0 departing, will line up runway 3 3 right and wait,
+Citron Air 3 2 4 5.
+
+48
+
+3 - C - ALIGNEMENT - DÉCOLLAGE
+3 - C4 - AUTORISATION DE DÉCOLLAGE
+
+E XPRESSIONS
+Autorisé décollage piste 27, vent
+280 degrés 10 nœuds
+Cleared for take-off, runway 2 7,
+wind 2 8 0 degrees 1 0 knots
+
+Autorisé décollage piste 27
+
+Alignez-vous piste 27,
+autorisé décollage,
+vent 280 degrés 10 nœuds
+Line up runway 2 7,
+cleared for take-off,
+wind 2 8 0 degrees 1 0 knots
+
+Nous alignons piste 27 et autorisé
+décollage
+
+Cleared for take-off runway 2 7
+
+Lining up runway 2 7 and cleared
+for take-off
+
+E XEMPLE
+Citron Air 32 45, êtes-vous prêt pour un départ immédiat ?
+Affirme, Citron Air 32 45.
+Citron Air 32 45, alignez-vous piste 0 5 gauche, autorisé
+décollage immédiat, vent 0 60 degrés 10 nœuds.
+Nous alignons piste 0 5 gauche et autorisé décollage,
+Citron Air 32 45.
+
+Citron Air 3 2 4 5, say if ready for immediate departure.
+Affirm, Citron Air 3 2 4 5.
+Citron Air 3 2 4 5, line up runway 0 5 left, cleared for immediate take-off,
+wind 0 6 0 degrees, 1 0 knots.
+Lining up runway 0 5 left and cleared for take-off, Citron Air 3 2 4 5.
+
+49
+
+3 - C - ALIGNEMENT - DÉCOLLAGE
+3 - C5a - SITUATIONS PARTICULIÈRES
+
+E XPRESSIONS
+a) L'aéronef a reçu une clairance de décollage, il est à l’arrêt sur la piste :
+Maintenez position, stoppez le
+décollage, je répète, stoppez le
+décollage
+Hold position, cancel take-off, I say
+again cancel take-off
+
+Maintenons position
+
+Autorisé décollage immédiat sinon
+dégagez la piste
+Cleared for immediate take-off or
+vacate runway
+
+Autorisé décollage
+
+Holding position
+
+Cleared for take-off
+
+Dégageons
+Vacating
+
+b) L'aéronef a reçu une clairance de décollage, il a débuté son roulage :
+Immédiatement, stoppez immédiatement
+Immediately, stop immediately
+
+Stoppons immédiatement
+Stopping immediately
+
+c) L'aéronef a débuté son roulage mais il décide d'interrompre le décollage :
+Interrompons décollage
+Aborting take-off
+
+50
+
+3 - C - ALIGNEMENT - DÉCOLLAGE
+3 - C5b - SITUATIONS PARTICULIÈRES
+
+E XEMPLES
+Citron Air 32 45, maintenez position, stoppez le décollage, je
+répète, stoppez le décollage, A_T_R en remise des gaz.
+Maintenons position, Citron Air 32 45.
+
+Citron Air 3 2 4 5, hold position, cancel take-off, I say again cancel take-off,
+A_T_R going around
+Holding position, Citron Air 3 2 4 5.
+
+Citron Air 32 45, immédiatement, stoppez immédiatement, un
+véhicule sur la piste.
+Stoppons immédiatement, Citron Air 32 45.
+
+Citron Air 3 2 4 5, immediately, stop immediately, vehicle on runway.
+Stopping immediately, Citron Air 3 2 4 5
+
+51
+
+3 - C - ALIGNEMENT - DÉCOLLAGE
+3 - C6 - APRÈS LE DÉCOLLAGE
+
+E XPRESSIONS
+Demandons virage à droite
+Requesting right turn
+
+Virage à droite approuvé
+Right turn approved
+Négatif
+Negative
+Passant 1000 pieds dans l'axe de
+piste, tournez à droite...
+After passing 1000 feet on runway
+track, turn right...
+
+Passant 1000 pieds dans l'axe de
+piste, tournerons à droite...
+After passing 1000 feet on runway
+track, will turn right...
+
+Continuez dans l'axe de piste
+Continue on runway extended
+centreline
+
+Continuons dans l'axe de piste
+Continuing on runway extended
+centreline
+
+E XEMPLE
+Demandons direct "ATN", Citron Air 32 45.
+Citron Air 32 45, passant 2500 pieds dans l'axe de piste, direct
+"ATN".
+Passant 2500 pieds dans l'axe de piste, direct "ATN", Citron Air
+32 45.
+
+Requesting direct "ATN", Citron Air 3 2 4 5.
+Citron Air 3 2 4 5, after passing 2500 feet on runway track, direct "ATN".
+After passing 2500 feet on runway track, direct "ATN", Citron Air 3 2 4 5.
+
+52
+
+3 - D - DÉPARTS OMNIDIRECTIONNELS
+
+E MPLOI
+• Phraséologie utilisée pour délivrer une clairance de départ à un vol IFR.
+
+C ONDITIONS D’UTILISATION
+• Une procédure de départs omnidirectionnels est publiée. La clairance est délivrée à
+la demande du pilote ou à l’initiative de l’organisme du contrôle.
+• Une clairance pour un départ omnidirectionnel doit être délivrée avant le décollage.
+
+A CTIONS
+C O N T R Ô L E U R
+
+P
+
+• Il délivre une clairance conforme
+aux publications.
+
+53
+
+I
+
+L
+
+O
+
+T
+
+E
+
+P HRASÉOLOGIE DE BASE :
+Citron Air 32 45, départ omnidirectionnel piste 28 , à 800 pieds
+tournez à droite cap 3 10, en montée vers 3000 pieds Q_N_H.
+Départ omnidirectionnel piste 28 , à 800 pieds tournons à droite
+cap 3 10, en montée vers 3000 pieds Q_N_H, Citron Air 32 45.
+
+Citron Air 3 2 4 5, multidirectional departure runway 2 8 , at 800 feet turn right
+heading 3 1 0, climb 3000 feet Q_N_H.
+Multidirectional departure runway 2 8, at 800 feet turning right heading 3 1 0,
+climb 3000 feet Q_N_H, Citron Air 3 2 4 5.
+
+Citron Air 32 45, départ omnidirectionnel piste 28 puis direct
+"GAI" niveau 100.
+Départ omnidirectionnel piste 28 puis direct "GAI" niveau 100,
+Citron Air 32 45.
+
+Citron Air 3 2 4 5, multidirectional departure runway 2 8 then direct "GAI" level 100.
+Multidirectional departure runway 2 8 then direct "GAI" level 100, Citron Air 3 2 4 5.
+
+54
+
+2 - A - PRÉVOL
+2 - A1 - GÉNÉRALITÉS
+
+55
+
+3 - E - MONTÉE
+3 - E1 - CLAIRANCE DE MONTÉE
+
+E XPRESSIONS
+Montez niveau 1 1 0
+Climb level 1 1 0
+
+Montons niveau 1 1 0
+Climbing level 1 1 0
+
+Dans le cadre du contrôle d'approche, le contrôleur indique que la manœuvre indiquée
+doit être exécutée le plus rapidement possible.
+Montez niveau 9 0,
+expédiez à travers niveau 6 0
+Climb level 9 0,
+expedite until passing level 6 0
+
+Montons niveau 9 0,
+expédions à travers niveau 6 0
+Climbing level 9 0,
+expediting until passing level 6 0
+
+Le contrôleur délivre une clairance de montée vers un niveau de vol intermédiaire par
+rapport à celui de croisière. Une clairance sera délivrée ultérieurement vers ce dernier.
+Demandons niveau 3 3 0
+Requesting level 3 3 0
+Montez niveau 2 9 0, initialement
+Climb level 2 9 0, initially
+Montons niveau 2 9 0
+Climbing level 2 9 0
+
+56
+
+3 - E - MONTÉE
+3 - E2a - CONTRAINTES DE NIVEAU (MONTÉE/DESCENTE)
+
+E MPLOI
+• Clairance de montée ou de descente avec contrainte de niveau en un point particulier.
+
+C ONDITIONS D’UTILISATION
+• Le niveau sur lequel porte la contrainte est, de préférence, un niveau utilisable.
+
+A CTIONS
+C O N T R Ô L E U R
+
+P
+
+• Il délivre la clairance comportant
+la contrainte de niveau, avec un
+délai suffisant, permettant, le cas
+échéant, une modification de cette
+clairance si elle ne peut être
+exécutée par le pilote
+
+I
+
+L
+
+O
+
+T
+
+E
+
+• Le cas échéant, il indique au plus
+tôt l’impossibilité d’exécution de la
+clairance et il précise la clairance
+telle qu’il peut l’accepter
+
+57
+
+P HRASÉOLOGIE DE BASE
+Citron Air 32 45, montez niveau 2 6 0, passez AMIRO plus haut
+que
+niveau 1 8 0.
+Montons niveau 2 6 0, passerons AMIRO plus haut que niveau 1
+8 0, Citron Air 32 45.
+
+Citron Air 3 2 4 5, climb level 2 6 0, cross AMIRO above level 1 8 0.
+Climbing level 2 6 0, will cross AMIRO above level 1 8 0, Citron Air 3 2 4 5.
+
+Citron Air 32 45, montez niveau 1 4 0, soyez stable avant "CIV".
+Montons niveau 1 4 0, serons stable avant "CIV", Citron Air 32
+45.
+
+Citron Air 3 2 4 5, climb level 1 4 0, be levelled before "CIV".
+Climbing level 1 4 0, will be levelled before "CIV", Citron Air 3 2 4 5.
+
+Citron Air 32 45, descendez niveau 1 8 0, passez "CMB" plus bas
+que niveau 200.
+Descendons niveau 1 8 0, passerons "CMB" plus bas que niveau
+200, Citron Air 32 45.
+
+Citron Air 3 2 4 5, descend level 1 8 0, cross "CMB" below level 200.
+Descending level 1 8 0, will cross "CMB" below level 200, Citron Air 3 2 4 5.
+
+58
+
+3 - E - MONTÉE
+3 - E2b - CONTRAINTES DE NIVEAU (MONTÉE/DESCENTE)
+
+• La contrainte de niveau s'applique par rapport à un point que le contrôleur définit.
+
+• La contrainte de niveau s'applique par rapport à une heure ou une durée.
+
+59
+
+P HRASÉOLOGIE COMPLÉMENTAIRE
+Citron Air 32 45, montez niveau 9 0, soyez stable avant 26
+D_M_E vers "CRL".
+Montons niveau 9 0, serons stable avant 26 D_M_E vers "CRL",
+Citron Air 32 45.
+
+Citron Air 3 2 4 5, climb level 9 0, be levelled before 2 6 D_M_E inbound
+"CRL".
+Climbing level 9 0, will be levelled before 2 6 D_M_E inbound "CRL",
+Citron Air 3 2 4 5.
+
+Citron Air 32 45, descendez niveau 200, soyez plus bas que
+niveau 2 5 0 dans deux minutes.
+Descendons niveau 200, serons plus bas que niveau 2 5 0 dans
+deux minutes, Citron Air 32 45.
+
+Citron Air 3 2 4 5, descend level 200, pass below level 2 5 0 within
+two minutes.
+Descending level 200, will pass below level 2 5 0 within two minutes,
+Citron Air 3 2 4 5.
+
+60
+
+3 - E - MONTÉE
+3 - E2c - CONTRAINTES DE NIVEAU (MONTÉE/DESCENTE)
+
+• La contrainte de niveau ne peut pas être respectée par le pilote.
+
+61
+
+P HRASÉOLOGIE COMPLÉMENTAIRE
+Citron Air 32 45, descendez niveau 1 4 0, soyez stable avant
+"CIV".
+Négatif, niveau 1 6 0 possible avant "CIV", Citron Air 32 45.
+Citron Air 32 45, descendez niveau 1 8 0.
+Descendons niveau 1 8 0, Citron Air 32 45.
+
+Citron Air 3 2 4 5, descend level 1 4 0, be levelled before "CIV".
+Negative, level 1 6 0 possible before "CIV", Citron Air 3 2 4 5.
+Citron Air 3 2 4 5, descend level 1 8 0
+Descending level 1 8 0, Citron Air 3 2 4 5.
+
+62
+
+3 - E - MONTÉE
+3 - E2d - CONTRAINTES DE NIVEAU
+
+E XPRESSIONS
+Quel est votre taux de montée ?
+Say rate of climb
+Rappelez libérant niveau 1 1 0
+Report leaving level 1 1 0
+
+Rappellerons libérant niveau 1 1 0
+Will report leaving level 1 1 0
+
+Stoppez la montée niveau 9 0
+Stop climb level 9 0
+
+Stoppons montée niveau 9 0
+Stopping climb level 9 0
+
+Montez niveau 1 1 0, taux 1500
+pieds à la minute maximum
+Climb level 1 1 0, rate 1500 feet
+per minute maximum
+
+Montons niveau 1 1 0, taux
+inférieur à 1500 pieds à la minute
+Climbing level 1 1 0, rate 1500 feet
+per minute maximum
+
+Descendez niveau 9 0, taux
+supérieur à 1500 pieds à la minute
+Descend level 9 0, rate 1500 feet
+per minute minimum
+
+Descendons niveau 9 0, taux de
+1500 pieds à la minute minimum.
+Descending level 9 0, rate 1500
+feet per minute minimum
+
+63
+
+3 - E - MONTÉE
+3 - E3 - RVSM
+
+E XPRESSIONS
+Confirmez homologué R_V_S_M ?
+Say if R_V_S_M approved
+
+Homologué R_V_S_M
+R_V_S_M approved
+Négatif R_V_S_M
+Negative R_V_S_M
+Affirme R_V_S_M
+Affirm R_V_S_M
+R_V_S_M négatif, aéronef d'État
+Negative R_V_S_M, state aircraft
+
+Étant déjà dans l'espace RVSM, le pilote ne peut plus maintenir les spécifications RVSM.
+R_V_S_M impossible cause...
+Unable R_V_S_M due...
+Rappelez prêt à reprendre R_V_S_M
+Report able to resume R_V_S_M
+
+Prêt à reprendre R_V_S_M
+Ready to resume R_V_S_M
+Maintenons niveau 2 8 0
+
+Clairance impossible vers espace
+RVSM, maintenez niveau 2 8 0
+Unable clearance into R_V_S_M
+airspace, maintain level 2 8 0
+
+Maintaining level 2 8 0
+
+64
+
+3 - F - CROISIÈRE
+3 - F1a - DESCRIPTION D’UNE ROUTE ATS HORS SID ET STAR
+
+E MPLOI
+• Procédure permettant de décrire au pilote un déplacement dans le plan horizontal et
+de lui fournir une clairance d'utilisation de l'itinéraire décrit.
+
+C ONDITIONS D’UTILISATION
+• La route (hors SID et STAR) est décrite par l'emploi :
+- de l'indicatif de voie (s) aérienne (s)/d’itinéraire (s) prédéterminé (s),
+- d'un ou plusieurs points publiés,
+- d'une combinaison des éléments énoncés aux précédents alinéas.
+• L'énoncé de la clairance d'assignation d'une route ATS (hors SID et STAR) débute par
+les termes “route/route” ou “direct/direct” qui ne s’emploient que si l’aéronef est
+déjà sur une route.
+• Dans une série de points alignés, seuls ceux réputés utiles à la description de la route
+seront énoncés.
+• Lorsque les termes “route/route” et “direct/direct” sont tous deux contenus dans
+une clairance de route, ils ne sont jamais juxtaposés.
+• Si nécessaire, le terme “puis/ then” est employé pour marquer la transition entre
+plusieurs tronçons de route.
+
+A CTIONS
+C O N T R Ô L E U R
+
+P
+
+I
+
+L
+
+O
+
+T
+
+E
+
+• Sauf cas particuliers, il décrit la
+route ATS au moyen de trois
+éléments au maximum.
+
+• Il collationne les éléments
+descriptifs de la route fournis dans
+la clairance.
+
+• Dans la mesure du possible, il
+indique le premier point significatif
+du secteur de contrôle suivant.
+
+• Il
+collationne
+les
+termes
+"direct/ direct " et "puis/ then "
+s'il sont énoncés dans la clairance
+de route.
+
+65
+
+P HRASÉOLOGIE DE BASE
+• Si l’aéronef est sur une route :
+Citron Air 32 45, route Upper B 25.
+Upper B 25, Citron Air 32 45.
+
+Citron Air 3 2 4 5, route Upper B 2 5
+Upper B 2 5, Citron Air 3 2 4 5.
+
+Citron Air 32 45, route TIBOT, "LSA", "ATN".
+TIBOT, "LSA", "ATN", Citron Air 32 45.
+
+Citron Air 3 2 4 5, route TIBOT, "LSA", "ATN".
+TIBOT, "LSA", "ATN", Citron Air 3 2 4 5
+
+Citron Air 32 45, route TIBOT, "LSA", Upper A 2.
+TIBOT, "LSA", Upper A 2, Citron Air 32 45.
+
+Citron Air 3 2 4 5, route TIBOT, "LSA", Upper A 2
+TIBOT, "LSA", Upper A 2, Citron Air 3 2 4 5
+• Si l’aéronef n’est pas sur une route :
+Citron Air 32 45, direct "LSA", puis "ATN".
+Direct "LSA", puis "ATN", Citron Air 32 45.
+
+Citron Air 3 2 4 5, direct "LSA", then "ATN".
+Direct "LSA", then "ATN", Citron Air 3 2 4 5.
+
+66
+
+3 - F - CROISIÈRE
+3 - F1b - DESCRIPTION D’UNE ROUTE ATS HORS SID ET STAR
+
+• La clairance de route inclut les termes "direct/direct" et "route/route".
+
+• La clairance de route inclut deux fois le terme "direct/direct".
+
+67
+
+P HRASÉOLOGIE COMPLÉMENTAIRE
+Citron Air 32 45, route "DGN", direct "LSA", puis Upper A 2.
+"DGN", direct "LSA", puis Upper A 2, Citron Air 32 45.
+
+Citron Air 3 2 4 5, route "DGN", direct "LSA", then Upper A 2.
+"DGN", direct "LSA", then Upper A 2, Citron Air 3 2 4 5.
+
+Citron Air 32 45, route "DGN", direct "LSA", puis "ATN".
+"DGN", direct "LSA", puis "ATN", Citron Air 32 45.
+
+Citron Air 3 2 4 5, route "DGN", direct "LSA", then "ATN".
+"DGN", direct "LSA", then "ATN", Citron Air 3 2 4 5.
+
+Citron Air 32 45, direct "LSA", puis direct "BRY".
+Direct "LSA", puis direct "BRY", Citron Air 32 45.
+
+Citron Air 3 2 4 5, direct "LSA", then direct "BRY".
+Direct "LSA", then direct "BRY", Citron Air 3 2 4 5.
+
+68
+
+3 - F - CROISIÈRE
+3 - F1c - DESCRIPTION D’UNE ROUTE ATS HORS SID ET STAR
+
+• La clairance de route stipule spécifiquement le survol obligatoire d'un point publié
+excluant par là même un virage anticipé.
+
+69
+
+P HRASÉOLOGIE COMPLÉMENTAIRE
+Citron Air 32 45, Upper B 25, "LSA" survol obligatoire, puis
+"ATN".
+Upper B 25, "LSA" survol obligatoire, puis "ATN", Citron Air 32
+45.
+
+Citron Air 3 2 4 5, Upper B 2 5, "LSA" overflight mandatory, then "ATN".
+Upper B 2 5, "LSA" overflight mandatory, then "ATN", Citron Air 3 2 4 5.
+
+70
+
+3 - F - CROISIÈRE
+3 - F2a - MODIFICATION DE ROUTE AU COURS DU VOL
+
+E MPLOI
+• Modification de la route au cours du vol à l'initiative du contrôleur ou à la demande
+du pilote.
+
+A CTIONS
+C O N T R Ô L E U R
+
+P
+
+• Il décrit la nouvelle route.
+
+I
+
+L
+
+O
+
+T
+
+E
+
+• Il collationne la nouvelle route.
+• En cas de besoin, il communique
+tous les éléments nécessaires à la
+modification de son plan de vol.
+
+71
+
+P HRASÉOLOGIE DE BASE
+Modification à l'initiative du contrôle
+Citron Air 32 45, changement de route, "LCA", GUERE, "LMG",
+cause activité militaire.
+"LCA", GUERE, "LMG", Citron Air 32 45.
+
+Citron Air 3 2 4 5, route amendment, "LCA", GUERE, "LMG", due military activity.
+"LCA", GUERE, "LMG", Citron Air 3 2 4 5.
+
+Demande de modification par le pilote
+Citron Air 32 45, demandons changement de route via "SPR",
+"EPL".
+Citron Air 32 45, stand by.
+
+puis
+Citron Air 32 45, changement de route impossible cause régulation
+de trafic.
+Roger, Citron Air 32 45.
+
+Citron Air 3 2 4 5, requesting route amendment via "SPR", "EPL".
+Citron Air 3 2 4 5, stand by.
+puis
+Citron Air 3 2 4 5, route amendment unable due flow control.
+Roger, Citron Air 3 2 4 5
+
+72
+
+3 - F - CROISIÈRE
+3 - F2b - MODIFICATION DE ROUTE EN COURS DE VOL
+
+• La modification de route est consécutive à une demande de changement de destination
+par le pilote.
+
+73
+
+P HRASÉOLOGIE COMPLÉMENTAIRE
+Bordeaux, Citron Air 32 45, demandons nouvelle destination
+Saint-Nazaire, L F R Z, cause compagnie.
+Citron Air 32 45, stand by.
+
+puis
+Citron Air 32 45, nouvelle destination Saint-Nazaire, tournez à
+gauche direct "CGC", puis "NTS", M T.
+Tournons à gauche direct "CGC", puis "NTS", M T, Citron Air 32
+45.
+
+Bordeaux, Citron Air 3 2 4 5, requesting new destination Saint-Nazaire, L F R Z,
+due company request.
+Citron Air 3 2 4 5, stand by.
+puis
+Citron Air 3 2 4 5, new destination Saint-Nazaire, turn left direct "CGC",
+then "NTS", M T.
+Turning left direct "CGC", then "NTS", M T, Citron Air 3 2 4 5.
+
+74
+
+3 - F - CROISIÈRE
+3 - F3 - ROUTES PARALLÈLES OFFSET
+
+E MPLOI
+•Permet de faire évoluer un aéronef parallèlement à une route ATS.
+
+C ONDITIONS D’UTILISATION
+• Applicable dans le cadre d’utilisation de la navigation de surface de base (B-RNAV).
+• Applicable uniquement sur des segments “en route”, hors rejointe d'une STAR ou d'un
+circuit d’attente et hors changement de direction supérieur à 90 degrés.
+• Applicable lorsque le service radar est assuré.
+• L'espacement minimal entre la route offset et la route ATS de référence correspond à
+la norme d'espacement radar en vigueur.
+
+A CTIONS
+C O N T R Ô L E U R
+
+P
+
+I
+
+L
+
+O
+
+T
+
+E
+
+• Il assure la fonction de surveillance
+radar tout au long de la
+procédure.
+
+• Il prévient le contrôleur avant
+d'effectuer un écart par rapport à
+la route qui lui a été assignée.
+
+• Dans le cas de plusieurs aéronefs
+espacés parallèlement, il les
+informe de la manœuvre.
+
+• Il signale toute dégradation des
+critères de performance de
+navigation en vigueur.
+
+• Il signifie au pilote la fin de l'offset
+par une clairance de directe ou, en
+guidage radar, par un cap
+d'interception inférieur à 45
+degrés.
+
+(RNP : Required Navigation Performance)
+
+75
+
+P HRASÉOLOGIE DE BASE
+Citron Air 32 45, tournez à droite et suivez route parallèle
+offset, 10 nautiques à droite de l'Upper M 731.
+Tournons à droite et suivons route parallèle offset, 10 nautiques
+droite de l'Upper M 731, Citron Air 32 45.
+
+Citron Air 3 2 4 5, turn right and fly parallel track offset, 1 0 miles right of
+Upper M 7 3 1.
+Turning right and flying parallel track offset, 1 0 miles right of Upper M 7 3 1,
+Citron Air 3 2 4 5.
+
+76
+
+2 - A - PRÉVOL
+2 - A1 - GÉNÉRALITÉS
+
+77
+
+3 - F - CROISIÈRE
+3 - F4 - COMPTE RENDU DE POSITION
+
+E XPRESSIONS
+MERLU à 12, niveau 100,
+"AJO" estimé à 42
+MERLU time 1 2, level 100,
+"AJO" estimated time 4 2
+
+Omettez comptes rendus de
+position jusqu'à...
+Omit position reports until...
+Reprenez comptes rendus de position
+Resume position reports
+Rappelez "AJO"
+Report "AJO"
+Rappelez 45 D_M_E vers "AJO"
+Report 4 5 D_M_E inbound "AJO"
+Rappelez passant radiale 2 4 0
+"STP"
+Report passing "STP" radial 2 4 0
+Quelle est votre distance D_M_E
+de "AJO" ?
+Say D_M_E distance from "AJO"
+Rappelez travers aérodrome de
+Castelnaudary
+Report abeam Castelnaudary airfield
+
+78
+
+3 - F - CROISIÈRE
+3 - F5a - INFORMATION DE TRAFIC
+
+E MPLOI
+• L'information de trafic peut être fournie dans toutes les classes d’espace au titre du
+service de contrôle ou du service d’information de vol.
+
+C ONDITIONS D’UTILISATION
+• Renseignements donnés à un pilote par un organisme des services de la circulation
+aérienne pour l’avertir que d’autres aéronefs, dont la présence est connue ou
+observée, peuvent se trouver à proximité de sa position ou de sa route prévue, afin de
+l’aider à éviter une collision.
+
+A CTIONS
+C O N T R Ô L E U R
+
+P
+
+• Il respecte la forme et le contenu du
+message en fonction des éléments
+dont il dispose.
+
+I
+
+L
+
+O
+
+T
+
+E
+
+• Lorsqu'il reçoit une information de
+trafic, il avise l'organisme de
+contrôle dès acquisition visuelle.
+
+• Il n'énonce pas de niveau de vol.
+
+• RDA Chap 1 Déf., SCA § 3.3.1c, § 4.2.2b, RCA3 § 3.6, § 3.7
+
+79
+
+P HRASÉOLOGIE DE BASE
+Citron Air 32 45, trafic 11 heures, 4 nautiques, gauche vers droite,
+Airbus heavy, 1000 pieds plus haut.
+Roger, Citron Air 32 45.
+
+dès acquisition visuelle
+Airbus en vue, 1000 pieds plus haut, Citron Air 32 45.
+
+Citron Air 3 2 4 5, traffic 11 o'clock, 4 miles, left to right, heavy Airbus, 1000 feet
+above.
+Roger, Citron Air 3 2 4 5.
+dès acquisition visuelle
+Airbus in sight, 1000 feet above, Citron Air 3 2 4 5.
+
+80
+
+3 - F - CROISIÈRE
+3 - F5b - INFORMATION DE TRAFIC
+
+E XPRESSIONS
+Quelles sont vos conditions de vol ?
+Say flight conditions.
+
+a) Position :
+Trafic, sud-ouest de votre position
+Traffic, south-west of your position
+Trafic devant
+Traffic ahead
+Trafic précédant
+Traffic preceding
+Trafic derrière
+Traffic behind
+Trafic suivant
+Traffic following
+
+81
+
+3 - F - CROISIÈRE
+3 - F5c - INFORMATION DE TRAFIC
+
+E XPRESSIONS
+b) Mouvement relatif
+Route parallèle
+Parallel track
+Route parallèle offset
+Parallel track offset
+Convergent
+Closing
+Divergent
+Diverging
+Sens opposé
+Opposite direction
+Même sens
+Same direction
+En dépassement
+Overtaking
+Route nord
+Northbound
+
+82
+
+3 - F - CROISIÈRE
+3 - F5d - INFORMATION DE TRAFIC
+
+E XPRESSIONS
+c) Type d’appareil et autres renseignements
+Airbus heavy
+Heavy Airbus
+rapide
+fast moving
+lent
+slow moving
+non identifié
+not identified
+
+d) Altitude relative
+1000 pieds plus haut que votre niveau assigné
+1000 feet above your assigned level
+2000 pieds plus bas en montée
+2000 feet below climbing
+Même niveau
+Same level
+A travers votre niveau
+Through your level
+
+83
+
+3 - F - CROISIÈRE
+3 - F5e - INFORMATION DE TRAFIC
+
+E XEMPLES
+F B X, trafic nord-est de votre position, 12 nautiques, de AMFOU
+vers SINRA, M_D 80, 2000 pieds plus haut, en descente à
+travers votre niveau.
+Roger, F B X.
+
+F B X, traffic north-east of your position, 1 2 miles, from AMFOU to SINRA,
+M_D 80, 2000 feet above, descending through your level.
+Roger, F B X.
+
+F B X, trafic route "HHN" "TAF", A_T_R 72, 1000 pieds plus haut.
+Roger, F B X.
+
+F B X, traffic route "HHN" "TAF", A_T_R 7 2, 1000 feet above.
+Roger, F B X.
+
+84
+
+3 - F - CROISIÈRE
+3 - F6a - CLAIRANCE DE SÉPARATION À VUE
+
+E MPLOI
+• Clairance complémentaire accordée à un aéronef en vol contrôlé lui permettant, sur sa
+demande, en conditions VMC, d’assurer visuellement sa propre séparation par rapport
+à un autre aéronef en vol contrôlé.
+
+C ONDITIONS D’UTILISATION
+• Cette clairance peut être demandée par le pilote d'un aéronef en vol contrôlé en espace
+de classe D ou E, pendant la montée ou la descente, y compris au départ ou à l’arrivée,
+si les conditions suivantes sont remplies :
+- conditions VMC,
+- sous le FL100 ou 10 000 ft AMSL, si l’altitude de transition est supérieure à 10 000 ft,
+- avec l’accord du pilote de l’autre aéronef.
+
+A CTIONS
+C O N T R Ô L E U R
+• Il ne délivre la clairance qu'après
+avoir eu l'accord du pilote de
+l’autre aéronef et avant toute
+transgression des minima de
+séparations.
+• Il n'assure plus de séparation entre
+les deux aéronefs pendant le
+transfert de responsabilité qui est
+effectif durant toute la durée de la
+séparation à vue.
+
+P
+I
+L
+O
+T
+E
+• Il garde l’aéronef en vue pendant
+toute la durée de la séparation.
+• Il assure sa propre séparation vis à
+vis de l’autre aéronef.
+• Il manœuvre de façon à éviter tout
+incident dû à la turbulence de
+sillage pour lui-même et le trafic
+dont il se sépare.
+
+• RCA 3 § 3.8.4
+
+85
+
+P HRASÉOLOGIE DE BASE
+Bordeaux, Citron Air 32 45, demandons séparation à vue avec
+Boeing 737, 10 heures, plus haut.
+Citron Air 32 45, je vous rappelle.
+Orange Air 12 34, acceptez-vous croisement à vue avec trafic, 2
+heures,
+6 nautiques, droite vers gauche, Airbus, 1000 pieds plus bas ?
+Affirme, Orange Air 12 34.
+Citron Air 32 45, gardez le trafic en vue et montez niveau 90.
+Gardons le trafic en vue et montons niveau 90, Citron Air 32 45.
+
+Bordeaux, Citron Air 3 2 4 5, requesting visual separation with B 7 3 7 ,
+10 o’clock, above.
+Citron Air 3 2 4 5, I call you back.
+Orange Air 1 2 3 4, do you accept visual separation with traffic, 2 o'clock,
+6 miles, right to left, Airbus, 1000 feet below ?
+Affirm, Orange Air 1 2 3 4.
+Citron Air 3 2 4 5, keep traffic in sight and climb level 9 0.
+Keeping traffic in sight and climbing level 9 0, Citron Air 3 2 4 5.
+
+86
+
+3 - F - CROISIÈRE
+3 - F6b - CLAIRANCE DE SÉPARATION À VUE
+
+• La séparation à vue est demandée par le pilote mais le contrôleur la refuse.
+
+87
+
+P HRASÉOLOGIE COMPLÉMENTAIRE
+Bordeaux, Citron Air 32 45, demandons séparation à vue avec
+trafic,
+2 heures, Airbus, plus haut.
+Citron Air 32 45, négatif, maintenez niveau 80.
+
+Bordeaux, Citron Air 3 2 4 5, requesting visual separation with traffic,
+2 o'clock, Airbus, above.
+Citron Air 3 2 4 5, negative, maintain level 8 0.
+
+88
+
+3 - F - CROISIÈRE
+3 - F7 - ACCEPTATION OU REFUS DU CONTRÔLEUR
+
+E MPLOI
+• Utilisé pour accepter ou refuser la demande d’un pilote de manœuvrer dans des
+conditions déterminées.
+
+A CTIONS
+C O N T R Ô L E U R
+
+P
+
+• S’il accepte la demande du pilote,
+il utilise l’expression
+approuvé/approved, précédée
+par une clairance confirmant les
+termes de l’acceptation.
+
+I
+
+L
+
+O
+
+T
+
+E
+
+• Il est souhaitable qu'il explicite sa
+demande.
+
+• S’il refuse la demande du pilote, il
+utilise l’expression
+négatif/negative.
+• En cas de refus, il peut motiver
+celui-ci.
+
+89
+
+P HRASÉOLOGIE DE BASE
+Acceptation du contrôleur
+Marseille, Citron Air 32 45, demandons direct "ATN".
+Citron Air 32 45, direct "ATN" approuvé.
+Direct "ATN", Citron Air 32 45.
+
+Marseille, Citron Air 3 2 4 5, requesting direct "ATN".
+Citron Air 3 2 4 5, direct "ATN" approved.
+Direct "ATN", Citron Air 3 2 4 5.
+
+Marseille, Citron Air 32 45, demandons 30 degrés droite
+pendant
+15 nautiques pour évitement météo.
+Citron Air 32 45, 30 degrés droite pendant 15 nautiques
+approuvé.
+
+Marseille, Citron Air 3 2 4 5, requesting 3 0 degrees right for next 1 5 miles to
+avoid weather.
+Citron Air 3 2 4 5, 3 0 degrees right for next 1 5 miles approved.
+Refus du contrôleur
+Marseille, Citron Air 32 45, demandons niveau 2 6 0, cause
+turbulence.
+Citron Air 32 45, négatif, maintenez niveau 2 8 0, trafic opposé,
+croisement dans 3 minutes.
+Maintenons niveau 2 8 0, Citron Air 32 45.
+
+Marseille, Citron Air 3 2 4 5, requesting level 2 6 0 due turbulence.
+Citron Air 3 2 4 5, negative, maintain level 2 8 0, opposite traffic, crossing in
+3 minutes.
+Maintaining level 2 8 0, Citron Air 3 2 4 5.
+
+90
+
+3 - F - CROISIÈRE
+3 - F8 - PASSAGE D’UN VOL IFR CONTRÔLÉ DANS UN ESPACE
+AÉRIEN NON CONTRÔLÉ À LA DEMANDE DU PILOTE
+
+E MPLOI
+• Procédure permettant à un vol IFR contrôlé de transiter dans un espace aérien non
+contrôlé à sa demande.
+
+C ONDITIONS D’UTILISATION
+• La demande implique la modification du plan de vol en vigueur pour évoluer en
+espace aérien non contrôlé.
+• Le contrôleur prend en compte la demande et délivre une clairance de présentation
+à l'entrée de l'espace aérien contrôlé.
+
+A CTIONS
+C O N T R Ô L E U R
+
+P
+
+I
+
+L
+
+O
+
+T
+
+E
+
+• Il indique au pilote, dans le cadre
+de la réglementation, la limite audelà de laquelle le service de
+contrôle n'est plus assuré.
+
+• Il assure la compatibilité de sa
+trajectoire en espace aérien non
+contrôlé avec les zones et activités
+particulières.
+
+• Il continue de rendre les services
+d'information et d'alerte.
+
+• Il se présente à l'entrée de l'espace
+aérien contrôlé conformément à la
+clairance délivrée.
+
+• En environnement non radar, il
+demande l'heure estimée au point
+d'entrée dans l'espace aérien
+contrôlé.
+
+• Il est souhaitable qu'il indique ses
+intentions de trajectoire.
+
+91
+
+P HRASÉOLOGIE DE BASE
+Bordeaux, Citron Air 32 45, passons "LMG" niveau 1 1 0,
+demandons
+direct "MEN".
+Citron Air 32 45, vous allez quitter temporairement l'espace
+aérien contrôlé, présentez vous à "MEN", niveau 1 1 0.
+Roger,"MEN" niveau 1 1 0, Citron Air 32 45.
+
+Bordeaux, Citron Air 3 2 4 5, crossing "LMG" level 1 1 0, requesting direct
+"MEN".
+Citron Air 3 2 4 5, you are going to leave controlled airspace temporarily,
+join "MEN", level 1 1 0.
+Roger, "MEN" level 1 1 0, Citron Air 3 2 4 5.
+
+92
+
+3 - F - CROISIÈRE
+3 - F9 - CLAIRANCE INITIALE DÉLIVRÉE À UN IFR EN VOL
+
+E MPLOI
+• Procédure permettant à un IFR en vol de pénétrer dans un espace aérien contrôlé.
+
+C ONDITIONS D’UTILISATION
+• Le contrôleur délivre une clairance autorisant le pilote de l’aéronef en vol IFR à se
+présenter à l’entrée de l’espace aérien contrôlé.
+
+A CTIONS
+C O N T R Ô L E U R
+
+P
+
+• Il indique au pilote, le niveau, le
+point ou l’heure à partir duquel le
+service du contrôle lui est assuré.
+
+I
+
+L
+
+O
+
+T
+
+E
+
+• Il assure la compatibilité de sa
+trajectoire, en espace aérien non
+contrôlé, avec les zones et activités
+particulières.
+
+• Il rend les services d’information
+de vol et d’alerte avant l’entrée en
+espace aérien contrôlé.
+
+• Il indique le point d'entrée souhaité
+dans l'espace aérien contrôlé et
+l'heure estimée à ce point ; il
+précise éventuellement le niveau
+souhaité.
+• Il se présente à l’entrée de l’espace
+aérien contrôlé conformément à la
+clairance délivrée.
+
+93
+
+P HRASÉOLOGIE DE BASE
+F B X, début du service du contrôle passant niveau 8 0, montez
+niveau 1 1 0, route "MEN", "GAI".
+Montons niveau 1 1 0, "MEN", "GAI", F B X.
+
+F B X, control service provided passing level 8 0, climb level 1 1 0,
+route "MEN", "GAI".
+Climbing level 1 1 0, "MEN", "GAI", F B X.
+
+F B X, début du service du contrôle à "MEN", présentez-vous à
+"MEN"
+niveau 1 1 0, route "MEN", "GAI".
+Montons niveau 1 1 0, "MEN", "GAI", F B X.
+
+F B X, control service provided from "MEN", join "MEN" level 1 1 0,
+route "MEN", "GAI".
+Climbing level 1 1 0, "MEN", "GAI", F B X.
+
+94
+
+3 - F - CROISIÈRE
+3 - F10a - ANNULATION IFR EN VOL
+
+E MPLOI
+• Poursuite d’un vol IFR en VFR.
+
+C ONDITIONS D’UTILISATION
+• Le pilote estime que le vol peut être poursuivi en VMC jusqu'à destination.
+• Le plan de vol IFR est alors transformé en plan de vol VFR.
+
+A CTIONS
+C O N T R Ô L E U R
+
+P
+
+• S’il y a lieu, il coordonne et/ou
+effectue le transfert des services
+d’information et d’alerte aux
+organismes concernés.
+• Il donne éventuellement
+nouveau code transpondeur.
+
+I
+
+L
+
+O
+
+T
+
+E
+
+• Il peut quitter la fréquence s'il se
+trouve dans un espace où la
+réglementation le lui permet.
+
+un
+
+• En fonction de la classe d'espace,
+il pourra demander au pilote, de
+rappeler en quittant la fréquence.
+
+•
+
+95
+
+P HRASÉOLOGIE DE BASE
+Espace de classe E ou G.
+Marseille, F B X, annulons I_F_R, heure estimée d’arrivée
+Montpellier 15 55.
+F B X, I_F_R annulé à 15 40, vous êtes maintenant V_F_R avec plan
+de vol, Montpellier 15 55, transpondeur 70 0 2, information de vol
+disponible sur 124, 5.
+Transpondeur 70 0 2, 124, 5, F B X, au revoir.
+
+Marseille, F B X, cancelling I_F_R, estimated time of arrival Montpellier 1 5 5 5.
+F B X, I_F_R cancelled at 1 5 4 0, you are now V_F_R with flight plan,
+Montpellier 1 5 5 5, squawk 7 0 0 2, flight information available on 1 2 4, 5.
+Squawking 7 0 0 2, 1 2 4, 5, F B X, good day.
+
+96
+
+3 - F - CROISIÈRE
+3 - F10b - ANNULATION IFR EN VOL
+
+• L’appareil se trouve en espace de classe C, ou D.
+Le vol se poursuit en VFR et peut faire l'objet d'une clairance modifiée, en fonction
+des transformations du plan de vol.
+
+97
+
+P HRASÉOLOGIE DE BASE
+Espace de classe C ou D
+Marseille, F B X, annulons I_F_R, heure estimée d’arrivée
+Montpellier 15 55.
+F B X, I_F_R annulé à 15 40, vous êtes maintenant V_F_R avec
+plan de vol, Montpellier 15 55, transpondeur 70 0 2, quelles
+sont vos intentions ?
+Demandons niveau 1 3 5, direct "FJR", F B X.
+F B X, descendez niveau 1 3 5, direct "FJR".
+Descendons niveau 1 3 5, direct "FJR", F B X.
+
+Marseille, F B X, cancelling I_F_R, estimated time of arrival Montpellier 1 5 5 5
+F B X, I_F_R cancelled at 1 5 4 0, you are now V_F_R with flight plan,
+Montpellier 1 5 5 5, squawk 7 0 0 2, say intentions.
+Requesting level 1 3 5, direct "FJR", F B X.
+F B X, descend level 1 3 5, direct "FJR".
+Descending level 1 3 5, direct "FJR", F B X.
+
+98
+
+3 - F - CROISIÈRE
+3 - F11 - CLÔTURE DU PLAN DE VOL PENDANT LE VOL
+
+E MPLOI
+• Clôture du plan de vol VFR pendant le vol.
+
+C ONDITIONS D’UTILISATION
+• En vol, le pilote peut clôturer son plan de vol, dès lors que celui-ci, n'est pas ou plus
+obligatoire.
+
+A CTIONS
+C O N T R Ô L E U R
+
+P
+
+• Il transmet la clôture du plan de vol
+aux organismes concernés.
+
+I
+
+L
+
+O
+
+T
+
+E
+
+• Il s'assure, avant de clôturer son
+plan de vol, que celui-ci n'est pas
+ou plus obligatoire.
+
+99
+
+P HRASÉOLOGIE DE BASE
+Marseille, F B X, passons "STP", clôturons plan de vol.
+F B X, plan de vol clôturé.
+
+Marseille, F B X, crossing "STP", closing flight plan.
+F B X, flight plan closed.
+
+100
+
+3 - G - DESCENTE
+3 - G1a - CLAIRANCE DE DESCENTE
+
+E MPLOI
+• Utilisée pour délivrer une clairance de descente.
+
+C ONDITIONS D’UTILISATION
+• Selon le cas, le début de la clairance de descente est exécuté :
+- sans délai,
+- à l'initiative du pilote.
+
+A CTIONS
+C O N T R Ô L E U R
+• Lorsque le début de la descente est
+laissé à l'initiative du pilote, il
+emploie l’expression quand
+vous êtes prêt/when ready
+
+P
+
+I
+
+L
+
+O
+
+T
+
+E
+
+• Lorsque le début de la descente est
+laissé à son initiative, il signale
+explicitement la libération de son
+niveau et respecte les restrictions
+de profil publiées.
+
+101
+
+P HRASÉOLOGIE DE BASE
+La descente est exécutée sans délai
+Citron Air 32 45, descendez niveau 2 5 0.
+Descendons niveau 2 5 0, Citron Air 32 45.
+
+Citron Air 3 2 4 5, descend level 2 5 0.
+Descending level 2 5 0, Citron Air 3 2 4 5.
+
+Le début de la descente est laissé à l'initiative du pilote
+Citron Air 32 45, quand vous êtes prêt, descendez niveau 2 5 0.
+Quand prêts, descendrons niveau 2 5 0, Citron Air 32 45.
+
+puis
+Paris, Citron Air 32 45, libérons niveau 3 1 0 en descente niveau
+2 5 0.
+Citron Air 32 45, roger.
+
+Citron Air 3 2 4 5, when ready, descend level 2 5 0.
+Will descend level 2 5 0 when ready, Citron Air 3 2 4 5
+puis
+Paris, Citron Air 3 2 4 5, leaving level 3 1 0, descending level 2 5 0.
+Citron Air 3 2 4 5, roger.
+
+102
+
+3 - G - DESCENTE
+3 - G1b - CLAIRANCE DE DESCENTE
+
+• Dans le cadre du contrôle d'approche, le contrôleur indique un niveau intermédiaire
+qui doit être franchi le plus rapidement possible.
+
+103
+
+P HRASÉOLOGIE COMPLÉMENTAIRE
+Citron Air 32 45, descendez niveau 5 0, expédiez à travers
+niveau 7 0.
+Descendons niveau 5 0, expédions à travers niveau 7 0, Citron
+Air 32 45.
+
+Citron Air 3 2 4 5, descend level 5 0, expedite until passing level 7 0.
+Descending level 5 0, expediting until passing level 7 0, Citron Air 3 2 4 5.
+
+104
+
+3 - G - DESCENTE
+3 - G2a - CLAIRANCE DE ROUTE INCLUANT UNE STAR
+
+E MPLOI
+• Clairance de route incluant une STAR.
+
+C ONDITIONS D’UTILISATION
+• Les informations de niveaux et de vitesses définies dans une STAR ont uniquement pour
+but de permettre au pilote de prévoir un profil de descente probable.
+
+A CTIONS
+C O N T R Ô L E U R
+• Il s'efforce de délivrer des
+clairances compatibles avec les
+indications de profil de la STAR.
+
+P
+
+I
+
+L
+
+O
+
+T
+
+E
+
+• Sur la totalité de la STAR, il ne
+descend que sur clairance du
+contrôle.
+
+105
+
+P HRASÉOLOGIE DE BASE
+Paris, bonjour, Citron Air 32 45, niveau 2 6 0, direct TERNI.
+Citron Air 32 45, bonjour, identifié radar , direct TERNI,
+puis arrivée Chartres 1 W.
+Direct TERNI, puis arrivée Chartres 1 W, Citron Air 32 45.
+
+Paris, good morning, Citron Air 3 2 4 5, level 2 6 0, direct TERNI.
+Citron Air 3 2 4 5, good morning, radar identified, direct TERNI,
+then Chartres 1 W arrival.
+Direct TERNI, then Chartres 1 W arrival, Citron Air 3 2 4 5.
+
+106
+
+3 - G - DESCENTE
+3 - G2b - CLAIRANCE DE ROUTE INCLUANT UNE STAR
+
+• Afin de raccourcir la trajectoire, le contrôleur donne une clairance pour rejoindre la
+STAR à un point défini sur celle-ci.
+
+107
+
+P HRASÉOLOGIE COMPLÉMENTAIRE
+Citron Air 32 45, direct MASSU pour intercepter arrivée Chartres
+1 W.
+Direct MASSU, arrivée Chartres 1 W, Citron Air 32 45.
+
+Citron Air 3 2 4 5, direct MASSU to intercept Chartres 1 W arrival.
+Direct MASSU, Chartres 1 W arrival, Citron Air 3 2 4 5.
+
+108
+
+3 - G - DESCENTE
+3 - G3a - UTILISATION DES VITESSES
+
+E MPLOI
+• Utilisée pour demander et/ou contrôler la vitesse des aéronefs.
+
+C ONDITIONS D’UTILISATION
+• Applicable à toutes les phases du vol.
+
+A CTIONS
+C O N T R Ô L E U R
+
+P
+
+• Dans les restrictions imposées, il se
+conforme aux règles en vigueur
+concernant les vitesses.
+
+I
+
+L
+
+O
+
+T
+
+E
+
+• Lorsqu'il est interrogé sur sa
+vitesse, il précise sa vitesse
+indiquée.
+
+109
+
+P HRASÉOLOGIE DE BASE
+Citron Air 32 45, vitesse 280 nœuds pour séquencement.
+280 nœuds, Citron Air 32 45.
+
+Citron Air 3 2 4 5, speed 2 8 0 knots for sequencing.
+2 8 0 knots, Citron Air 3 2 4 5.
+
+Citron Air 32 45, mach 72 pour séquencement.
+Mach 72, Citron Air 32 45.
+
+Citron Air 3 2 4 5, mach 7 2 for sequencing.
+Mach 7 2, Citron Air 3 2 4 5.
+
+110
+
+3 - G - DESCENTE
+3 - G3b - UTILISATION DES VITESSES
+
+• Vitesses spécifiques utilisées en contrôle d'approche.
+
+111
+
+P HRASÉOLOGIE COMPLÉMENTAIRE
+Citron Air 32 45, réduisez vitesse mini en lisse.
+Réduisons 220 nœuds, Citron Air 32 45.
+
+Citron Air 3 2 4 5, reduce minimum clean speed.
+Reducing 2 2 0 knots, Citron Air 3 2 4 5.
+
+Citron Air 32 45, réduisez vitesse mini d'approche.
+Réduisons 135 nœuds, Citron Air 32 45.
+
+Citron Air 3 2 4 5, reduce minimum approach speed.
+Reducing 1 3 5 knots, Citron Air 3 2 4 5.
+
+112
+
+3 - G - DESCENTE
+3 - G3c - UTILISATION DES VITESSES
+
+• Le contrôleur indique le sens de variation après avoir interrogé le pilote sur sa vitesse.
+
+113
+
+P HRASÉOLOGIE COMPLÉMENTAIRE
+Citron Air 32 45, quelle est votre vitesse ?
+300 nœuds, Citron Air 32 45.
+Citron Air 32 45, réduisez 280 nœuds pour séquencement.
+Réduisons 280 nœuds, Citron Air 32 45.
+
+Citron Air 3 2 4 5, say speed.
+300 knots, Citron Air 3 2 4 5.
+Citron Air 3 2 4 5, reduce 2 8 0 knots for sequencing.
+Reducing 2 8 0 knots, Citron Air 3 2 4 5.
+
+Citron Air 32 45, quel est votre nombre de mach ?
+Mach 76, Citron Air 32 45.
+Citron Air 32 45, augmentez mach 78 pour séquencement.
+Augmentons mach 78, Citron Air 32 45.
+
+Citron Air 3 2 4 5, say mach number.
+Mach 7 6, Citron Air 3 2 4 5.
+Citron Air 3 2 4 5, increase mach 7 8 for sequencing.
+Increasing mach 7 8, Citron Air 3 2 4 5.
+
+114
+
+3 - G - DESCENTE
+3 - G3d - UTILISATION DES VITESSES
+
+• Le contrôleur impose une borne inférieure ou supérieure à la vitesse. Lorsqu'une
+borne inférieure ou supérieure est indiquée, celle-ci est incluse.
+
+• Le contrôleur impose une vitesse avec une limite d'altitude ou de niveau ou avec une
+limite de position.
+
+115
+
+P HRASÉOLOGIE COMPLÉMENTAIRE
+Citron Air 32 45, descendez niveau 1 6 0, vitesse inférieure à
+270 nœuds.
+Descendons niveau 1 6 0, vitesse inférieure à 270 nœuds, Citron
+Air 32 45.
+
+Citron Air 3 2 4 5, descend level 1 6 0, speed 2 7 0 knots or less.
+Descending level 1 6 0, speed 2 7 0 knots or less, Citron Air 3 2 4 5.
+
+Citron Air 32 45, descendez niveau 1 6 0, vitesse supérieure à
+270 nœuds.
+Descendons niveau 1 6 0, vitesse supérieure à 270 nœuds,
+Citron Air 32 45.
+
+Citron Air 3 2 4 5, descend level 1 6 0, speed 2 7 0 knots or greater.
+Descending level 1 6 0, speed 2 7 0 knots or greater, Citron Air 3 2 4 5.
+
+Citron Air 32 45, descendez niveau 6 0, maintenez 300 nœuds
+jusqu'au passage du niveau 1 2 0.
+Descendons niveau 6 0, maintenons 300 nœuds jusqu'au
+passage du niveau 1 2 0, Citron Air 32 45.
+
+Citron Air 3 2 4 5, descend level 6 0, maintain 300 knots until passing
+level 1 2 0.
+Descending level 6 0, maintaining 300 knots until passing level 1 2 0,
+Citron Air 3 2 4 5.
+Citron Air 32 45, maintenez 280 nœuds jusqu'à "SAU".
+Maintenons 280 nœuds jusqu'à "SAU", Citron Air 32 45.
+
+Citron Air 3 2 4 5, maintain 2 8 0 knots until crossing "SAU".
+Maintaining 2 8 0 knots until crossing "SAU", Citron Air 3 2 4 5.
+
+116
+
+2 - A - PRÉVOL
+2 - A1 - GÉNÉRALITÉS
+
+117
+
+3 - G - DESCENTE
+3 - G3e - UTILISATION DES VITESSES
+
+E XPRESSIONS
+Réduisez 250 nœuds
+Reduce 2 5 0 knots
+
+Réduisons 250 nœuds
+Reducing 2 5 0 knots
+
+Maintenez 250 nœuds
+Maintain 2 5 0 knots
+
+Maintenons 250 nœuds
+Maintaining 2 5 0 knots
+
+Augmentez vitesse à 250 nœuds
+Increase 2 5 0 knots
+
+Augmentons vitesse à 250 nœuds
+Increasing 2 5 0 knots
+
+Vitesse 220 nœuds
+Speed 2 2 0 knots
+
+220 nœuds
+2 2 0 knots
+
+Vitesse libre
+No speed restriction
+
+E XEMPLE
+Citron Air 32 45, vitesse 270 nœuds pour séquencement.
+270 nœuds, Citron Air 32 45.
+puis
+Citron Air 32 45, vitesse libre.
+Roger, Citron Air 32 45.
+
+Citron Air 3 2 4 5, speed 2 7 0 knots for sequencing.
+2 7 0 knots, Citron Air 3 2 4 5.
+puis
+Citron Air 3 2 4 5, no speed restriction.
+Roger, Citron Air 3 2 4 5.
+
+118
+
+3 - G - DESCENTE
+3 - G4 - PASSAGE D’UN VOL CONTRÔLÉ DANS UN ESPACE AÉRIEN
+NON CONTRÔLÉ VERS UN AÉRODROME AFIS
+
+E MPLOI
+• Passage d’un aéronef IFR contrôlé en espace aérien non contrôlé, pour atterrissage
+sur un terrain doté d’un organisme AFIS ouvert.
+Note : Sont également concernés les aérodromes pour lesquels, dans certaines plages horaires
+publiées, l’organisme de contrôle est remplacé par un organisme AFIS.
+
+C ONDITIONS D’UTILISATION
+• Une clairance est délivrée vers le plus bas niveau de vol IFR utilisable dans l’espace
+aérien contrôlé. En-dessous, le pilote poursuit sa descente sous sa responsabilité.
+
+A CTIONS
+C O N T R Ô L E U R
+
+P
+
+I
+
+L
+
+O
+
+T
+
+E
+
+• Il indique au pilote, dans le cadre
+de la réglementation, la limite audelà de laquelle le service de
+contrôle n’est plus assuré.
+
+• En approchant le plus bas niveau
+de vol IFR utilisable, il confirme
+qu’il poursuit sa descente sous ce
+niveau.
+
+• Il s’assure du transfert de
+responsabilité des services
+d’information de vol et d’alerte à
+l’organisme AFIS.
+
+• Il poursuit la descente en espace
+aérien non contrôlé sous sa
+responsabilité.
+
+119
+
+P HRASÉOLOGIE DE BASE
+Citron Air 32 45, descendez niveau 8 0, espace aérien non
+contrôlé en dessous, rappelez libérant niveau 8 0.
+Descendons niveau 8 0, Citron Air 32 45.
+
+puis
+Marseille, Citron Air 32 45, libérons niveau 8 0 en descente.
+Citron Air 32 45, service du contrôle terminé, contactez le Puy
+Information 118, 0.
+Le Puy 118, 0, Citron Air 32 45, au revoir.
+
+Citron Air 3 2 4 5, descend level 8 0, you are going to leave controlled airspace
+below, report leaving level 8 0.
+Descending level 8 0, Citron Air 3 2 4 5.
+puis
+Marseille, Citron Air 3 2 4 5, leaving level 8 0 descending.
+Citron Air 3 2 4 5, control service terminated, contact Le Puy Information 1 1 8, 0.
+Le Puy 1 1 8, 0, Citron Air 3 2 4 5, good day.
+
+120
+
+3 - G - DESCENTE
+3 - G5a - ARRIVÉE D'UN VOL IFR CONTRÔLÉ VERS UN AÉRODROME
+EN EANC SUR LEQUEL AUCUN ORGANISME DE LA CIRCULATION
+AÉRIENNE N'EST EN FONCTIONNEMENT
+
+E MPLOI
+• Passage d'un aéronef IFR contrôlé vers un espace aérien non contrôlé (EANC) pour
+atterrissage sur un aérodrome où les services de contrôle et d'information de vol
+d'aérodrome (AFIS) ne sont pas rendus.
+• Permet d'informer le pilote du changement des services rendus à partir d'une limite
+qui lui est précisée.
+
+C ONDITIONS D’UTILISATION
+• Employée avant la libération de l'espace aérien contrôlé.
+
+A CTIONS
+C O N T R Ô L E U R
+• Il indique au pilote, dans le cadre
+de la réglementation, la limite au
+delà de laquelle le service de
+contrôle n'est plus assuré.
+
+P
+
+I
+
+L
+
+O
+
+T
+
+E
+
+• Il collationne l'heure d'arrivée
+prévue (service d'alerte).
+
+• Il donne son heure d'arrivée prévue
+et indique précisément ses
+intentions en approchant la limite
+des espaces aériens (ex : je fais des
+tours de piste, je fais des exercices
+de percée, ...)
+
+• Il continue de rendre les services
+d'information de vol et d'alerte
+jusqu'à la clôture du plan de vol.
+
+• Il poursuit sa descente en espace
+aérien non contrôlé sous sa propre
+responsabilité.
+• Il prend l'initiative de quitter la
+fréquence.
+• Il clôture son plan de vol.
+
+121
+
+P HRASÉOLOGIE DE BASE
+Citron Air 32 45, descendez niveau 6 0, espace aérien non
+contrôlé en dessous, rappelez libérant niveau 6 0.
+Descendons niveau 6 0, Citron Air 32 45.
+
+puis
+Marseille, Citron Air 32 45, libérons niveau 6 0, en descente,
+heure estimée d'arrivée Le Castellet 10 45.
+Citron Air 32 45, Le Castellet 10 45, service du contrôle terminé,
+rappelez quittant la fréquence.
+
+Citron Air 3 2 4 5, descend level 6 0, you are going to leave controlled airspace
+below, report leaving level 6 0.
+Descending level 6 0, Citron Air 3 2 4 5.
+puis
+Marseille, Citron Air 3 2 4 5, leaving level 6 0 descending, estimated time of
+arrival Le Castellet 1 0 4 5.
+Citron Air 3 2 4 5, Le Castellet 1 0 4 5, control service terminated, report leaving
+frequency.
+
+122
+
+3 - G - DESCENTE
+3 - G5b - ARRIVÉE D'UN VOL IFR CONTRÔLÉ VERS UN AÉRODROME EN
+EANC SUR LEQUEL AUCUN ORGANISME DE LA CIRCULATION
+AÉRIENNE N'EST EN FONCTIONNEMENT
+
+• Le contrôleur peut rappeler au pilote ses obligations en matière de clôture de plan
+de vol.
+
+123
+
+P HRASÉOLOGIE COMPLÉMENTAIRE
+Citron Air 32 45, descendez niveau 6 0, espace aérien non
+contrôlé en dessous, rappelez libérant niveau 6 0.
+Descendons niveau 6 0, Citron Air 32 45.
+
+puis
+Marseille, Citron Air 32 45, libérons niveau 6 0, en descente,
+heure estimée d'arrivée Le Castellet 10 45.
+Citron Air 32 45, Le Castellet 10 45, service du contrôle terminé,
+rappelez quittant la fréquence.
+
+puis
+Marseille, Citron Air 32 45, quittons la fréquence, au revoir.
+Citron Air 32 45, n'oubliez pas de clôturer votre plan de vol, au
+revoir.
+
+Citron Air 3 2 4 5, descend level 6 0, you are going to leave controlled airspace
+below, report leaving level 6 0.
+Descending level 6 0, Citron Air 3 2 4 5.
+puis
+Marseille, Citron Air 3 2 4 5, leaving level 6 0 descending, estimated time of
+arrival Le Castellet 1 0 4 5.
+Citron Air 3 2 4 5, Le Castellet 1 0 4 5, control service terminated, report
+leaving frequency.
+puis
+Marseille, Citron Air 3 2 4 5, leaving frequency, good day.
+Citron Air 3 2 4 5, remember to close your flight plan, good day.
+
+124
+
+2 - A - PRÉVOL
+2 - A1 - GÉNÉRALITÉS
+
+125
+
+3 - H - ATTENTES
+3 - H1 - GÉNÉRALITÉS
+
+E XPRESSIONS
+Circuit d'attente
+Holding pattern
+Pas de délai prévu
+No delay expected
+cause trafic
+due traffic
+cause météo
+due weather
+Nouvelle H_A_P 55
+Revised expected approach time 5 5
+
+H_A_P 55
+Expected approach time 5 5
+
+Délai indéterminé
+Delay not determined
+Attendez à vue verticale N
+Hold visual over N
+
+Attendons verticale N
+Holding over N
+
+Commencez l’approche à 28
+Commence approach at time 2 8
+
+Commencerons approche à 28
+Will commence approach at time 2 8
+
+Rappelez TALAR branche
+de rapprochement
+Report TALAR inbound track
+Rappelez TALAR branche
+d'éloignement
+Report TALAR outbound track
+
+126
+
+3 - H - ATTENTE
+3 - H2a - ATTENTE
+
+E MPLOI
+• Clairance délivrée lorsqu'un aéronef doit attendre.
+
+C ONDITIONS D’UTILISATION
+• Il existe une procédure publiée ou approuvée.
+
+A CTIONS
+C O N T R Ô L E U R
+• Dans le cas d'une attente prévue, il
+indique dans sa clairance le
+repère d'attente, le niveau et
+éventuellement l'HAP ou la durée
+prévisible de l'attente.
+
+P
+
+I
+
+L
+
+O
+
+T
+
+E
+
+• Il quitte le point significatif d'attente
+lorsqu'il a reçu une clairance complémentaire ou en cas d'interrupt i o n d e s l i a i s o n s
+radiotéléphoniques.
+
+127
+
+P HRASÉOLOGIE DE BASE
+Attente en route
+Citron Air 32 45, attendez à TANKO, niveau 3 3 0, cause panne
+radar à Barcelone, informations ultérieures à 10 50.
+Attendrons à TANKO, niveau 3 3 0, Citron Air 32 45.
+puis
+Citron Air 32 45, passez PAPAS à 10 55, quittez TANKO en
+fonction.
+Quitterons TANKO pour passer PAPAS à 10 55, Citron Air 32 45.
+
+Citron Air 3 2 4 5, hold at TANKO, level 3 3 0, due radar failure at Barcelona,
+further information at 1 0 5 0.
+Will hold at TANKO, level 3 3 0, Citron Air 3 2 4 5.
+puis
+Citron Air 3 2 4 5, cross PAPAS at 1 0 5 5, depart TANKO accordingly.
+Will depart TANKO to cross PAPAS at 1 0 5 5, Citron Air 3 2 4 5.
+Attente éloignée
+Citron Air 32 45, attendez à OKRIX, H_A_P MELUN, je répète
+MELUN, 13 45.
+Attendons à OKRIX, H_A_P MELUN 13 45, Citron Air 32 45.
+
+Citron Air 3 2 4 5, hold at OKRIX, expected approach time MELUN, I say again
+MELUN, 1 3 4 5.
+Holding at OKRIX, expected approach time MELUN 1 3 4 5, Citron Air 3 2 4 5.
+Attente à l’arrivée
+Citron Air 32 45, descendez niveau 1 1 0, attendez à TALAR,
+H_A_P 35.
+Descendons niveau 1 1 0, attendrons à TALAR, H_A_P 35, Citron
+Air 32 45.
+
+Citron Air 3 2 4 5, descend level 1 1 0, hold at TALAR, expected approach
+time 3 5.
+Descending level 1 1 0, will hold at TALAR, expected approach time 3 5,
+Citron Air 3 2 4 5.
+
+128
+
+3 - H - ATTENTE
+3 - H2b - ATTENTE
+
+E XPRESSIONS
+Demandons instructions d’attente
+Requesting holding instructions
+
+a) Attente basée sur un VOR :
+
+Citron Air 32 45, attendez à "NIZ", niveau 1 1 0, rapprochement
+1 6 9 degrés, virages à gauche, éloignement 1 minute, vitesse
+220 nœuds.
+Attendons à "NIZ", niveau 1 1 0, rapprochement 1 6 9 degrés,
+virages à gauche, éloignement 1 minute, vitesse 220 nœuds,
+Citron Air 32 45.
+
+Citron Air 3 2 4 5, hold at "NIZ", level 1 1 0, inbound track 1 6 9 degrees, lefthand pattern, outbound time 1 minute, speed 2 2 0 knots.
+Holding at "NIZ", level 1 1 0, inbound track 1 6 9 degrees, left-hand pattern,
+outbound time 1 minute, speed 2 2 0 knots, Citron Air 3 2 4 5.
+b) Attente basée sur un point VOR/DME :
+Citron Air 32 45, attendez radiale 1 8 3 "NIZ" à 22 D_M_E, niveau
+100, rapprochement 0 0 3 degrés, virages à gauche, éloignement
+limité à 27 D_M_E, vitesse 220 nœuds.
+Attendons radial 1 8 3 "NIZ" à 22 D_M_E, niveau 100,
+rapprochement 0 0 3 degrés, virages à gauche, éloignement
+limité à 27 D_M_E, vitesse 220 nœuds, Citron Air 32 45.
+
+Citron Air 3 2 4 5, hold on "NIZ" 1 8 3 radial, at 2 2 D_M_E, level 100, inbound
+track 0 0 3 degrees, left-hand pattern, limiting outbound distance 2 7 D_M_E,
+speed 2 2 0 knots.
+Holding on "NIZ" 1 8 3 radial at 2 2 D_M_E, level 100, inbound track
+0 0 3 degrees, left-hand pattern, limiting outbound distance 2 7 D_M_E,
+speed 2 2 0 knots, Citron Air 3 2 4 5.
+
+129
+
+3 - H - ATTENTES
+3 - H2c - ATTENTE
+
+c) Attente basée sur une intersection de radials VOR :
+Citron Air 32 45, attendez à l'intersection du radial 1 8 8 "CNM"
+e
+t
+du radial 0 8 6 "LUC", niveau 100, rapprochement 0 8 6 degrés,
+virages à gauche, éloignement 1 minute, vitesse 220 nœuds.
+Attendons à l'intersection du radial 1 8 8 "CNM" et du radial 0 8
+6 "LUC", niveau 100, rapprochement 0 8 6 degrés, virages à
+gauche, éloignement 1 minute, vitesse 220 nœuds,
+Citron Air 32 45.
+
+Citron Air 3 2 4 5, hold at intersection of radial 1 8 8 "CNM" and "LUC" 0 8 6
+radial, level 100, inbound track 0 8 6 degrees, left-hand pattern, outbound time
+1 minute, speed 2 2 0 knots.
+Holding at intersection of "CNM" 1 8 8 radial and "LUC" 0 8 6 radial,
+level 100, inbound track 0 8 6 degrees, left-hand pattern, outbound time
+1 minute, speed 2 2 0 knots, Citron Air 3 2 4 5.
+
+130
+
+3 - H - ATTENTE
+3 - H3 - RETARDEMENT EN ROUTE HORS ATTENTE DÉFINIE
+
+E MPLOI
+• Clairance délivrée lorsqu'un aéronef doit être retardé.
+
+C ONDITIONS D’UTILISATION
+• Il n'existe pas de procédure publiée ou approuvée.
+
+A CTIONS
+C O N T R Ô L E U R
+
+P
+
+• Il s'assure des protections vis à vis
+du relief et des séparations vis à vis
+des aéronefs, des volumes
+particuliers,...
+
+131
+
+I
+
+L
+
+O
+
+T
+
+E
+
+P HRASÉOLOGIE DE BASE
+Citron Air 32 45, pouvez-vous réduire la vitesse pour passer
+"ALG" à 10 30 ou après ?
+Affirme, Citron Air 32 45.
+Citron Air 32 45, réduisez la vitesse pour passer "ALG" à 10 30
+ou après.
+Réduisons pour passer "ALG" à 10 30 ou après, Citron Air 32
+45.
+
+Citron Air 3 2 4 5, say if able to reduce speed to cross "ALG" at 1 0 3 0 or later ?
+Affirm, Citron Air 3 2 4 5.
+Citron Air 3 2 4 5, reduce speed to cross "ALG" at 1 0 3 0 or later.
+Reducing to cross "ALG" at 1 0 3 0 or later, Citron Air 3 2 4 5.
+
+Citron Air 32 45, faites un 360 à gauche, pour retardement.
+Faisons un 360 à gauche, Citron Air 32 45.
+
+Citron Air 3 2 4 5, make a 3 60 by the left, for delaying action.
+Making a 3 60 by the left, Citron Air 3 2 4 5.
+
+Citron Air 32 45, attendez à "STP", virage à droite, éloignement
+1 minute 30, niveau 3 5 0.
+Attendons à "STP", virage à droite, éloignement 1 minute 30,
+niveau 3 5 0, Citron Air 32 45.
+
+Citron Air 3 2 4 5, hold at "STP", right turn, outbound time 1 minute 30 seconds,
+level 3 5 0.
+Holding at "STP", right turn, outbound time 1 minute 30 seconds, level 3 5 0,
+Citron Air 3 2 4 5.
+
+132
+
+2 - A - PRÉVOL
+2 - A1 - GÉNÉRALITÉS
+
+133
+
+3 - I - APPROCHE
+3 - I1 - GÉNÉRALITÉS
+
+E XPRESSIONS
+Autorisé approche I_L_S piste 23
+Cleared I_L_S approach runway 2 3
+
+Autorisé approche I_L_S 23
+Cleared I_L_S approach runway 2 3
+Demandons approche directe
+Requesting straight-in approach
+
+Autorisé approche directe
+Cleared straight-in approach
+
+Autorisé approche directe
+Cleared straight-in approach
+
+Rappelez virage de procédure
+Report procedure turn
+Connaissez-vous la procédure
+d’approche ?
+Are you familiar with the approach
+procedure ?
+Approche I_L_S impossible,
+approche VOR en vigueur
+I_L_S approach not available,
+V_O_R approach in use
+
+E XEMPLE
+Citron Air 32 45, approche I_L_S 23 impossible cause panne
+localizer, approche VOR piste 23 en vigueur.
+Approche VOR piste 23 en vigueur, Citron Air 32 45.
+
+Citron Air 3 2 4 5, I_L_S approach 2 3 not available due localizer failure,
+V_O_R approach runway 2 3 in use.
+V_O_R approach runway 2 3 in use, Citron Air 3 2 4 5.
+
+134
+
+3 - I - APPROCHE
+3 - I2 - APPROCHE INDIRECTE MVL (Manœuvre à Vue Libre)
+
+E MPLOI
+• À l’issue d’une procédure d’approche indirecte aux instruments, des manœuvres à vue
+se font librement à l’intérieur d’une zone déterminée pour rejoindre l’axe d’atterrissage.
+Procédure d’approche ne répondant pas aux spécifications de l’approche directe.
+
+A CTIONS
+C O N T R Ô L E U R
+• Il délivre la clairance d’approche
+indirecte.
+
+P
+
+I
+
+L
+
+O
+
+T
+
+E
+
+• Il signale qu’il quitte l’axe radiobalisé.
+
+ou
+• Il signale qu’il effectue la
+procédure d’approche
+interrompue de la procédure
+d’approche directe.
+
+135
+
+P HRASÉOLOGIE DE BASE
+Citron Air 32 45, autorisé approche I_L_S piste 33, pour M_V_L
+piste 15.
+Autorisé approche I_L_S piste 33, pour M_V_L piste 15, Citron Air
+32 45.
+
+puis, au moment opportun
+Citron Air 32 45, rappelez à l’ouverture.
+Rappellerons à l’ouverture, Citron Air 32 45.
+
+Citron Air 3 2 4 5, cleared I_L_S approach runway 3 3, then circling runway 1 5.
+Cleared I_L_S approach runway 3 3, then circling runway 1 5, Citron Air 3 2 4 5.
+puis, au moment opportun
+Citron Air 3 2 4 5, report breaking
+Will report breaking, Citron Air 3 2 4 5.
+
+136
+
+3 - I - APPROCHE
+3 - I3 - MANOEUVRE À VUE SUR TRAJECTOIRE PRESCRITE, VPT
+(VISUAL MANOEUVRING USING PRESCRIBED TRACK)
+
+E MPLOI
+• La procédure de manoeuvre à vue imposée (VPT) est une procédure d’approche indirecte
+effectuée à l'issue d'une procédure d'approche aux instruments, suivant une trajectoire
+définie à l'aide de repères visuels ou radioélectriques.
+Remarque : Généralement, la procédure d’approche indirecte est constituée de la partie
+de l’approche directe jusqu’au point de divergence et de la manouvre à vue imposée
+(VPT).
+
+A CTIONS
+C O N T R Ô L E U R
+• Il délivre la clairance d'approche
+indirecte, avant l’IAF.
+
+P
+
+I
+
+L
+
+O
+
+T
+
+E
+
+• Au point de divergence de la
+procédure VPT, il signale :
+- qu’il quitte l’axe radioguidé de la
+procédure de l’approche directe
+ou
+- qu’il effectue la procédure
+d’approche interrompue de la
+procédure
+
+137
+
+P HRASÉOLOGIE DE BASE
+Citron Air 32 45, autorisé approche I_L_S piste 33, pour V_P_T
+piste 15.
+Autorisé approche I_L_S piste 33, pour V_P_T piste 15, Citron Air
+32 45.
+
+puis, au moment opportun
+Citron Air 32 45, rappelez à l'ouverture droite.
+Rappellerons à l'ouverture droite, Citron Air 32 45.
+
+Citron Air 3 2 4 5, cleared I_L_S approach runway 3 3, then V_P_T runway 1 5.
+Cleared I_L_S approach runway 3 3, then V_P_T runway 1 5, Citron Air 3 2 4 5.
+puis, au moment opportun
+Citron Air 3 2 4 5, report breaking right.
+Will report breaking right, Citron Air 3 2 4 5.
+
+138
+
+3 - I - APPROCHE
+3 - I4a - CLAIRANCE D’APPROCHE A VUE
+
+E MPLOI
+• Clairance pouvant être demandée par le pilote ou proposée par le contrôleur, pour
+permettre à un aéronef en vol IFR de ne pas exécuter, ou d’interrompre une procédure
+d’approche aux instruments publiée, en exécutant une approche par repérage visuel du
+sol.
+
+C ONDITIONS D’UTILISATION
+• Les conditions dans lesquelles le contrôleur peut proposer une approche à vue
+sont fixées par l’autorité compétente des services de la circulation aérienne.
+• La clairance d’approche à vue peut être subordonnée à l’acceptation par le pilote
+de restrictions d’évolution vers la piste émises par le contrôle indépendamment
+des éventuelles consignes particulières ou locales en vigueur sur l’aérodrome.
+• De nuit, le plafond n’est pas inférieur à l’altitude minimale de secteur ou, le cas
+échéant, de la trajectoire de ralliement empruntée.
+
+A CTIONS
+C O N T R Ô L E U R
+• Il continue d’assurer, entre
+l’aéronef qui bénéficie de
+la clairance d’approche à vue
+et les autres aéronefs, les
+séparations applicables dans
+l’espace considéré.
+
+P
+
+I
+
+L
+
+O
+
+T
+
+E
+
+• Il voit l’aérodrome.
+• Il garde le contact visuel avec le sol.
+• Il juge que la visibilité et le plafond
+permettent une approche à vue et
+estime l’atterrissage possible.
+• Il respecte les éventuelles consignes
+particulières en vigueur sur
+l’aérodrome et les restrictions
+d’évolution vers la piste.
+
+• RCA3 § 4.3.3
+
+139
+
+P HRASÉOLOGIE DE BASE
+Clairance délivrée sur demande du pilote :
+De Gaulle, Citron Air 32 45, demandons approche à vue piste 0
+8 droite.
+Citron Air 32 45, autorisé approche à vue piste 0 8 droite.
+
+De Gaulle, Citron Air 3 2 4 5, requesting visual approach runway 0 8 right.
+Citron Air 3 2 4 5, cleared visual approach runway 0 8 right.
+Clairance délivrée sur proposition du contrôleur :
+Citron Air 32 45, acceptez-vous approche à vue piste 10 ?
+Affirme, Citron Air 32 45.
+Citron Air 32 45, autorisé approche à vue piste 10.
+Autorisé approche à vue piste 10, Citron Air 32 45.
+ou
+Négatif, Citron Air 32 45.
+Citron Air 32 45, autorisé approche I_L_S piste 10.
+Autorisé approche I_L_S piste 10, Citron Air 32 45.
+
+Citron Air 3 2 4 5, do you accept visual approach runway 1 0 ?
+Affirm, Citron Air 3 2 4 5
+Citron Air 3 2 4 5, cleared visual approach runway 1 0.
+Cleared visual approach runway 1 0, Citron Air 3 2 4 5.
+ou
+Negative, Citron Air 3 2 4 5.
+Citron Air 3 2 4 5, cleared I_L_S approach runway 1 0.
+Cleared I_L_S approach runway 1 0, Citron Air 3 2 4 5.
+
+140
+
+3 - I - APPROCHE
+3 - I4b - CLAIRANCE D’APPROCHE A VUE
+
+• Cas d’approches à vue successives (conditions d’utilisations et actions de la fiche
+précédente inchangées).
+Une séparations est maintenue jusqu’à ce que le pilote voit l’aéronef qui précède.
+Lorsque l’instruction de suivre l’aéronef précédent est délivrée, il incombe au pilote
+d’assurer sa séparation en tenant compte de la turbulence de sillage.
+- Le contrôleur maintient une séparation jusqu’à ce que le pilote de l’aéronef
+qui suit, signale qu’il voit l’aéronef qui le précède. Il émet, si nécessaire, une
+mise en garde sur la possibilité de turbulences de sillage.
+- Le pilote demande, si nécessaire, une séparation supplémentaire.
+
+• Une information sur la turbulence de sillage est délivrée, si nécessaire, au pilote.
+
+141
+
+P HRASÉOLOGIE COMPLÉMENTAIRE
+Sur demande du pilote
+Citron Air 32 45, demandons approche à vue piste 10.
+Citron Air 32 45, avez-vous visuel sur trafic précédent ?
+Affirme, Citron Air 32 45.
+Citron Air 32 45, autorisé approche à vue piste 10, assurez
+votre séparation avec Fokker 70 devant vous.
+
+Citron Air 3 2 4 5, requesting visual approach runway 1 0.
+Citron Air 32 45, have you visual contact on preceeding traffic ?
+Affirm, Citron Air 3 2 4 5.
+Citron Air 3 2 4 5, cleared visual approach runway 1 0, maintain own
+separation from preceeding Fokker 70.
+Sur demande du contrôleur
+Citron Air 32 45, acceptez-vous approche à vue piste 10 derrière
+A 320 ?
+Affirme, Citron Air 32 45.
+Citron Air 32 45, autorisé approche à vue piste 10, assurez votre
+séparation avec A 320 devant vous.
+Autorisé approche à vue piste 10 derrière A 320, Citron Air 32 45.
+
+Citron Air 3 2 4 5, do you accept visual approach runway 1 0 behind
+Airbus 3 2 0 ?
+Affirm, Citron Air 3 2 4 5.
+Citron Air 3 2 4 5, cleared visual approach runway 1 0, maintain own separation
+from preceeding Airbus 3 2 0.
+Cleared visual approach runway 1 0 behind Airbus 3 2 0.
+
+Citron Air 32 45, attention, turbulence de sillage possible.
+Reçu, Citron Air 32 45.
+
+Citron Air 3 2 4 5, caution, wake turbulence possibility.
+Roger, Citron Air 3 2 4 5.
+
+142
+
+3 - I - APPROCHE
+3 - I5 - CLAIRANCE D’APPROCHE RNAV
+
+E MPLOI
+• La clairance d’approche RNAV est demandée par le pilote: l’utilisation de cette
+procédure dépend notamment d’informations relatives aux signaux GPS disponibles
+uniquement à bord des aéronefs
+Remarque : dans le cas particulier d’une CDO qui débute en amont de l’IAF sur une
+STAR, le contrôleur peut proposer la procédure au pilote.
+
+A CTIONS
+C O N T R Ô L E U R
+• Il guide l’aéronef ou demande au
+pilote de suivre une route directe
+vers le début de l’approche RNAV.
+
+P
+
+I
+
+L
+
+O
+
+T
+
+E
+
+• Il s’assure que les informations lui
+permettant d’effectuer l’approche
+RNAV sont disponibles tout au
+long de la procédure.
+
+143
+
+P HRASÉOLOGIE DE BASE
+Citron Air 32 45, demandons approche R_NAV piste 0 8.
+Citron Air 32 45, autorisé approche R_NAV piste 0 8.
+
+Citron Air 3 2 4 5, requesting R_NAV approach runway 0 8.
+Citron Air 3 2 4 5, cleared R_NAV approach runway 0 8.
+
+En cas de guidage radar suivi d’une approche finale RNAV :
+
+Citron Air 32 45, demandons approche finale R_NAV piste 0 8
+droite.
+Citron Air 32 45, quittez BALOD cap 0 3 0, guidage radar pour
+finale R_NAV piste 0 8 droite.
+Puis, au moment opportun
+Citron Air 32 45, tournez à droite cap 0 6 0, descendez 4000 pieds
+Q_N_H 1 0 2 6, interceptez finale RNAV piste 0 8 droite, rappelez
+établi.
+Puis, au moment opportun
+Citron Air 32 45, autorisé approche finale R_NAV piste 0 8 droite.
+
+Citron Air 3 2 4 5, requesting R_NAV final approach runway 0 8 right.
+Citron Air 3 2 4 5, depart BALOD heading 0 3 0, vectoring R_NAV final approach
+runway 0 8 right.
+Puis, au moment opportun
+Citron Air 3 2 4 5, turn right heading 0 6 0, descend 4000 feet Q_N_H 1 0 2 6,
+intercept R_NAV final runway 0 8 right, report established.
+Puis, au moment opportun
+Citron Air 3 2 4 5, cleared R_NAV final approach runway 0 8 right.
+
+144
+
+En cas d’approche initiale et intermédiaire RNAV1 (ODRAN 1A dans l’exemple)
+possédant un identifiant suivie d’une approche finale RNAV:
+Citron Air 32 45, demandons approche finale R_NAV piste 0 6.
+Citron Air 32 45, autorisé ODRAN 1 A pour [finale] R_NAV
+piste 0 6.
+Puis, au moment opportun
+Citron Air 32 45, interceptez finale R_NAV piste 0 6, rappelez
+établi.
+Puis, au moment opportun
+Citron Air 32 45, autorisé approche finale R_NAV piste 0 6.
+
+Citron Air 3 2 4 5, requesting R_NAV final approach runway 0 6
+Citron Air 3 2 4 5, cleared ODRAN 1 A then R_NAV final runway 0 6.
+Puis, au moment opportun
+Citron Air 3 2 4 5, intercept R_NAV final runway 0 6, report established.
+Puis, au moment opportun
+Citron Air 3 2 4 5, cleared R_NAV final approach runway 0 6.
+
+En cas impossibilité de poursuivre l’approche alors que celle-ci a débuté :
+
+Citron Air 32 45, approche R_NAV piste 0 8 impossible cause
+équipement.
+
+Citron Air 3 2 4 5, unable R_NAV approach runway 0 8 due equipment.
+
+144 a
+
+Page laissée intentionnelllement blanche
+
+144 b
+
+3 - J - CIRCUIT D’AÉRODROME CONTRÔLÉ
+3 - J1a - ARRIVÉE - INTÉGRATION DANS LE CIRCUIT
+
+E XPRESSIONS
+Attendez à vue cinq minutes verticale
+SA
+Hold visual five minutes over S A
+
+Attendons verticale S A
+Holding over S A
+
+Entrez vent arrière piste 0 4
+Join downwind runway 0 4
+Entrez vent arrière main gauche
+piste 15 gauche
+Join left-hand downwind runway 1 5
+left
+
+Entrerons vent arrière main gauche
+piste 15 gauche
+Will join left-hand downwind
+runway 1 5 left
+
+Exécutez approche directe piste 15
+gauche, rappelez longue finale
+Make straight-in approach runway
+1 5 left, report long final
+
+Exécutons approche directe piste 15
+gauche
+Making straight-in approach
+runway 1 5 left
+
+Entrez base main droite piste 33
+droite
+Join right-hand base runway 3 3
+right
+
+Entrerons base main droite piste 33
+droite
+Will join right-hand base runway 3 3
+right
+
+En l’absence d’ATIS sur l’aérodrome, avant de délivrer la clairance d’entrée dans le
+circuit d’aérodrome, le contrôleur doit fournir, dans cet ordre, la piste en service, la
+direction et la vitesse du vent à la surface, le QNH et le QFE.
+
+145
+
+3 - J - CIRCUIT D’AÉRODROME CONTRÔLÉ
+3 - J1b - ARRIVÉE - INTÉGRATION DANS LE CIRCUIT
+
+E XEMPLE
+Blagnac Tour, bonjour, F B X.
+F B X, bonjour, j'écoute.
+F B G B X, P_A 28, V_F_R d'Albi à Blagnac pour un toucher, Agen
+ensuite, 1500 pieds, E à 10 0 5, information I reçue, demandons
+intégration.
+F B X, roger, rappelez E.
+Rappellerons E, F B X.
+
+puis
+Blagnac Tour, F B X, passons E.
+F B X, entrez vent arrière main droite piste 33 droite, rappelez
+vent arrière.
+Rappellerons vent arrière main droite piste 33 droite, F B X.
+
+Blagnac Tower, good morning, F B X.
+F B X, good morning, pass your message.
+F B G B X, P_A 2 8, V_F_R from Albi to Blagnac for touch and go, Agen next,
+1500 feet, E time 1 0 0 5, with information I. Requesting joining instructions.
+F B X, roger, report E.
+Will report E, F B X.
+puis
+Blagnac Tower, F B X, crossing E.
+F B X, join right-hand downwind runway 3 3 right, report downwind.
+Will report right-hand downwind runway 3 3 right, F B X.
+
+146
+
+3 - J - CIRCUIT D’AÉRODROME CONTRÔLÉ
+3 - J2a - DANS LE CIRCUIT
+
+E XPRESSIONS
+Montée initiale
+Initial climb
+Vent traversier
+Crosswind leg
+Vent arrière
+Downwind
+Travers mi-piste
+Abeam mid-runway
+Fin de vent arrière
+End of downwind
+Base
+Base
+Dernier virage
+Turning final
+Finale
+Final
+Continuez approche, A_T_R
+dégageant la piste
+Continue approach, A_T_R
+vacating runway
+Continuez approche Boeing 737 au
+départ
+Continue approach Boeing 7 3 7
+departing
+Circuit court
+Short circuit
+Faites un 360 à droite
+Make a 3 60 by the right
+Allongez vent arrière
+Extend downwind
+
+147
+
+3 - J - CIRCUIT D’AÉRODROME CONTRÔLÉ
+3 - J2b - DANS LE CIRCUIT
+
+E XEMPLE
+Blagnac Tour, F B X, vent arrière main droite piste 33 droite.
+F B X, numéro trois, trafic précédant, Cessna 172, en base,
+rappelez base main droite piste 33 droite.
+Rappellerons base main droite piste 33 droite, trafic en vue, F B
+X.
+
+puis
+Blagnac Tour, F B X, base main droite piste 33 droite.
+F B X, rappelez finale piste 33 droite.
+Rappellerons finale piste 33 droite, F B X.
+
+Blagnac Tower, F B X, right-hand downwind runway 3 3 right.
+F B X, number three, traffic preceding, Cessna 1 7 2 on base, report right-hand
+base runway 3 3 right.
+Will report right-hand base runway 3 3 right, traffic in sight, F B X.
+puis
+Blagnac Tower, F B X, right-hand base runway 3 3 right.
+F B X, report final runway 3 3 right.
+Will report final runway 3 3 right, F B X.
+
+148
+
+3 - J - CIRCUIT D’AÉRODROME CONTRÔLÉ
+3 - J3 - CLÔTURE DES COMMUNICATIONS EN SORTIE DE CIRCUIT
+
+E XPRESSIONS
+Rappelez quittant la fréquence
+Report leaving frequency
+Sortie de circuit,
+quittons la fréquence
+Leaving circuit and frequency
+
+149
+
+3 - K - ATTERRISSAGE
+3 - K1 - ATTERRISSAGE
+
+E XPRESSIONS
+Autorisé atterrissage piste 33
+droite, vent 350 degrés 10 nœuds
+Cleared to land runway 3 3 right,
+wind 3 5 0 degrees 1 0 knots
+
+Autorisé atterrissage piste 33 droite
+Cleared to land runway 3 3 right
+
+Seuil décalé
+Displaced threshold
+Piste en dur
+Paved runway
+Piste en herbe
+Grass strip
+
+150
+
+3 - K - ATTERRISSAGE
+3 - K2 – CLAIRANCE ANTICIPÉE D’ATTERRISSAGE
+
+E MPLOI
+• La clairance anticipée d'atterrissage est délivrée au pilote d’un aéronef n°2 lorsque le
+contrôleur est raisonnablement sûr que la séparation avec l’aéronef qui le précède
+sera respectée au moment où celui-ci franchira le seuil de piste.
+
+C ONDITIONS D’UTILISATION
+• Toutes les règles de séparation sont respectées (règles générales, séparations en raison
+de la turbulence de sillage et éventuelle réduction des séparations).
+• L’autorisation d’atterrisage n’est pas délivrée avant que l’aéronef précédent ait franchi
+le seuil de piste, sauf cas particulier nécessitant une étude de sécurité.
+
+A CTIONS
+C O N T R Ô L E U R
+• Il s’assure que les séparations
+seront respectées au moment où
+l’aéronef franchira le seuil de
+piste.
+
+P
+
+I
+
+L
+
+O
+
+T
+
+E
+
+• Il informe le contrôleur de toute
+variation significative de sa vitesse.
+
+• Il informe le pilote autorisé à
+atterrir, qu’un autre aéronef le
+précède à l’atterrissage, sauf si le
+pilote a signalé l’avoir en vue.
+
+151
+
+P HRASÉOLOGIE DE BASE
+Citron Air 32 45, 3 nautiques derrière un Airbus 320, vent 250
+degrés 12 nœuds, piste 26 gauche, autorisé à l’atterrissage.
+Piste 26 gauche, autorisé à l’atterrissage, Citron Air 32 45.
+
+Citron Air 3 2 4 5, 3 miles behind an Airbus 3 2 0, wind 2 5 0 degrees 1 2 knots,
+runway 2 6 left, cleared to land.
+Runway 2 6 left, cleared to land, Citron Air 3 2 4 5.
+
+152
+
+2 - A - PRÉVOL
+2 - A1 - GÉNÉRALITÉS
+
+153
+
+3 - K - ATTERRISSAGE
+3 - K3 - REMISE DE GAZ - INTERRUPTION D'APPROCHE
+
+E XPRESSIONS
+Remettez les gaz
+Go around
+
+Remettons les gaz
+Going around
+
+En cas de remise de gaz
+In case of go-around
+En cas d'approche interrompue
+In case of missed approach
+
+E XEMPLES
+F B X, remettez les gaz, rappelez vent arrière main droite piste
+33 droite.
+Remettons les gaz, rappellerons vent arrière main droite piste
+33 droite, F B X.
+
+F B X, go around, report right-hand downwind runway 3 3 right.
+
+Citron Air 32 45, en cas d'approche interrompue, montez 4000
+pieds dans l'axe de piste puis tournez à droite direct T L B.
+En cas d'approche interrompue, monterons 4000 pieds dans
+l'axe de piste puis tournerons à droite direct T L B, Citron Air 32
+45.
+
+Citron Air 3 2 4 5, in case of missed approach, climb 4000 feet on runway
+heading then turn right direct T L B.
+In case of missed approach, will climb 4000 feet on runway heading then will
+turn right direct T L B, Citron Air 3 2 4 5.
+
+154
+
+3 - K - ATTERRISSAGE
+3 - K4a - APRÈS ATTERRISSAGE
+
+E XPRESSIONS
+Vitesse contrôlée
+Speed under control
+
+Rappelez piste dégagée
+Report runway vacated
+Dégagez première à gauche
+Vacate first left
+
+Première à gauche
+First left
+
+Dégagement grande vitesse
+High-speed turn-off
+Dégagez rapidement la piste
+Expedite vacating runway
+Remontez piste
+Backtrack runway
+
+Remontons piste
+Backtracking runway
+
+Maintenez point d’arrêt S2
+Maintain holding point S2
+
+Maintenons point d’arrêt S2
+Maintaining holding point S2
+
+Piste occupée
+Runway occupied
+Piste dégagée
+Runway vacated
+Roulez aérogare 2 poste E 7
+Taxi terminal 2 stand E 7
+
+Roulons aérogare 2 poste E 7
+Taxiing terminal 2 stand E 7
+
+Roulez parking aviation générale
+Taxi general aviation apron
+
+Roulons parking aviation générale
+Taxiing general aviation apron
+
+Un 180 sur la raquette
+A 1 80 on the turn-around pad
+
+155
+
+3 - K - ATTERRISSAGE
+3 - K4b - APRÈS ATTERRISSAGE
+
+E XEMPLES
+Citron Air 32 45, autorisé atterrissage piste 33 droite, vent 350
+degrés 10 noeuds, dégagement rapide si possible.
+Autorisé atterrissage piste 33 droite, Citron Air 32 45.
+
+Citron Air 3 2 4 5, cleared to land runway 3 3 right, wind 3 5 0 degrees
+1 0 knots, expedite vacating if possible.
+Cleared to land runway 3 3 right, Citron Air 3 2 4 5.
+
+Citron Air 32 45, faites un 180, remontez piste puis dégagez
+première à gauche.
+Remontons piste puis première à gauche, Citron Air 32 45.
+
+Citron Air 3 2 4 5, make a 1 80, backtrack runway then vacate first left.
+Backtracking runway then first left, Citron Air 3 2 4 5.
+
+156
+
+3 - K - ATTERRISSAGE
+3 - K 5 – TRAVERSÉE D’UNE PISTE RESERVÉE AU DÉCOLLAGE
+
+E MPLOI
+• Traversée d’une piste de décollage par un aéronef à l’arrivée pour rejoindre l’aire de
+trafic.
+
+C ONDITIONS D’UTILISATION
+• Plusieurs aéronefs peuvent être autorisés à traverser simultanément une piste.
+• La traversée de piste est effectuée avec ou sans attente.
+
+A CTIONS
+C O N T R Ô L E U R
+• Il délivre à chaque aéronef une
+clairance de traversée de piste.
+
+P
+
+I
+
+L
+
+O
+
+T
+
+E
+
+• En fonction de la clairance
+délivrée, il maintient avant la piste
+ou il la traverse.
+• Il collationne la clairance.
+
+157
+
+P HRASÉOLOGIE DE BASE
+Avec attente :
+Citron Air 32 45, maintenez avant piste 18 droite sur voie B 7.
+Maintenons avant piste 18 droite, sur voie B 7,Citron Air 32 45.
+
+puis
+Citron Air 32 45, traversez piste 18 droite, et après la traversée
+contactez Saint-Ex sol 121, 82.
+Traversons piste 18 droite, et après la traversée contacterons
+Saint-Ex sol 121, 82, Citron Air 32 45.
+
+Citron Air 3 2 4 5, hold short of runway 1 8 right, on taxiway B 7.
+Holding short of runway 1 8 right, on taxiway B 7, Citron Air 3 2 4 5.
+puis
+Citron Air 3 2 4 5, cross runway 1 8 right, and after crossing, contact
+Saint-Ex Ground 1 2 1, 8 2.
+Crossing runway 1 8 right and after crossing will contact
+Saint-Ex Ground 1 2 1, 8 2, Citron Air 3 2 4 5.
+
+Sans attente :
+Citron Air 32 45, poursuivez le roulage, traversez piste 18 droite
+et après traversée, contactez Saint-Ex sol 121, 82.
+Poursuivons roulage, traversons piste 18 droite, et après traversée contacterons Saint-Ex sol 121, 82, Citron Air 32 45.
+
+Citron Air 3 2 4 5, keep taxiing, cross runway 1 8 right and after crossing
+contact Saint Ex ground 1 2 1, 8 2.
+Crossing runway 1 8 right and after crossing will contact
+Saint-Ex ground 1 2 1, 8 2, Citron Air 3 2 4 5.
+
+158
+
+3 - K - ATTERRISSAGE
+3 - K6a - MANŒUVRES PARTICULIÈRES
+
+E XPRESSIONS
+Faites un atterrissage complet
+Make full stop
+
+Atterrissage complet
+Full stop landing
+Demandons toucher.
+Requesting touch and go
+
+Autorisé toucher piste 28
+Cleared touch and go runway 2 8
+Demandons circuit basse hauteur
+Requesting low circuit
+Circuit basse hauteur approuvé
+Low circuit approved
+Demandons exercice d'encadrement
+Requesting practice forced landing
+Exercice d'encadrement approuvé.
+Practice forced landing approved
+Demandons exercice d'autorotation
+Requesting practice autorotation
+Exercice d'autorotation approuvé
+Practice autorotation approved
+
+Demandons passage bas
+Requesting low pass
+
+Autorisé passage bas
+Cleared low pass
+
+159
+
+3 - K - ATTERRISSAGE
+3 - K6b - MANŒUVRES PARTICULIÈRES
+
+E XPRESSIONS
+L'expression ci-dessous permet de laisser au pilote, lorsque le trafic le permet, le choix
+de la manœuvre à effectuer : remise de gaz, toucher ou atterrissage complet.
+
+Demandons option
+Requesting option
+Autorisé option piste 28
+Cleared option runway 2 8
+
+160
+
+3 - K - ATTERRISSAGE
+3 - K7 - CLÔTURE DU PLAN DE VOL À L'ARRIVÉE
+
+E MPLOI
+• Règle permettant la clôture du plan de vol IFR ou VFR à l’arrivée sur un aérodrome
+dépourvu d’organisme de la circulation aérienne.
+
+C ONDITIONS D’UTILISATION
+• En cas de doute sur les possibilités d’acheminement du compte rendu d’arrivée, le
+pilote doit transmettre par radio juste avant l’atterrissage, un message tenant lieu de
+compte rendu d’arrivée à un organisme de la circulation aérienne.
+• Le compte rendu d’arrivée doit comporter les éléments suivants :
+- identification d’aéronef,
+- terrains de départ et arrivée,
+- heure d’arrivée.
+
+A CTIONS
+C O N T R Ô L E U R
+• Il transmet le compte rendu
+d’arrivée
+aux
+organismes
+concernés.
+
+P
+
+I
+
+L
+
+O
+
+T
+
+E
+
+• Juste avant l’atterrissage,
+il
+transmet son compte rendu
+d’arrivée.
+
+161
+
+P HRASÉOLOGIE DE BASE
+Le vol est connu de l'organisme :
+Marseille, F B X, heure estimée d'arrivée 15 55, clôturons plan
+de vol.
+F B X, plan de vol clôturé.
+
+Marseille, F B X, estimated time of arrival 1 5 5 5, closing flight plan.
+F B X, flight plan closed.
+
+Le vol n'est pas connu de l'organisme :
+Marseille, bonjour, F B X.
+F B X, bonjour, Marseille, j’écoute.
+F B G B X, V_F_R de Genève vers Le Castellet, heure estimée
+d'arrivée 15 55, clôturons plan de vol.
+F B G B X, plan de vol clôturé.
+
+Marseille, good morning, F B X.
+F B X, good morning, Marseille, pass your message.
+F B G B X, V_F_R from Geneva to Le Castellet, estimated time of arrival 1 5 5 5,
+closing flight plan.
+F B G B X, flight plan closed.
+
+162
+
+3 - La - PROCÉDURES D'EXPLOITATION PAR FAIBLE VISIBILITÉ
+(LVP)
+
+E MPLOI
+• Phraséologie complémentaire à celle d'une procédure d'approche de précision ou de
+décollage par RVR inférieure au minimum aérodrome ou à une valeur fixée localement
+par l'autorité compétente, lorsque les LVP sont en vigueur.
+
+C ONDITIONS D’UTILISATION
+• La mise en vigueur des procédures LVP est obligatoirement annoncée sur l'ATIS ou sur
+les fréquences de contrôle.
+
+A CTIONS
+C O N T R Ô L E U R
+• Il met en vigueur les procédures
+LVP en appliquant les consignes
+locales, dès que les seuils
+déterminés pour l'aérodrome sont
+atteints.
+
+P
+
+I
+
+L
+
+O
+
+T
+
+E
+
+• Il applique les consignes de son
+manuel d'exploitation relatives aux
+procédures LVP.
+• Il doit appeler de lui-même dès
+dégagement de la piste ou en
+remise de gaz.
+
+• Arrêté du 25 août 1997 relatif aux conditions d’homologation et aux procédures d’exploitation des
+aérodromes (CHEA)
+• Arrêté (RTA : 1 MNAG-49) et instruction (RTA : 1 MNAG-73) du 20 mars 1998 relatifs à l'utilisation des
+minimums opérationnels Avion en aviation générale
+• Arrêté (RTA : 3 MNTA-191) et instruction (RTA : 3 MNTA-223) du 20 mars 1998 relatifs à l’utilisation des
+minimums opérationnels Avion en transport aérien public
+• circulaire n° 3737 du 23 décembre 1998 ayant pour objet l’application de la réglementation relative à
+l’utilisation des minimums opérationnels (RCA 3 TA 021)
+
+163
+
+P HRASÉOLOGIE DE BASE
+Cas où une seule RVR est disponible sur l’aérodrome et ou l’expression
+Vérifiez vos minima/check your minima” a déjà été diffusée sur l’ATIS :
+Citron Air 32 45, R_V_R piste 27, toucher 400 mètres.
+R_V_R piste 27, toucher 400 mètres, Citron Air 32 45.
+
+puis
+Citron Air 32 45, rappelez 4 nautiques finale.
+Rappellerons 4 nautiques finale, Citron Air 32 45.
+
+puis
+Piste dégagée Citron Air 32 45.
+Citron Air 32 45, roger.
+
+Citron Air 3 2 4 5, R_V_R runway 2 7, touchdown 4 0 0 metres.
+R_V_R runway 2 7, touchdown 4 0 0 metres, Citron Air 3 2 4 5.
+puis
+Citron Air 3 2 4 5, report 4 nautical miles final.
+Will report 4 nautical miles final, Citron Air 3 2 4 5.
+puis
+Runway vacated, Citron Air 3 2 4 5.
+Citron Air 3 2 4 5, roger.
+
+164
+
+3 - Lb - PROCÉDURES D'EXPLOITATION PAR FAIBLE VISIBILITÉ
+(LVP)
+
+165
+
+P HRASÉOLOGIE COMPLÉMENTAIRE
+Cas où plusieurs RVR sont disponibles sur l’aérodrome et où l’expression
+Vérifiez vos minima/Check your minima a déjà été diffusée sur l’ATIS :
+Citron Air 32 45, R_V_R piste 27, toucher 400 mètres, mi-piste 300
+mètres, extrémité 200 mètres.
+R_V_R piste 27, toucher 400 mètres, mi-piste 300 mètres,
+extrémité 200 mètres, Citron Air 32 45.
+
+Citron Air 3 2 4 5, R_V_R runway 2 7, touchdown 400 metres, mid-point
+300 metres, stop-end 200 metres.
+R_V_R runway 2 7, touchdown 400 metres, mid-point 300 metres, stop-end
+200 metres, Citron Air 3 2 4 5.
+
+Cas d’une mesure manquante lorsque plusieurs RVR
+sont disponibles sur l’aérodrome :
+Citron Air 32 45, R_V_R piste 27, toucher 400 mètres, mi-piste
+manquant, extrémité 200 mètres, vérifiez vos minima.
+R_V_R piste 27, toucher 400 mètres, mi-piste manquant,
+e
+x
+t
+r
+é
+m
+i
+t
+é
+200 mètres, Citron Air 32 45.
+
+Citron Air 3 2 4 5, R_V_R runway 2 7, touchdown 4 0 0 metres, mid-point missing,
+stop-end 2 0 0 metres, check your minima.
+R_V_R runway 2 7, touchdown 4 0 0 metres, mid-point missing, stop-end
+2 0 0 metres, Citron Air 3 2 4 5.
+
+166
+
+3 - Lc - PROCÉDURES D'EXPLOITATION PAR FAIBLE VISIBILITÉ
+(LVP)
+
+167
+
+P HRASÉOLOGIE COMPLÉMENTAIRE
+Cas où les renseignements LVP ne sont pas diffusés par l’ATIS.
+Le contrôleur les transmet donc :
+Citron Air 32 45, procédures par faible visibilité en vigueur piste
+27,
+R_V_R 300 mètres, vérifiez vos minima.
+
+Citron Air 3 2 4 5, low visibility procedures in force, runway 2 7,
+R_V_R 3 0 0 metres, check your minima.
+
+168
+
+3 - Ld - PROCÉDURES D'EXPLOITATION PAR FAIBLE VISIBILITÉ
+(LVP)
+
+• Procédures LVP au décollage
+
+169
+
+P HRASÉOLOGIE COMPLÉMENTAIRE
+Avec radar sol
+Citron Air 32 45, R_V_R toucher 400 mètres, mi-piste 300 mètres,
+extrémité 600 mètres, autorisé décollage piste 23, vent calme.
+Autorisé décollage piste 23, Citron Air 32 45.
+
+Citron Air 3 2 4 5, R_V_R touch down 400 metres, mid-point 300 metres, stopend 600 metres, cleared for take-off runway 2 3, wind calm.
+Cleared for take-off runway 2 3, Citron Air 3 2 4 5.
+
+Sans radar sol
+Citron Air 32 45, R_V_R toucher 400 mètres, mi-piste 300 mètres,
+extrémité 600 mètres, autorisé décollage piste 23, vent calme, rappelez après envol.
+Autorisé décollage piste 23, Citron Air 32 45.
+
+Citron Air 3 2 4 5, R_V_R touch down 400 metres, mid-point 300 metres, stopend 600 metres, cleared for take-off runway 2 3, wind calm, report airborne.
+Cleared for take-off runway 2 3, Citron Air 3 2 4 5.
+
+170
+
+3 - M - VFR SPÉCIAL
+3 - M1 - DÉPART
+
+E XPRESSIONS
+Départ V_F_R spécial
+Special V_F_R departure
+Prévoyez envol 10 20, trafic I_F_R
+à l’arrivée
+Expect airborne time 1 0 2 0, I_F_R
+traffic arriving
+Prévoyez 10 minutes de délai
+Expect 1 0 minutes delay
+
+E XEMPLES
+Saint-Ex Sol, F B X, demandons départ V_F_R spécial.
+F B X, départ V_F_R spécial S A 1, 1000 pieds, transpondeur 54
+10, roulez point d'arrêt piste 36 gauche.
+Roulons point d'arrêt piste 36 gauche, S A 1, 1000 pieds,
+transpondeur 54 10, F B X.
+
+Saint-Ex Ground, F B X, requesting special V_F_R departure.
+F B X special V_F_R departure S A 1, 1000 feet, squawk 5 4 1 0, taxi holding
+point runway 3 6 left.
+Taxiing holding point runway 3 6 left, S A 1, 1000 feet, squawking 5 4 1 0, F B X.
+Saint-Ex sol, F B X, demandons départ V_F_R spécial.
+F B X, négatif, visibilité inférieure à 1500 mètres.
+Roger, F B X.
+
+Saint-Ex Ground, F B X, requesting special V_F_R departure.
+F B X, negative, visibility less than 1500 metres.
+Roger, F B X.
+
+171
+
+3 - M - VFR SPÉCIAL
+3 - M2 - ARRIVÉE
+
+E XPRESSIONS
+Arrivée V_F_R spécial.
+Special V_F_R arrival.
+Attendez à vue 10 minutes verticale E
+Hold visual 1 0 minutes over E
+
+Attendons verticale E
+Holding over E
+
+E XEMPLE
+Montpellier Tour, F B X, demandons arrivée V_F_R spécial.
+F B X, arrivée V_F_R spécial N A 1, 1000 pieds, transpondeur 54
+20, rappelez N.
+Arrivée V_F_R spécial N A 1, 1000 pieds, transpondeur 54 20,
+rappellerons N, F B X.
+
+Montpellier Tower, F B X, requesting special V_F_R arrival.
+F B X, special V_F_R arrival N A 1, 1000 feet, squawk 5 4 2 0, report N.
+Special V_F_R arrival N A 1, 1000 feet, squawking 5 4 2 0, will report N,
+F B X.
+
+172
+
+3 - M - VFR SPÉCIAL
+3 - M3a - TRANSIT
+
+E XPRESSIONS
+Transit V_F_R spécial
+Special V_F_R transit
+
+a) Le transit s’effectue sur un (des) itinéraire (s) publié (s).
+
+E XEMPLE
+Blagnac Tour, F B X, demandons transit V_F_R spécial, 2000
+pieds, de W à E via verticale aérodrome, W à 52.
+F B X, transitez V_F_R spécial, W A 1, verticale aérodrome, E A
+1, 2000 pieds, rappelez W.
+Roger, transitons W A 1, verticale aérodrome, E A 1, 2000 pieds,
+rappellerons
+W, F B X.
+
+Blagnac Tower, F B X, requesting special V_F_R transit, 2000 feet, from W to E
+via over airfield, W time 5 2.
+F B X, transit special V_F_R, W A 1, over airfield, E A 1, 2000 feet, report W.
+Transiting W A 1, over airfield, E A 1, 2000 feet, will report W, F B X.
+
+173
+
+3 - M - VFR SPÉCIAL
+3 - M3b - TRANSIT
+
+E XPRESSIONS
+b) Le transit s’effectue hors itinéraire publié.
+
+E XEMPLE
+Lille Tour, F B X, demandons transit V_F_R spécial, 1800 pieds,
+Hénin Armentières, Hénin à 52.
+F B X, transitez V_F_R spécial, 1800 pieds, Hénin Armentières
+direct, rappelez Hénin.
+Hénin Armentières, 1800 pieds, rappellerons Hénin, F B X.
+
+Lille Tower, F B X, requesting special V_F_R transit, 1800 feet, from Hénin to
+Armentières direct, Hénin time 5 2.
+F B X, transit special V_F_R, 1800 feet, Hénin Armentières, report Hénin.
+Hénin Armentières, 1800 feet, will report Hénin F B X.
+
+174
+
+
+##### phraseo_chap04_2017_v2
+Chapitre 4
+
+CHAPITRE 4
+
+FRÉQUENCES
+
+175
+
+12 octobre 2017
+
+12 octobre 2017
+
+Chapitre 4
+
+4 - A - ÉNONCIATION DES FRÉQUENCES
+TRANSMISSION - CAS GÉNÉRAL
+
+E XPRESSIONS
+Rapidair 3 2 4 5, contactez Reims 1 3 4, 0 5 0.
+Reims 1 3 4, 0 5 0, Rapidair 3 2 4 5.
+Rapidair 3 2 4 5, contact Reims 1 3 4, 0 5 0.
+Reims 1 3 4, 0 5 0, Rapidair 3 2 4 5.
+
+176
+
+Chapitre 4
+
+12 octobre 2017
+
+4 - B - MODE A 8,33 KHZ D’ESPACEMENT
+
+E XPRESSIONS
+Confirmez 8 33
+Confirm 8 point 3 3
+Affirme 8 33
+Affirm 8 point 3 3
+Négatif, 8 33
+Negative, 8 point 3 3
+Négatif, exemption 8 33
+Negative, 8 point 3 3 exempted
+
+Affirme exemption 8 33
+Affirm 8 point 3 3 exempted
+
+Confirmez exemption 8 33 ?
+Confirm 8 point 3 3 exempted
+
+Annoncez statut d’exemption
+Report 8 point 3 3 exemption status
+…cause obligation 8 33
+…due 8 point 3 3 requirement
+Confirmez U_H_F
+Confirm U_H_F
+
+177
+
+
+##### phraseo_chap06_2017_v2
+Chapitre 6
+
+12 octobre 2017
+
+CHAPITRE 6
+
+SERVICE D’INFORMATION DE VOL
+
+197
+
+12 octobre 2017
+
+Chapitre 6
+
+6 - A - INFORMATION DE VOL
+
+Ce chapitre contient des exemples de phraséologie pour transmettre des renseignements aux pilotes dans le cadre du service d’information de vol.
+
+198
+
+Chapitre 6
+
+12 octobre 2017
+
+6 - A - INFORMATION DE VOL
+6 - A1a - RENSEIGNEMENTS OBLIGATOIREMENT TRANSMIS
+Renseignements SIGMET portant sur une partie de la route correspondant à une
+heure de vol de l'aéronef, à communiquer sur l’initiative de l’organisme au sol.
+
+Rapidair 3 2 4 5, renseignement SIGMET, givrage modéré à fort entre niveau
+9 0 et niveau 1 3 0 sur votre route.
+Rapidair 3 2 4 5, SIGMET report, moderate to severe icing between level 9 0
+and level 1 3 0 on your route.
+
+Rapidair 3 2 4 5, un pilote signale du givrage modéré à fort entre niveau 9 0
+et niveau 1 3 0 sur votre route.
+Rapidair 3 2 4 5, pilot reports moderate to severe icing between level 9 0 and
+level 1 3 0 on your route.
+
+199
+
+12 octobre 2017
+
+Chapitre 6
+
+6 - A - INFORMATION DE VOL
+6 - A1b - RENSEIGNEMENTS OBLIGATOIREMENT TRANSMIS
+
+Renseignements concernant toute activité volcanique pré-éruptive, toute éruption volcanique.
+Rapidair 3 2 4 5, éruption volcanique en cours au Piton de la Fournaise.
+Rapidair 3 2 4 5, volcano erupting at Piton de la Fournaise.
+
+Renseignements concernant la présence de cendres volcaniques avec SIGMET en
+cours, sans fermeture d’espace décidée.
+Rapidair 3 2 4 5, renseignement SIGMET, nuages de cendres volcaniques entre
+niveau 200 et niveau 3 5 0 sur votre route, pas de restrictions particulières.
+Rapidair 3 2 4 5, SIGMET report, volcanic ash cloud between level 200 and level
+3 5 0 on your route, no specific ATC restrictions.
+
+Renseignements concernant la présence de cendres volcaniques sans SIGMET en
+cours
+Rapidair 3 2 4 5, pas de SIGMET de nuage de cendres volcaniques en cours
+dans la FIR Brest.
+Rapidair 3 2 4 5, no volcanic ash cloud SIGMET valid in Brest Flight
+Information Region.
+
+200
+
+Chapitre 6
+
+12 octobre 2017
+
+6 - A - INFORMATION DE VOL
+6 - A2 - ÉTAT DE FONCTIONNEMENT DES AIDES
+A LA NAVIGATION AÉRIENNE
+Renseignements sur les modifications de l'état de fonctionnement des aides à la navigation devant être utilisées par l'aéronef.
+Rapidair 3 2 4 5, V_O_R "PTV" en panne.
+Rapidair 3 2 4 5, "PTV" V_O_R unserviceable.
+
+201
+
+12 octobre 2017
+
+Chapitre 6
+
+6 - A - INFORMATION DE VOL
+6 - A3 - AUTRES RENSEIGNEMENTS
+Renseignements sur les modifications de l'état des aérodromes et notamment de l'état
+de fonctionnement des installations, des aides à l'atterrissage et des services connexes,
+de l'état de l'aire de manœuvre quand ses caractéristiques sont modifiées en particulier par la présence de neige, de verglas ou d'une épaisseur significative d'eau et renseignements sur la présence d'oiseaux sur un aérodrome et au voisinage de celui-ci.
+
+Rapidair 3 2 4 5, activité aviaire au seuil piste 0 5.
+Rapidair 3 2 4 5, bird hazard threshold runway 0 5.
+Renseignements sur l'activité des zones dangereuses et réglementées.
+
+Rapidair 3 2 4 5, R 1 6 2 active.
+Rapidair 3 2 4 5, restricted area 1 6 2 active.
+
+Bordeaux, Rapidair 3 2 4 5, est-ce que la R 1 6 2 est active ?
+Rapidair 3 2 4 5, affirme.
+Bordeaux, Rapidair 3 2 4 5, is restricted area 1 6 2 active ?
+Rapidair 3 2 4 5, affirm.
+
+Renseignements sur l’absence d’inspection de piste.
+
+Rapidair 3 2 4 5, inspection de piste 0 5 non effectuée.
+Rapidair 3 2 4 5, runway inspection 0 5 not conducted.
+
+202
+
+Chapitre 6
+
+12 octobre 2017
+
+6 - A - INFORMATION DE VOL
+6 - A4 - VOLS VFR - CONDITIONS MÉTÉOROLOGIQUES SUR LA ROUTE
+Pour les vols VFR, sur demande du pilote, renseignements disponibles sur les conditions
+météorologiques le long de la route lorsque ces conditions risquent de rendre impossible la poursuite du vol selon les règles de vol à vue.
+Rapidair 3 2 4 5, cunimbs signalés dans la région de Montauban.
+Rapidair 3 2 4 5, C_Bs reported in the vicinity of Montauban.
+
+Rapidair 3 2 4 5, un pilote signale des conditions météorologiques défavorables au voisinage de Montauban.
+Rapidair 3 2 4 5, pilot reports adverse weather conditions in the vicinity of
+Montauban.
+
+203
+
+12 octobre 2017
+
+Chapitre 6
+
+6 - A - INFORMATION DE VOL
+6 - A5 - RENSEIGNEMENTS TRANSMIS SUR DEMANDE DU PILOTE
+Renseignements sur les conditions météorologiques observées ou prévues sur les aérodromes de départ, de destination ou de dégagement.
+Toulouse, Rapidair 3 2 4 5, demandons la météo de Pau.
+Rapidair 3 2 4 5, stand by.
+Toulouse, Rapidair 3 2 4 5, requesting Pau present weather.
+Rapidair 3 2 4 5, stand by.
+
+204
+
+Chapitre 6
+
+12 octobre 2017
+
+6 - A - INFORMATION DE VOL
+6 - A6 - RISQUE DE COLLISION
+Renseignements sur un aéronef dont la présence est connue et qui pourrait constituer
+un risque de collision pour l’aéronef informé dans les espaces C, D, E, F et G.
+
+Sans système de surveillance ATS
+Rapidair 3 2 4 5, trafic convergent, route 1 8 0, estimant Montauban à 5 2,
+Cessna 1 7 2, même altitude.
+Roger, Rapidair 3 2 4 5.
+Rapidair 3 2 4 5, closing traffic, track 1 8 0, estimating Montauban time 5 2,
+Cessna 1 7 2, same altitude.
+Roger, Rapidair 3 2 4 5.
+
+Avec emploi d’un système de surveillance ATS
+Rapidair 3 2 4 5, trafic lent, inconnu, 1 heure, 8 nautiques, route nord-est,
+altitude inconnue.
+Trafic en vue, Rapidair 3 2 4 5.
+Rapidair 3 2 4 5, unknown slow moving traffic, 1 o'clock, 8 miles, routeing
+north-east, unknown altitude.
+Traffic in sight, Rapidair 3 2 4 5.
+
+205
+
+12 octobre 2017
+
+Chapitre 6
+
+6 - A - INFORMATION DE VOL
+6 - A7a - RISQUE DE COLLISION, SUGGESTION DE MANŒUVRE A LA
+DEMANDE DU PILOTE
+
+C O N D I T I O N S D ’ U T I L I S AT I O N
+• Un pilote en vol IFR ou VFR évoluant dans un espace de classe D peut demander au
+contrôleur une suggestion de manœuvre d’évitement.
+
+P H R A S É O L O G I E C O M P L É M E N TA I R E :
+Rapidair 3 2 4 5, trafic lent, inconnu, 1 heure, 8 nautiques, route nord-est,
+altitude inconnue.
+Pas visuel sur le trafic, demandons suggestion de manœuvre, Rapidair 3 2 4 5.
+Rapidair 3 2 4 5, je vous suggère de tourner à droite 2 0 degrés.
+Tournons à droite 2 0 degrés, nouveau cap 3 2 0, Rapidair 3 2 4 5.
+Rapidair 3 2 4 5, unknown slow moving traffic, not identified, 1 o'clock, 8
+miles, routeing north-east, unknown altitude.
+Traffic not in sight, requesting suggestion for manœuvre, Rapidair 3 2 4 5.
+Rapidair 3 2 4 5, I suggest turn right 2 0 degrees.
+Turning right 2 0 degrees, new heading 3 2 0, Rapidair 3 2 4 5.
+
+206
+
+Chapitre 6
+
+12 octobre 2017
+
+6 - A - INFORMATION DE VOL
+6 - A7b - RISQUE DE COLLISION, SUGGESTION DE MANŒUVRE A
+L’INITIATIVE DU CONTROLEUR
+
+C O N D I T I O N S D ’ U T I L I S AT I O N
+• La suggestion de manœuvre d’évitement à l’initiative du contrôleur en espace aérien
+contrôlé de classe D ou E constitue un outil secondaire de résolution des conflits
+lorsque la délivrance d’informations de trafic ne permet pas l’acquisition visuelle par
+les pilotes, en cas de trajectoires conflictuelles pouvant rapidement dériver vers un
+risque de collision.
+
+P H R A S É O L O G I E C O M P L É M E N TA I R E :
+Rapidair 3 2 4 5, trafic 2 heures, 1 2 nautiques, convergent, S_F 3 4, même
+niveau, assurez votre séparation.
+Pas visuel sur le trafic, Rapidair 3 2 4 5.
+Rapidair 3 2 4 5, je vous suggère de monter niveau 7 0.
+Montons niveau 7 0, Rapidair 3 2 4 5.
+puis
+Rapidair 3 2 4 5, dégagé du trafic.
+Rapidair 3 2 4 5, traffic 2 o'clock, 1 2 miles, closing, S_F 3 4, same
+level, maintain own separation.
+Traffic not in sight, Rapidair 3 2 4 5.
+Rapidair 3 2 4 5, I suggest climb level 7 0.
+Climbing level 7 0, Rapidair 3 2 4 5.
+puis
+Rapidair 3 2 4 5, clear of traffic.
+
+207
+
+12 octobre 2017
+
+Chapitre 6
+
+208
+
+Chapitre 6
+
+12 octobre 2017
+
+6 - Ba - ATIS
+
+• la fourniture systématique du point de rosée et du QFE n’est plus obligatoire. Il
+faut néanmoins les fournir à la demande du pilote.
+
+E XEMPLE
+•
+
+Bonjour, ici Mérignac
+
+•
+
+Information F
+
+•
+
+Enregistrée à 0 8 0 2 U_T_C
+
+•
+
+Approche I_L_S piste 2 3
+
+•
+
+Piste en service 2 3
+
+•
+
+Piste mouillée, freinage bon
+
+•
+
+Niveau de transition 6 0
+
+•
+
+Piste 2 9 fermée cause travaux
+
+•
+
+I_L_S piste 2 9 en maintenance
+
+•
+
+Activité planeurs à Saucats du sol à 4500 pieds
+
+•
+
+Vent 2 9 0 degrés 4 nœuds, maximum 1 0 nœuds
+
+•
+
+Visibilité 9 kilomètres
+
+•
+
+Nuages peu 1500 pieds, fragmenté 4600 pieds
+
+•
+
+Température 1 0
+
+•
+
+Q_N_H 1 0 2 2
+
+•
+
+Tendance NOSIG
+
+•
+
+Informez Mérignac dès le premier contact que vous avez reçu
+l’information F.
+
+209
+
+12 octobre 2017
+
+Chapitre 6
+
+6 - Ba - ATIS
+
+E XEMPLE
+•
+
+Good morning, this is Mérignac
+
+•
+
+Information F
+
+•
+
+Recorded at 0 8 0 2 U_T_C
+
+•
+
+I_L_S approach runway 2 3
+
+•
+
+Runway in use 2 3
+
+•
+
+Runway wet, braking action good
+
+•
+
+Transition level 6 0
+
+•
+
+Runway 2 9 closed due work in progress
+
+•
+
+I_L_S runway 2 9 under maintenance
+
+•
+
+Glider activity over Saucats 4500 feet and below
+
+•
+
+Wind 2 9 0 degrees, 4 knots, maximum 1 0 knots
+
+•
+
+Visibility 9 kilometres
+
+•
+
+Clouds few 1500 feet, broken 4600 feet
+
+•
+
+Temperature 1 0
+
+•
+
+Q_N_H 1 0 2 2
+
+•
+
+Trend NOSIG
+
+•
+
+Inform Mérignac on initial contact you have received information F.
+
+210
+
+Chapitre 6
+
+12 octobre 2017
+
+6 - Bb - ATIS
+
+E XPRESSIONS
+Conditions significatives à la surface de la piste :
+Piste mouillée
+Runway wet
+
+Piste humide
+Runway damp
+
+Piste inondée
+Runway flooded
+
+Piste déneigée
+Runway snow removed
+
+Piste contaminée
+
+Piste couverte de plaques de neige
+sèche
+Runway covered with patches of dry
+snow
+
+Contaminated runway
+Piste traitée
+Runway treated
+
+Flaques d’eau
+Water patches
+Neige tassée
+Compacted snow
+
+Neige fondante
+Slush
+
+Neige fondante gelée
+Frozen slush
+
+Neige mouillée
+Wet snow
+
+Glace recouverte de neige
+Snow with ice underneath
+
+Ornières et arêtes gelées
+Frozen ruts and ridges
+
+Congères
+Snow drifts
+
+Glace
+Ice
+
+211
+
+12 octobre 2017
+
+Chapitre 6
+
+6 - Bb - ATIS
+
+E XPRESSIONS
+Aides visuelles et radioélectriques - Présence d’oiseaux :
+PAPI en panne
+PAPI unserviceable
+
+Balisage lumineux
+Lighting
+
+Balisage voie de circulation
+Taxiway lighting
+
+Pas de secours électrique
+Secondary power supply not available
+
+Péril aviaire
+Bird hazard
+
+Effaroucheur en panne
+Bird scaring system unserviceable
+
+Portée visuelle de piste (RVR) :
+R_V_R inférieure à...
+R_V_R less than...
+
+R_V_R disponible sur fréquences de
+contrôle
+R_V_R available on control frequencies
+Procédures L_V_P en vigueur, vérifiez
+vos minima
+Low visibility procedures in force,
+check your minima
+Temps présent :
+Pluie
+Rain
+
+Pluie forte
+Heavy rain
+
+Averse de pluie
+Rain shower
+
+Pluie se congelant
+Freezing rain
+
+Neige
+Snow
+
+Neige forte
+Heavy snow
+
+Tempête de neige
+Snow storm
+
+Brume
+Mist
+
+212
+
+Chapitre 6
+
+12 octobre 2017
+
+E XPRESSIONS
+Temps présent (suite)
+Bruine
+Drizzle
+
+Bruine givrante
+Freezing drizzle
+
+Brouillard
+Fog
+
+Brouillard mince
+Shallow fog
+
+Brouillard par bancs
+Fog patches
+
+Brouillard givrant
+Freezing fog
+
+Fumée
+Smoke
+
+Orage
+Thunderstorm
+
+Grain
+Squall
+
+Grésil
+Light hail
+
+Grêle
+Hail
+
+Grêle forte
+Heavy hail
+
+Quantité de nuages bas et type (si cumulonimbus) :
+Peu
+Few
+
+Épars
+Scattered
+
+Fragmenté
+Broken
+
+Couvert
+Overcast
+
+Cumulus bourgeonnant
+Towering cumulus
+
+Ciel clair
+Sky clear
+
+Phénomènes météorologiques significatifs :
+Turbulence
+Turbulence
+
+Cisaillement
+Windshear
+
+Givrage modéré
+Moderate icing
+En cas d’indisponibilité ou doute sur le paramètre de visibilité horizontale, utiliser :
+Données estimées depuis la tour, finale piste 3 1, visibilité 2000 mètres et bancs de
+brouillard
+Estimated data from tower, final runway 3 1, visibility 2000 metres and fog patches
+
+213
+
+
+##### phraseo_chap07_2017_v2
+Chapitre 7
+
+CHAPITRE 7
+
+ACTIVITÉS SPÉCIFIQUES
+
+215
+
+12 octobre 2017
+
+Chapitre 7
+
+7 - A - HÉLICOPTÈRES
+
+• Phraséologie spécifique aux hélicoptères.
+
+E XPRESSIONS
+Roulage ou Translation :
+Se déplacer en roulage
+Ground taxi
+Faire une translation / Translater
+Air taxi
+Faire une translation latérale
+Make a side step
+Décollage :
+Décollage vertical
+Lift-off
+Atterrissage :
+Faire un stationnaire
+Make a stationary flight
+
+217
+
+12 octobre 2017
+
+12 octobre 2017
+
+Chapitre 7
+
+7 - Ba - ACTIVITÉ DE VOLTIGE
+
+E MPLOI
+• Utilisée dans le cadre de l'exécution de manœuvres de voltige.
+• L'accord préalable de l'autorité aéronautique locale est nécessaire pour se livrer à
+des exercices de voltige.
+
+A CTIONS
+P
+
+C O N T R Ô L E U R
+
+I
+
+L
+
+O
+
+T
+
+E
+
+• Il se conforme aux termes de
+l'accord préalable.
+
+• Il s'assure de l'existence d'un axe
+ou secteur de voltige.
+• Il vérifie la conformité de la
+demande du pilote par rapport
+aux caractéristiques de l'axe ou du
+secteur.
+
+218
+
+Chapitre 7
+
+12 octobre 2017
+
+P HRASÉOLOGIE DE BASE
+Montpellier, F B X, demandons voltige à Frontignan entre 3000 et 4000
+pieds.
+F B X, transpondeur 7 0 4 7, rappelez prêt à évoluer.
+Transpondeur 7 0 4 7, prêts à évoluer, F B X.
+F B X, rappelez évolutions terminées.
+Rappellerons évolutions terminées, F B X.
+puis
+Montpellier, F B X, évolutions terminées.
+F B X, reçu.
+Montpellier, F B X, requesting aerobatics over Frontignan between 3000 and
+4000 feet.
+F B X, squawk 7 0 4 7, report ready to perform aerobatics.
+Squawking 7 0 4 7, ready to perform aerobatics, F B X.
+F B X, report aerobatics terminated.
+Will report aerobatics terminated, F B X.
+puis
+Montpellier, F B X, aerobatics terminated.
+F B X, roger.
+
+219
+
+12 octobre 2017
+
+Chapitre 7
+
+7 - Bb - ACTIVITÉ DE VOLTIGE
+
+P H R A S É O L O G I E C O M P L É M E N TA I R E
+• Le contrôleur peut demander au pilote de différer son activité pour raison de trafic.
+Montpellier, F B X, demandons voltige à Frontignan entre 3000 et 4000
+pieds.
+F B X, transpondeur 7 0 4 7, prévoyez 5 minutes de délai, cause trafic.
+Transpondeur 7 0 4 7, délai 5 minutes, F B X.
+Montpellier, F B X, requesting aerobatics over Frontignan between 3000 and
+4000 feet.
+F B X, squawk 7 0 4 7, expect 5 minutes delay due traffic.
+Squawking 7 0 4 7, 5 minutes delay, F B X.
+
+220
+
+Chapitre 7
+
+12 octobre 2017
+
+7 - C - ACTIVITÉ DE PARACHUTAGE EN VFR
+7 – C1a – PARACHUTAGE EN VFR EN ESPACE AÉRIEN CONTROLÉ
+
+C O N D I T I O N S D ’ U T I L I S AT I O N
+• Le largueur doit obtenir en temps réel l’autorisation du contrôle pour pénétrer dans
+l’espace aérien contrôlé.
+• L’organisme de contrôle peut limiter le niveau auquel s’effectue le largage.
+• L’organisme de contrôle peut demander au pilote de différer ou d’annuler son activité pour raison de trafic.
+
+A CTIONS
+P
+
+C O N T R Ô L E U R
+
+I
+
+L
+
+O
+
+T
+
+E
+
+• Il se conforme aux termes de
+l'accord préalable du protocole et
+suit les directives qui peuvent lui
+être données par l’organisme de
+contrôle.
+
+• Il s'assure de l'existence d'une
+activité publiée à l’AIP ou protégée
+par NOTAM.
+• Il vérifie la conformité de la
+demande du pilote par rapport
+aux caractéristiques de l'activité
+publiée.
+
+• Il doit demander et obtenir une
+autorisation pour larguer.
+
+221
+
+12 octobre 2017
+
+Chapitre 7
+
+7 - C - ACTIVITÉ DE PARACHUTAGE EN VFR
+7 – C1b – PARACHUTAGE EN VFR EN ESPACE AÉRIEN CONTROLÉ
+
+E XEMPLE
+L’avion largueur évolue en classe G jusqu’au niveau 65, puis en classe D au-dessus.
+Paris bonjour, F B G B X, en montée vers le niveau 6 5, demandons à monter
+niveau 1 3 5 pour largage para.
+F B G B X bonjour, transpondeur 7 0 7 1, montez niveau 1 3 5, rappelez à 1
+minute du largage.
+Transpondeur 7 0 7 1, je monte niveau 1 3 5, je rappellerai à 1 minute du
+largage, F B X.
+Paris good morning, F B G B X, climbing level 6 5, request to climb level 1 3 5
+to drop.
+F B G B X good morning, squawk 7 0 7 1, climb level 1 3 5, report 1 minute
+before dropping.
+Squawk 7 0 7 1, climbing level 1 3 5, I’ll report 1 minute before dropping, F B X.
+puis
+Paris, F B X, à 1 minute du largage.
+F B X, largage approuvé, rappelez fin de largage.
+Paris, F B X, fin du largage.
+F B X, rappelez passant le niveau 6 5 en descente.
+Paris, F B X, je passe le niveau 6 5 en descente.
+F B X, reçu, vous pouvez quitter la fréquence, au revoir.
+Paris, F B X, 1 minute before dropping.
+F B X, dropping approved, report dropping completed.
+Paris, F B X, dropping completed.
+F B X, report passing level 6 5 descending.
+Paris, F B X, passing level 6 5 descending.
+F B X, roger, you may leave frequency, good bye.
+
+222
+
+Chapitre 7
+
+12 octobre 2017
+
+7 - C - ACTIVITÉ DE PARACHUTAGE EN VFR
+7 – C1c – PARACHUTAGE EN VFR EN ESPACE AÉRIEN CONTROLÉ
+
+E XEMPLE
+Le largage doit être limité en niveau
+F B X, cause trafic, stoppez la montée niveau 1 1 5 pour largage, rappelez à
+1 minute.
+F B X, je stoppe la montée niveau 1 1 5 pour larguer, je rappellerai à 1
+minute.
+F B X, due traffic, stop climb level 1 1 5 to drop, report 1 minute before dropping.
+Stopping climb level 1 1 5 to drop, I’ll report 1 minute before dropping,
+F B X.
+Le trafic ne permet pas d’approuver le largage
+Paris, F B X, à 1 minute du largage.
+F B X, cause trafic, attendez à vue verticale du terrain de Nevers, je vous
+rappelle pour larguer.
+Paris, F B X, 1 minute before dropping.
+F B X, due traffic, hold visual over Nevers airfield, I call you back to drop.
+
+223
+
+Chapitre 7
+
+12 octobre 2017
+
+7 - C - ACTIVITÉ DE PARACHUTAGE EN VFR
+7 – C2 – PARACHUTAGE EN VFR EN ESPACE AÉRIEN NON CONTROLÉ
+SUR UN AERODROME AFIS OU SANS SERVICE ATS
+
+C O N D I T I O N S D ’ U T I L I S AT I O N
+• Le pilote de l’avion largueur gère lui-même son largage et assure l’information aux
+autres usagers sur la ou les fréquences appropriées.
+• Si nécessaire, l’organisme de contrôle fait une information de trafic au titre de l’information de vol à l’avion largueur.
+
+225
+
+12 octobre 2017
+
+Chapitre 7
+
+7 - C - ACTIVITÉ DE PARACHUTAGE EN VFR
+7 – C2 – PARACHUTAGE EN VFR EN ESPACE AÉRIEN NON CONTROLÉ
+SUR UN AERODROME AFIS OU SANS SERVICE ATS
+
+E XEMPLE
+L’avion largueur évolue en classe G jusqu’au largage niveau 65, le largage ayant lieu
+à la verticale d’un aérodrome non contrôlé.
+Paris bonjour, F B G B X, en montée vers le niveau 6 5 pour largage para
+verticale Nevers.
+F B G B X, bonjour, rappelez à 1 minute du largage.
+Je rappellerai à 1 minute du largage, F B X.
+Paris good morning, F B G B X, climbing level 6 5, to drop over Nevers.
+F B G B X, good morning, report 1 minute before dropping.
+I’ll report 1 minute before dropping, F B X.
+puis
+Paris, F B X, à 1 minute du largage.
+F B X, reçu rappelez fin de largage.
+Paris, F B X, fin du largage.
+F B X, rappelez quittant la fréquence.
+Paris, F B X, je quitte la fréquence, au revoir.
+F B X, reçu, au revoir.
+
+Paris, F B X, 1 minute before dropping.
+F B X, roger, report dropping completed.
+Paris, F B X, dropping completed.
+F B X, report leaving frequency.
+Paris, F B X, leaving frequency, good bye.
+F B X, roger, good bye.
+
+226
+
+Chapitre 7
+
+12 octobre 2017
+
+7 - D - ACTIVITÉ DE PLANEUR
+
+D escription des aspects spécifiques au vol
+planeur
+Le vol planeur présente de profondes différences opérationnelles par rapport au vol
+moteur parmi lesquelles les notions suivantes constituent la base de la phraséologie proposée :
+Spirale : lorsque le pilote exploite une ascendance dans un espace géographique réduit
+(3 NM max). La technique utilisée (thermique, dynamique, onde) et la trajectoire (ronds,
+huit, S) importent peu, du point de vue du contrôle le planeur reste sur place et monte
+(dans le meilleur des cas).
+Transit en Vol Plané Direct : utilisé par le pilote qui souhaite aller vite alors qu’il a une
+bonne réserve d’altitude, ou imposé par le contrôle qui veut accélérer le transit. La trajectoire du planeur sera quasi systématiquement descendante. On peut dans ce cas
+évoquer une “route” ou un “cap”.
+Transit en Cheminement : utilisé par le pilote qui souhaite optimiser le vol et perdre le
+moins d’altitude possible sur le transit. La trajectoire s’inscrit dans une direction donnée
+mais il y aura des altérations modérées de cap (30° et 5NM de part et d’autre de l’axe)
+pour voler dans les ascendances et éviter les descendances. La perte d’altitude sera
+modérée voire parfois nulle. Dans ce cas on n’évoquera pas de “cap” mais une “direction” de vol.
+Une autorisation de transit “en cheminement” sous-entend que le pilote peut éventuellement interrompre la progression pour spiraler, sauf instruction contraire du contrôleur.
+Altitudes maxi et mini : le pilote peut toujours limiter sa montée (utilisation des aérofreins) et estimer sa perte d’altitude sur un transit (calcul de finesse). Dans certains cas,
+il peut maintenir son altitude (attente dans une ascendance). Si le pilote constate qu’il
+ne peut plus respecter le contrat prévu, il doit en informer immédiatement le contrôleur.
+Atterrissage en campagne : aussi appelé la “vache”, c’est une phase de vol réalisée
+régulièrement. Les planeurs sont conçus pour être démontés et rapatriés par la route.
+C’est une situation délicate mais ce n’est pas une situation d’urgence.
+
+227
+
+12 octobre 2017
+
+Chapitre 7
+
+7 - D - ACTIVITÉ DE PLANEUR
+
+E MPLOI
+Pour les transits en espace de classe C ou D.
+
+P HRASÉOLOGIE DE BASE
+Montpellier, F L M, verticale Frontignan en spirale, demandons transit en vol
+plané direct vers N W entre 4500 et 2500 pieds pour 2 5 minutes.
+F L M, transit en vol plané direct vers N W approuvé, entre 4500 et 2500
+pieds.
+F L M, reçu.
+Montpellier, F L M, spiraling over Frontignan, requesting direct glide transit to
+N W between 4500 and 2500 feet for 2 5 minutes.
+F L M, direct glide transit to N W approved, between 4500 and 2500 feet.
+F L M, roger.
+
+Le contrôleur refuse :
+F L M, attendez en dehors de la CTR, délai estimé à 4 minutes cause arrivée
+I_F_R.
+F L M, reçu.
+F L M, hold outside CTR, delay estimated 4 minutes due to I_F_R arrival.
+F L M, roger.
+
+228
+
+Chapitre 7
+
+12 octobre 2017
+
+P H R A S É O L O G I E C O M P L É M E N TA I R E
+Attente proposée par le contrôleur avant la délivrance de la clairance ou en cas de
+changement de stratégie (sous-entendu : avez-vous une ascendance qui vous permette de patienter sans perdre d’altitude)
+
+F L M, pouvez-vous attendre au nord de M S ?
+F L M, reçu, je spirale au nord de M S.
+F L M, advise able to hold north of M S?
+F L M, roger, spiraling north of M S.
+
+E XPRESSIONS
+a) Si nécessité de créer une séparation horizontale (en classe C), ou pour faciliter la
+compatibilité (en classe D)
+Pouvez-vous voler vers le Nord ?
+Advise able to fly to the North.
+b) Actualisation de la clairance suite à des conditions aérologiques imprévues
+Impossible de rester plus haut que 5000 pieds.
+Unable to maintain 5000 feet or higher.
+puis
+Demande autorisation de spiraler ici pour remonter.
+Request spiraling here to climb.
+puis
+Demande autorisation de reprendre le transit en cheminement.
+Request clearance to resume cross-country transit.
+c) Dans le cas où les conditions seraient vraiment insuffisantes
+Je vais devoir effectuer un atterrissage en campagne.
+I’ll have to perform an off-field landing.
+
+229
+
+12 octobre 2017
+
+Chapitre 7
+
+7 - E - ENTRAÎNEMENT APPROCHE DE PRÉCISION
+
+P HRASÉOLOGIE DE BASE
+• Entraînement aux procédures d’approche de précision de catégorie II ou III et
+atterrissage automatiques.
+Le contrôleur accepte :
+Rapidair 3 2 4 5, demandons approche catégorie 2 piste 2 7 pour entraînement.
+Rapidair 3 2 4 5, autorisé approche catégorie 2 piste 2 7 pour entraînement.
+Rapidair 3 2 4 5, requesting approach category 2 runway 2 7
+for training.
+Rapidair 3 2 4 5, cleared approach category 2 runway 2 7 for training.
+Rapidair 3 2 4 5, demandons atterrissage automatique piste 2 7 pour entraînement.
+Rapidair 3 2 4 5, autorisé atterrissage automatique piste 2 7 pour
+entraînement.
+Rapidair 3 2 4 5, requesting autoland runway 2 7 for training.
+Rapidair 3 2 4 5, cleared autoland runway 2 7 for training.
+Le contrôleur refuse :
+Rapidair 3 2 4 5, demandons approche catégorie 3 piste 2 7 pour entraînement.
+Rapidair 3 2 4 5, négatif cause trafic.
+Rapidair 3 2 4 5, requesting approach category 3 runway 2 7 for training.
+Rapidair 3 2 4 5, negative due traffic.
+
+230
+
+
+##### phraseo_chap09_2017_v2
+Chapitre 9
+
+12 octobre 2017
+
+CHAPITRE 9
+
+URGENCES ET PANNES-INCIDENTS
+
+239
+
+12 octobre 2017
+
+Chapitre 9
+
+9 - A - URGENCES
+9 - A1 - SYSTÈME EMBARQUÉ D'ANTI-COLLISION (ACAS)
+
+E MPLOI
+• Permet à un pilote d’informer le contrôleur qu’il déroge momentanément à une clairance pour suivre un avis de résolution TCAS (RA) puis qu’il est de retour au dernier
+niveau autorisé.
+
+A CTIONS
+P
+
+C O N T R Ô L E U R
+
+I
+
+L
+
+O
+
+T
+
+E
+
+• Il signale au contrôleur un RA s’il
+entraîne un écart par rapport à la
+clairance.
+
+• Il n’est plus responsable de la
+séparation d’un aéronef qui
+s’écarte d’une clairance pour se
+conformer à un RA, ou lorsque le
+pilote signale un RA.
+
+• Si la clairance contredit le RA, il
+suit le RA et en informe le
+contrôleur
+
+• Il ne modifie pas la trajectoire de
+l’aéronef tant que le pilote n’a pas
+indiqué “conflit terminé/clear of
+conflict“
+• Il accuse réception des messages
+du pilote en utilisant l’expression
+“reçu/roger”.
+
+240
+
+Chapitre 9
+
+P HRASÉOLOGIE DE BASE
+Le pilote signale un RA
+Rapidair 3 2 4 5, R_A T_CAS.
+Rapidair 3 2 4 5, reçu.
+Rapidair 3 2 4 5, T_CAS R_A.
+Rapidair 3 2 4 5, roger.
+Le pilote signale qu’il revient à l’autorisation en vigueur
+Rapidair 3 2 4 5, conflit terminé, revenons niveau 2 1 0.
+Rapidair 3 2 4 5, reçu.
+Rapidair 3 2 4 5, clear of conflict, returning level 2 1 0.
+Rapidair 3 2 4 5, roger.
+Le pilote signale qu’il est de retour à l’autorisation en vigueur
+Rapidair 3 2 4 5, conflit terminé, de retour niveau 2 1 0.
+Rapidair 3 2 4 5, reçu.
+Rapidair 3 2 4 5, clear of conflict, level 2 1 0 resumed.
+Rapidair 3 2 4 5, roger.
+Le pilote signale une clairance qui contredit le RA
+Rapidair 3 2 4 5, impossible, R_A T_CAS.
+Rapidair 3 2 4 5, reçu.
+Rapidair 3 2 4 5, unable, T_CAS R_A.
+Rapidair 3 2 4 5, roger.
+
+241
+
+12 octobre 2017
+
+12 octobre 2017
+
+Chapitre 9
+
+9 - A - URGENCES
+9 - A2 - PROXIMITE AVEC LE RELIEF
+
+E MPLOI
+• Utilisé suite à une alarme au contrôleur par un système sol d’avertissement de proximité du relief (MSAW), prévoyant un rapprochement dangereux entre un aéronef et
+le relief ou un obstacle artificiel.
+
+C O N D I T I O N S D ’ U T I L I S AT I O N
+• Si l’aéronef n’est pas en guidage, le contrôleur :
+- avise immédiatement le pilote qu’une alerte relief a été générée,
+- donne l’instruction au pilote de vérifier immédiatement le niveau ou l’altitude de
+l’aéronef,
+- si nécessaire, fournit le QNH.
+• Si l’aéronef est en guidage, le contrôleur :
+- donne au pilote l’instruction de rejoindre immédiatement un niveau supérieur ou
+égal à l’altitude minimale de guidage,
+- si nécessaire, fournit le QNH,
+- si nécessaire, donne au pilote un nouveau cap pour éviter le relief.
+
+A CTIONS
+P
+
+C O N T R Ô L E U R
+
+I
+
+L
+
+O
+
+T
+
+E
+
+• Il collationne le message d’alerte
+de proximité du relief.
+
+• Si l’aéronef n’est pas en guidage,
+il avise immédiatement le pilote
+en utilisant l’expression “alerte
+relief/terrain alert”.
+
+• Dès que possible, il informe le
+contrôleur de l'éventuelle
+manœuvre entreprise.
+
+• Il fournit le QNH.
+
+242
+
+Chapitre 9
+
+12 octobre 2017
+
+P HRASÉOLOGIE DE BASE
+Hors guidage
+Rapidair 3 2 4 5, alerte relief, vérifiez votre altitude immédiatement, Q_N_H
+1 0 1 2.
+Alerte relief, Q_N_H 1 0 1 2, Rapidair 3 2 4 5.
+Rapidair 3 2 4 5, terrain alert, check your altitude immediately, Q_N_H is
+1 0 1 2.
+Terrain alert, Q_N_H 1 0 1 2, Rapidair 3 2 4 5.
+
+En guidage
+Rapidair 3 2 4 5, alerte relief, immédiatement montez 5000 pieds, Q_N_H
+1 0 1 4, immédiatement.
+Montons immédiatement 5000 pieds, Q_N_H 1 0 1 4, Rapidair 3 2 4 5.
+Rapidair 3 2 4 5, terrain alert, immediately climb 5000 feet, Q_N_H 1 0 1 4,
+immediately.
+Climbing immediately 5000 feet, Q_N_H 1 0 1 4, Rapidair 3 2 4 5.
+ou
+Rapidair 3 2 4 5, alerte relief, immédiatement montez 5000 pieds, Q_N_H
+1 0 1 4, et tournez à droite immédiatement cap 2 7 0.
+Montons immédiatement 5000 pieds, Q_N_H 1 0 1 4, et tournons à droite
+cap 2 7 0, Rapidair 3 2 4 5.
+Rapidair 3 2 4 5, terrain alert, immediately climb 5000 feet, Q_N_H 1 0 1 4,
+and turn right immediately heading 2 7 0.
+Climbing immediately 5000 feet, Q_N_H 1 0 1 4, and turning right heading
+2 7 0, Rapidair 3 2 4 5.
+
+243
+
+12 octobre 2017
+
+Chapitre 9
+
+9 - A - URGENCES
+9 - A3 - MANOEUVRE D’EVITEMENT
+
+E MPLOI
+• Utilisé par le contrôleur lorsqu'il estime que, sans une manœuvre exécutée sans délai,
+il existe un risque de collision imminent.
+
+C O N D I T I O N S D ’ U T I L I S AT I O N
+• Utilisé lorsqu’une manoeuvre d’évitement s’impose pour des raisons de sécurité.
+
+A CTIONS
+P
+
+C O N T R Ô L E U R
+
+I
+
+L
+
+O
+
+T
+
+E
+
+• Il agit sans délai.
+
+• Il utilise les termes "immédiatement/immediately", dans la
+mesure du possible en début et en
+fin de message.
+
+• Il collationne le terme
+"immédiatement/immediately".
+
+• Il indique qu’il s’agit d’une
+manoeuvre d’évitement en utilisant
+l’expression « pour éviter trafic/to
+avoid traffic ».
+• Le cas échéant, il informe le pilote
+de la fin du conflit.
+
+244
+
+Chapitre 9
+
+12 octobre 2017
+
+P HRASÉOLOGIE DE BASE
+Rapidair 3 2 4 5, immédiatement, tournez à droite immédiatement cap 0 9 0,
+pour éviter trafic.
+Tournons à droite immédiatement cap 0 9 0, Rapidair 3 2 4 5.
+Rapidair 3 2 4 5, trafic 11 heures, 5 nautiques.
+puis
+Rapidair 3 2 4 5, trafic croisé, reprenez votre navigation direct "ATN".
+Direct "ATN", Rapidair 3 2 4 5.
+Rapidair 3 2 4 5, immediately, turn right immediately heading 0 9 0,
+to avoid traffic.
+Turning right immediately, heading 0 9 0, Rapidair 3 2 4 5.
+Rapidair 3 2 4 5, traffic 11 o'clock, 5 miles.
+puis
+Rapidair 3 2 4 5, clear of traffic, resume own navigation direct "ATN".
+Direct "ATN", Rapidair 3 2 4 5.
+
+Rapidair 3 2 4 5, immédiatement, montez niveau 2 1 0, immédiatement, pour
+éviter trafic.
+Montons immédiatement niveau 2 1 0, Rapidair 3 2 4 5.
+Rapidair 3 2 4 5, trafic sens opposé, 8 nautiques.
+Rapidair 3 2 4 5, immediately, climb level 2 1 0, immediately, to avoid traffic.
+Climbing immediately level 2 1 0, Rapidair 3 2 4 5.
+Rapidair 3 2 4 5, traffic opposite direction, 8 miles.
+
+245
+
+12 octobre 2017
+
+Chapitre 9
+
+9 - B - PANNES - INCIDENTS
+9 - B1a - INTERRUPTION DES COMMUNICATIONS
+RADIOTÉLÉPHONIQUES
+
+E MPLOI
+• En cas d’interruption des communications radiotéléphoniques, afin de vérifier si le
+récepteur de bord fonctionne.
+
+C O N D I T I O N S D ’ U T I L I S AT I O N
+• La procédure correspond à trois situations :
+- le pilote ne répond plus aux appels,
+- le pilote n'a pas établi de contact alors qu'il en avait obligation,
+- le pilote a affiché le code transpondeur 7600 (panne radio).
+
+P HRASÉOLOGIE DE BASE
+Rapidair 3 2 4 5, Marseille, me recevez-vous ?
+en cas de non réponse
+Rapidair 3 2 4 5, Marseille, si vous me recevez, transpondeur ident.
+en cas de réception du signal ident
+Rapidair 3 2 4 5, Marseille, ident observé, vous êtes en panne d'émission,
+transpondeur 7 6 0 0, accusez réception de tous mes messages par ident.
+Rapidair 3 2 4 5, Marseille, do you read me ?
+en cas de non réponse
+Rapidair 3 2 4 5, Marseille, if you read me, squawk ident.
+en cas de réception du signal ident
+Rapidair 3 2 4 5, Marseille, ident observed, you have a transmission failure,
+squawk 7 6 0 0, acknowledge all my messages by squawking ident.
+
+246
+
+Chapitre 9
+
+12 octobre 2017
+
+P H R A S É O L O G I E C O M P L É M E N TA I R E
+• Le contrôleur ne reçoit plus de messages du pilote mais le pilote reçoit les messages
+du contrôleur : le contrôleur effectue un transfert en fréquence.
+Rapidair 3 2 4 5, Marseille, veillez Paris 1 3 3, 5, je répéte 1 3 3, 5.
+Rapidair 3 2 4 5, Marseille, monitor Paris 1 3 3, 5, I say again 1 3 3, 5.
+• Le pilote ne reçoit plus de messages du contrôleur : le contrôleur tente d’établir une
+liaison radio par l’intermédiaire d’une autre station.
+Orange Air 5 6 7 2, êtes-vous prêt pour un relais radio ?
+Affirme, Orange Air 5 6 7 2.
+Orange Air 5 6 7 2, sur 1 2 6, 7, relayez au Rapidair 3 2 4 5, de contacter
+Paris 1 3 3, 5, puis revenez sur ma fréquence.
+Relayons, sur 1 2 6, 7, au Rapidair 3 2 4 5, de contacter Paris 1 3 3, 5,
+Orange Air 5 6 7 2.
+si le message a pu être transmis
+Marseille, Orange Air 5 6 7 2, message transmis et reçu.
+Orange Air 5 6 7 2, relais terminé, merci.
+si le message n’a pas pu être transmis
+Marseille, Orange Air 5 6 7 2, négatif contact.
+Orange Air 5 6 7 2, fin de relais, merci.
+Orange Air 5 6 7 2, advise if ready for relay.
+Affirm, Orange Air 5 6 7 2.
+Orange Air 5 6 7 2, on frequency 1 2 6, 7, relay to Rapidair 3 2 4 5, should
+contact Paris 1 3 3, 5, then you revert this frequency.
+Relaying on 1 2 6, 7, to Rapidair 3 2 4 5, should contact Paris 1 3 3, 5,
+Orange Air 5 6 7 2.
+si le message a pu être transmis
+Marseille, Orange Air 5 6 7 2, message transmitted and received.
+Orange Air 5 6 7 2, relay terminated, thank you.
+si le message n’a pas pu être transmis
+Marseille, Orange Air 5 6 7 2, negative contact.
+Orange Air 5 6 7 2, stop relay, thank you.
+
+247
+
+12 octobre 2017
+
+Chapitre 9
+
+248
+
+Chapitre 9
+
+12 octobre 2017
+
+9 - B - PANNES - INCIDENTS
+9 - B1c - INTERRUPTION DES COMMUNICATIONS RADIOTÉLÉPHONIQUES
+
+E XPRESSIONS
+En circulation d’aérodrome
+Allumez vos phares
+Show landing lights
+Accusez réception en balançant les ailes
+Acknowledge by rocking wings
+Accusez réception en faisant des appels de phares
+Acknowledge by flashing landing lights
+Accusez réception en manœuvrant les ailerons
+Acknowledge by moving ailerons
+
+249
+
+12 octobre 2017
+
+Chapitre 9
+
+9 - B - PANNES - INCIDENTS
+9 - B2 - PERTE DE L’IDENTIFICATION
+
+E MPLOI
+• En cas de perte d’identification radar.
+
+C O N D I T I O N S D ’ U T I L I S AT I O N
+• Utilisée dès la disparition des données radar primaire et/ou secondaire et avant la
+sortie de la zone de couverture radar.
+
+A CTIONS
+P
+
+C O N T R Ô L E U R
+
+I
+
+L
+
+O
+
+• Il accuse réception.
+
+• Il informe le pilote de la perte
+d’identification radar ou de la
+sortie de la couverture radar.
+• Il notifie au pilote qu’il ne lui rend
+plus le service radar.
+
+250
+
+T
+
+E
+
+Chapitre 9
+
+12 octobre 2017
+
+P HRASÉOLOGIE DE BASE
+Rapidair 3 2 4 5, identification perdue, fin du service de surveillance A_T_S,
+rappelez "CMF".
+Reçu, rappellerons "CMF", Rapidair 3 2 4 5.
+Rapidair 3 2 4 5, identification lost, A_T_S surveillance service terminated,
+report "CMF".
+Roger, will report "CMF", Rapidair 3 2 4 5.
+
+Rapidair 3 2 4 5, vous allez sortir de la couverture radar, fin du service de
+surveillance A_T_S, rappelez KAMER.
+Reçu, rappellerons KAMER, Rapidair 3 2 4 5.
+Rapidair 3 2 4 5, you will shortly be leaving radar cover, A_T_S surveillance
+service terminated, report KAMER.
+Roger, will report KAMER, Rapidair 3 2 4 5.
+
+251
+
+12 octobre 2017
+
+Chapitre 9
+
+9 - B - PANNES - INCIDENTS
+9 - B3 - LARGAGE DE CARBURANT EN VOL
+
+E MPLOI
+Dans le cadre du service d’information de vol, ce type de message est transmis à
+intervalle régulier à l’intention du trafic non contrôlé, toutes les 3 minutes, en français
+puis en anglais.
+
+E XEMPLE
+A toutes stations, Boeing 7 7 7 larguant du carburant niveau 9 0, commençant à
+1 0 nautiques au sud de “BRY”, route 1 8 0, sur une distance de 6 0 nautiques.
+Evitez de voler entre le niveau 6 0 et le niveau 100 à moins de 5 0 nautiques derrière et de 1 0 nautiques devant cet avion et à moins de 1 0 nautiques de part et
+d’autre de la trajectoire de largage.
+All stations, Boeing 7 7 7 dumping fuel level 9 0 beginning 1 0 miles south of
+“BRY”, on track 1 8 0, for 6 0 miles. Avoid flight between level 6 0 and level 100
+within 5 0 miles behind, 1 0 miles ahead of the aircraft and within 1 0 miles to
+the sides of fuel dumping track.
+
+Le largage de carburant en vol est terminée.
+
+A toutes stations, largage carburant terminé.
+All stations, fuel dumping completed.
+
+252
+
+Chapitre 9
+
+12 octobre 2017
+
+9 - B - PANNES - INCIDENTS
+9 - B4 - PROBLÈME DE TRAIN D’ATTERRISSAGE
+
+Demandons passage bas pour
+vérification de sortie de train
+Requesting low pass to check
+landing gear down
+Le train semble sorti
+Landing gear appears down
+Le train semble rentré
+Landing gear appears up
+Vérifiez train sorti et verrouillé
+Check landing gear down and locked
+La roulette de nez semble sortie
+Nose gear appears down
+
+253
+
+12 octobre 2017
+
+Chapitre 9
+
+9 - B - PANNES - INCIDENTS
+9 - B5 - RECONNAISSANCE À DISTANCE
+
+E MPLOI
+• Procédure utilisée pour notifier au pilote qu’il va faire l’objet d’une reconnaissance
+à distance par les autorités militaires.
+
+C O N D I T I O N S D ’ U T I L I S AT I O N
+• L’interception d’un aéronef pour des impératifs de sureté aérienne s’effectue sur ordre
+des autorités chargées de la défense aérienne après notification écrite au Chef de salle.
+• L’interception d’un aéronef pour reconnaissance à distance est soumise aux normes
+suivantes :
+- distance minimale verticale, 1000 pieds,
+- distance minimale latérale, 1000 mètres,
+- zone d’interception (en grisé sur le schéma)
+
+A CTIONS
+P
+
+C O N T R Ô L E U R
+• Il notifie au pilote la décision des
+autorités militaires.
+• Il ne fournit aucune explication
+complémentaire à la décision qui’il
+notifie.
+
+254
+
+I
+
+L
+
+O
+
+T
+
+E
+
+• Il accuse réception
+notification.
+
+de
+
+la
+
+Chapitre 9
+
+12 octobre 2017
+
+P HRASÉOLOGIE DE BASE
+Rapidair 3 2 4 5, vous allez être intercepté pour identification visuelle par des
+aéronefs militaires.
+Reçu, Rapidair 3 2 4 5.
+Rapidair 3 2 4 5, you are going to be intercepted for visual identification by
+military aircraft.
+Roger, Rapidair 3 2 4 5.
+
+255
+
+12 octobre 2017
+
+Chapitre 9
+
+9 - B - PANNES - INCIDENTS
+9 - B6 - CARBURANT MINIMAL
+
+E MPLOI
+• L’expression “MINIMUM FUEL” (carburant minimal), employée en langue anglaise et
+en langue française, est utilisée pour informer le contrôleur que l’ensemble des
+aérodromes où l’avion pouvait se poser a été réduit à un aérodrome en particulier et
+que toute modification de l’autorisation en vigueur risque d’avoir pour effet que, à
+l’atterrissage, la quantité de carburant utilisable soit inférieure à la réserve finale
+prévue. Elle n’indique pas qu’il y a situation d’urgence mais qu’une telle situation est
+possible s’il y a un délai.
+· L’expression “PANPAN” indique une situation d’urgence.
+· L’expression “PANPAN médical” indique une situation de transport d’organe ou
+sanitaire.
+· L’expression “MAYDAY” indique une situation de détresse.
+· L’expression “MAYDAY Fuel” indique une situation de détresse liée au niveau bas
+de carburant.
+
+A CTIONS
+P
+
+C O N T R Ô L E U R
+
+I
+
+L
+
+O
+
+T
+
+E
+
+• Il emploie l'expression "minimum
+fuel" pour signaler une situation de
+carburant minimal.
+
+• Dès que possible, il informe le
+pilote de tout délai prévu ou lui
+indique qu'il n'y a pas de délai
+prévu.
+
+256
+
+Chapitre 9
+
+P HRASÉOLOGIE DE BASE
+Pas de délai prévu
+
+Rapidair 3 2 4 5, minimum fuel.
+Rapidair 3 2 4 5, reçu, pas de délai prévu.
+Rapidair 3 2 4 5, minimum fuel.
+Rapidair 3 2 4 5, roger, no delay expected.
+
+Délai prévu
+
+Rapidair 3 2 4 5, minimum fuel.
+Rapidair 3 2 4 5, reçu, prévoyez 1 0 minutes de délai.
+Rapidair 3 2 4 5, minimum fuel.
+Rapidair 3 2 4 5, roger, expect 1 0 minutes delay.
+
+257
+
+12 octobre 2017
+
+
