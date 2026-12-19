@@ -1,4 +1,4 @@
-// Prüft lib/fr-plan.js (Reiter „FR Planung“): Abschnitte existieren, Zitate stehen im Originaltext,
+// Prüft lib/fr-plan.js (Reiter „FR Planung“) und lib/fr-plan-ifr.js (Reiter „FR IFR Planung“): Abschnitte existieren, Zitate stehen im Originaltext,
 // jede Zahl im Text steht in einem der genannten Abschnitte.
 import { test } from "node:test";
 import assert from "node:assert/strict";
@@ -6,8 +6,8 @@ import { readFileSync } from "node:fs";
 import vm from "node:vm";
 
 const ctx = { window: {} }; vm.createContext(ctx);
-vm.runInContext(readFileSync(new URL("../lib/fr-plan.js", import.meta.url), "utf8"), ctx);
-const P = ctx.window.FRPLAN;
+for (const f of ["fr-plan.js", "fr-plan-ifr.js"]) vm.runInContext(readFileSync(new URL("../lib/" + f, import.meta.url), "utf8"), ctx);
+const SETS = { "FR Planung": ctx.window.FRPLAN, "FR IFR Planung": ctx.window.FRPLANI };
 const read = p => readFileSync(new URL(p, import.meta.url), "utf8");
 const J = JSON.parse(read("../data/rules.json")), A = JSON.parse(read("../data/aip-fr.json"));
 const R = { ...J.rules, ...A.rules };
@@ -15,9 +15,10 @@ const flat = x => x.map(t => typeof t == "string" ? t : t.map(r => r.join(" | ")
 const clean = s => s.replace(/[’‘]/g, "'").replace(/[“”]/g, '"').replace(/\u00a0/g, " ").replace(/\s+/g, " ").trim();
 const norm = s => clean(s).replace(/(\d),(?=\d{3}(?!\d))/g, "$1").replace(/(\d) (?=\d{3}(?!\d))/g, "$1");
 const nums = s => (norm(s).match(/\d+(?:[.,]\d+)?/g) || []).flatMap(n => [n.replace(",", "."), ...n.split(/[.,]/)]);
-const TABS = ["Lufträume", "SERA", "Part-NCO", "Part-CAT", "AIP DE", "AIP FR", "AIP FR AD", "AIP FR GEN", "FR Wetter", "FR Fragen", "FR Funk", "FR Quellen", "FR Planung"];
+const TABS = ["Lufträume", "SERA", "Part-NCO", "Part-CAT", "AIP DE", "AIP FR", "AIP FR AD", "AIP FR GEN", "FR Wetter", "FR Fragen", "FR IFR", "FR Funk", "FR Quellen", "FR Planung", "FR IFR Planung"];
 
-test("Aufbau", () => {
+for (const [name, P] of Object.entries(SETS)) {
+test(`${name}: Aufbau`, () => {
   assert.ok(P.length >= 10);
   const hs = P.map(x => x.h[1]);
   assert.equal(new Set(hs).size, hs.length, "doppelte Überschrift");
@@ -27,10 +28,11 @@ test("Aufbau", () => {
     for (const k of x.k) assert.ok(R[k], `${x.h[1]}: Abschnitt ${k} fehlt`);
   }
 });
-for (const x of P) test(`Zitate und Zahlen stimmen: ${x.h[1]}`, () => {
+for (const x of P) test(`${name}: Zitate und Zahlen stimmen: ${x.h[1]}`, () => {
   const src = x.k.map(k => clean(k + " " + R[k].t + " " + flat(R[k].x))).join(" ");
   for (const q of x.qe || []) assert.ok(src.includes(clean(q)), `Zitat nicht im Abschnitt: ${q}`);
   const have = new Set(nums(src));
   const miss = [...new Set(nums(x.t))].filter(n => !have.has(n));
   assert.deepEqual(miss, [], `Zahlen nicht in den Abschnitten: ${miss}`);
 });
+}
