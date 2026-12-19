@@ -86,7 +86,7 @@ const isRule=c=>!isImg(c)&&c[1].includes("|"),
 loadR=()=>RJ?Promise.resolve(RJ):RJP||(RJP=fetch("data/rules.json").then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>RJ=j).catch(e=>{RJP=null;throw e}));
 /* AIP Frankreich (data/aip-fr.json aus tools/fetch_aip_fr.py, gleicher Aufbau) wird erst bei Bedarf geladen und an rules.json angehängt */
 let AJ=null,AJP=null;const loadA=()=>AJ?Promise.resolve(AJ):AJP||(AJP=Promise.all([loadR(),fetch("data/aip-fr.json").then(r=>{if(!r.ok)throw 0;return r.json()})]).then(([J,A])=>{const o=J.toc.length,R={};for(const k in A.rules)R[k]={...A.rules[k],h:A.rules[k].h+o};return AJ={...J,toc:J.toc.concat(A.toc),rules:{...J.rules,...R},sets:{...J.sets,...A.sets},changed:{...J.changed,...A.changed}}}).catch(e=>{AJP=null;throw e})),
-isFR=k=>/^FR (ENR|AD) /.test(k),loadK=k=>isFR(k)?loadA():loadR();
+isFR=k=>/^FR (ENR|AD|GEN) /.test(k),loadK=k=>isFR(k)?loadA():loadR();
 
 /* Schlüssel in rules.json zu einer Karten-Regel: Hauptteil + passende AMC/GM bzw. Grundregel */
 function rKeys(ref,R){const m=ref.match(/^(Art\. 2|Annex I) \((\w+)\)$/);if(m)return{main:[m[1]],rel:[],only:"("+m[2]+")"};
@@ -622,6 +622,7 @@ const LIBTABS=[{id:"Lufträume",kind:"air",en:"Airspace",de:"Lufträume im Bild:
 {id:"Part-CAT",kind:"rules",en:"Commercial air transport",de:"Gewerblicher Luftverkehr (Part-CAT)",m:k=>/(^|\s)CAT\./.test(k)||k=="Annex I"},
 {id:"AIP DE",kind:"aip",cc:"DE",en:"AIP Germany",de:"AIP Deutschland"},{id:"AIP FR",kind:"rules",aip:1,cc:"FR",en:"AIP France – En-route (ENR)",de:"AIP Frankreich, Teil ENR: Erklärung auf Deutsch, Vergleich mit SERA, Originaltext",m:k=>/^FR ENR /.test(k)},
 {id:"AIP FR AD",kind:"rules",aip:1,en:"AIP France – Aerodromes (AD 1)",de:"AIP Frankreich, Teil AD 1: Bedingungen für Flugplätze und andere Lufträume",m:k=>/^FR AD /.test(k)},
+{id:"AIP FR GEN",kind:"rules",aip:1,en:"AIP France – General (GEN)",de:"AIP Frankreich, Teil GEN: Einreise und Zoll, Ausrüstung, Zeit, NOTAM, Karten, Flugwetter, Notruf, Gebühren",m:k=>/^FR GEN /.test(k)},
 {id:"FR Fragen",kind:"faq",en:"France VFR: common questions",de:"Häufige Fragen von Flugschülern, kurz beantwortet mit Verweis auf den Abschnitt"},
 {id:"FR Funk",kind:"funk",en:"France VFR: radio calls",de:"Funkbeispiele auf Französisch und Englisch mit deutscher Erklärung"},
 {id:"FR Planung",kind:"plan",en:"France VFR: flight planning checklist",de:"Streckenplanung Schritt für Schritt, jeder Schritt mit Fundstelle in der AIP"},

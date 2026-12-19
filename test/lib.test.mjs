@@ -29,6 +29,7 @@ const SETS = {
   "AIP-FR-ENR1": k => /^FR ENR 1\./.test(k),
   "AIP-FR-ENR": k => /^FR ENR /.test(k),
   "AIP-FR-AD": k => /^FR AD /.test(k),
+  "AIP-FR-GEN": k => /^FR GEN /.test(k),
 };
 const COMPLETE = (process.env.LIB_COMPLETE || readFileSync(join(ROOT, "lib", "complete.txt"), "utf8")).split(/\s+/).filter(Boolean);
 
@@ -81,9 +82,9 @@ test("AIP Frankreich: Aufbau", () => {
   assert.ok(ks.length > 90, `nur ${ks.length} Abschnitte`);
   for (const k of ks) {
     const r = A.rules[k];
-    assert.match(k, /^FR (ENR|AD) \d\.\d+/);
+    assert.match(k, /^FR (ENR|AD|GEN) \d\.\d+/);
     assert.ok(r.t && Array.isArray(r.x) && r.x.length && r.s && A.toc[r.h], k);
     assert.ok(!J.rules[k], `${k} auch in rules.json`);
   }
-  for (const k of ["FR ENR 1.2.2", "FR ENR 1.2.5", "FR ENR 5.1-1", "FR ENR 2.1", "FR AD 1.1.1", "FR AD 1.7"]) assert.ok(A.rules[k], k);
+  for (const k of ["FR ENR 1.2.2", "FR ENR 1.2.5", "FR ENR 5.1-1", "FR ENR 2.1", "FR AD 1.1.1", "FR AD 1.7", "FR GEN 1.2.1", "FR GEN 3.5.4"]) assert.ok(A.rules[k], k);
 });

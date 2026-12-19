@@ -18,7 +18,9 @@ IMGDIR = os.path.join(ROOT, "img", "rules", "fr")
 SIA = "https://www.sia.aviation-civile.gouv.fr"
 UA = {"User-Agent": "Mozilla/5.0 (meteo-karten AIP fetch)"}
 PAGES = [("ENR", f"1.{i}") for i in range(1, 15)] + [("ENR", x) for x in ["2.1", "2.2", "3.0", "3.1", "3.2", "3.3", "3.4",
-         "4.1", "4.2", "4.3", "4.4", "4.5", "5.1", "5.2", "5.3", "5.4", "5.5", "5.6", "5.7", "6.1", "6.2"]] + [("AD", "1.1"), ("AD", "1.2"), ("AD", "1.4"), ("AD", "1.7")]
+         "4.1", "4.2", "4.3", "4.4", "4.5", "5.1", "5.2", "5.3", "5.4", "5.5", "5.6", "5.7", "6.1", "6.2"]] + [("AD", "1.1"), ("AD", "1.2"), ("AD", "1.4"), ("AD", "1.7")] + \
+    [("GEN", x) for x in ["1.2", "1.3", "1.5", "1.6", "2.1", "3.1", "3.2", "3.3", "3.5", "3.6", "4.1", "4.2"]]
+TITLE = {"GEN 4.1": "AERODROME / HELIPORT CHARGES"}  # Seite ohne getrennten FR/EN-Titel
 VOID = {"br", "img", "col", "hr", "meta", "link", "input"}
 MON = ["JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC"]
 
@@ -98,7 +100,9 @@ class Page(HTMLParser):
 
 
 KEEP = {"VFR", "IFR", "SERA", "FIR", "UIR", "ATS", "ADS-B", "PSR", "SSR", "NMOC", "RPL", "PBN", "FRA", "ZICAD", "TMA", "CTA",
-        "GNSS", "AIP", "ACC", "FIS", "AUP", "AMC", "CNGE", "RNAV", "ATC", "QNH", "QFE", "UAS", "NOTAM", "EASA", "ICAO", "OACI", "DOC", "VOR", "DME", "NDB"}
+        "GNSS", "AIP", "ACC", "FIS", "AUP", "AMC", "CNGE", "RNAV", "ATC", "QNH", "QFE", "UAS", "NOTAM", "EASA", "ICAO", "OACI", "DOC", "VOR", "DME", "NDB",
+        "ELT", "SAR", "TOD", "AIRAC", "AIREP", "VOLMET", "SIGMET", "AIRMET", "GAT"}
+CAP = {"schengen": "Schengen", "french": "French", "european": "European", "union": "Union", "france": "France"}  # Eigennamen
 
 
 def nice(t):
@@ -109,7 +113,7 @@ def nice(t):
     for i, w in enumerate(re.split(r"(\s+)", t)):
         core = re.sub(r"[^\w-]", "", w)
         if core.upper() in KEEP or re.search(r"\d", w) or re.fullmatch(r"\(?[A-Z]{2,4}\)?[.,:]?", w) and core in ("FRA", "FIR", "SSR", "PSR"): out.append(w)
-        else: out.append(w.lower())
+        else: out.append(CAP.get(w.lower(), w.lower()))
     t = "".join(out)
     return t[:1].upper() + t[1:]
 
@@ -200,6 +204,7 @@ def main():
         if a.dir: html = open(os.path.join(a.dir, f"{part}-{fn}.html"), encoding="utf-8").read()
         else: html = get(url).decode("utf-8")
         en, fr, secs = sections(html, fn, part)
+        en = TITLE.get(f"{part} {fn}", en)
         h = len(toc); toc.append(f"{part} {fn} {nice(en)}")
         def img(m):
             src = m.group(1)
@@ -230,7 +235,7 @@ def main():
         # nur bei neuem AIRAC-Zyklus markieren (nicht, wenn nur dieses Werkzeug anders liest)
         if o and o.get("x") != r["x"] and old.get("airac") != airac: changed[k] = today
     if old.get("rules") == rules and old.get("airac") == airac: today = old.get("built", today)  # nichts Neues: Datei bleibt gleich
-    out = {"sets": {"aip-fr": {"rev": f"AIRAC {airac}", "source": "AIP France, Teile ENR und AD 1 (SIA, eAIP)", "url": B + "FR-menu-fr-FR.html"}},
+    out = {"sets": {"aip-fr": {"rev": f"AIRAC {airac}", "source": "AIP France, Teile GEN, ENR und AD 1 (SIA, eAIP)", "url": B + "FR-menu-fr-FR.html"}},
            "airac": airac, "built": today, "changed": {k: v for k, v in changed.items() if k in rules}, "toc": toc, "rules": rules}
     with open(OUT, "w", encoding="utf-8") as f: json.dump(out, f, ensure_ascii=False, separators=(",", ":"))
     for n in os.listdir(IMGDIR) if os.path.isdir(IMGDIR) else []:
