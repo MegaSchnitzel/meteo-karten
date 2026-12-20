@@ -1,6 +1,6 @@
 /* Offline-Speicher: App-Seite und Code immer zuerst frisch aus dem Netz (offline aus dem Speicher), Bilder aus dem Speicher
    V wird beim Deploy automatisch auf den Commit gesetzt (.github/workflows/pages.yml), nicht von Hand ändern */
-const V="meteo-dev",F=["./","index.html","app.js","cards.js","explain.js","national.js","lib/airspace.js","lib/aipcards.js","lib/abbr-fr.js","lib/de-sera.js","lib/de-nco.js","lib/de-cat.js","lib/de-aipfr.js","lib/fr-links.js","lib/fr-wx.js","lib/fr-faq.js","lib/fr-ifr.js","lib/fr-funk.js","lib/de-funk.js","lib/fr-plan.js","lib/fr-plan-ifr.js","lib/de-aipfr-ad.js","lib/de-aipfr-gen.js","prep.js","data/rules.json","data/aip-fr.json","data/stations.json","manifest.json","icon-180.png","icon-192.png","icon-512.png",
+const V="meteo-dev",F=["./","index.html","app.js","cards.js","explain.js","national.js","lib/airspace.js","lib/aipcards.js","lib/abbr-fr.js","lib/de-sera.js","lib/de-nco.js","lib/de-cat.js","lib/de-aipfr.js","lib/fr-links.js","lib/fr-wx.js","lib/fr-circ.js","lib/fr-faq.js","lib/fr-ifr.js","lib/fr-funk.js","lib/de-funk.js","lib/fr-plan.js","lib/fr-plan-ifr.js","lib/de-aipfr-ad.js","lib/de-aipfr-gen.js","prep.js","data/rules.json","data/aip-fr.json","data/stations.json","manifest.json","icon-180.png","icon-192.png","icon-512.png",
 "img/01-rain.png",
 "img/02-drizzle.png",
 "img/03-freezing-rain.png",
