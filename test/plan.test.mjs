@@ -15,7 +15,7 @@ const flat = x => x.map(t => typeof t == "string" ? t : t.map(r => r.join(" | ")
 const clean = s => s.replace(/[’‘]/g, "'").replace(/[“”]/g, '"').replace(/\u00a0/g, " ").replace(/\s+/g, " ").trim();
 const norm = s => clean(s).replace(/(\d),(?=\d{3}(?!\d))/g, "$1").replace(/(\d) (?=\d{3}(?!\d))/g, "$1");
 const nums = s => (norm(s).match(/\d+(?:[.,]\d+)?/g) || []).flatMap(n => [n.replace(",", "."), ...n.split(/[.,]/)]);
-const TABS = ["Lufträume", "SERA", "Part-NCO", "Part-CAT", "AIP DE", "AIP FR", "AIP FR AD", "AIP FR GEN", "FR Wetter", "FR Fragen", "FR IFR", "FR Funk", "FR Quellen", "FR Planung", "FR IFR Planung"];
+const TABS = ["Lufträume", "SERA", "Part-NCO", "Part-CAT", "AIP DE", "DE Funk", "AIP FR", "AIP FR AD", "AIP FR GEN", "FR Wetter", "FR Fragen", "FR IFR", "FR Funk", "FR Quellen", "FR Planung", "FR IFR Planung"];
 
 for (const [name, P] of Object.entries(SETS)) {
 test(`${name}: Aufbau`, () => {
