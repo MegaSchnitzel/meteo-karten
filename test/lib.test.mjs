@@ -19,7 +19,9 @@ const LIBDE = ctx.window.LIBDE || {};
 const J = JSON.parse(readFileSync(join(ROOT, "data/rules.json"), "utf8"));
 // AIP Frankreich (data/aip-fr.json) hat denselben Aufbau und wird wie in der App angehängt
 const A = JSON.parse(readFileSync(join(ROOT, "data/aip-fr.json"), "utf8"));
-const R = { ...J.rules, ...A.rules };
+// Deutsches Luftrecht (data/recht-de.json), ebenfalls gleicher Aufbau
+const D = JSON.parse(readFileSync(join(ROOT, "data/recht-de.json"), "utf8"));
+const R = { ...J.rules, ...A.rules, ...D.rules };
 
 // Sammlungen, die schon komplett auf Deutsch sein müssen
 const SETS = {
@@ -30,6 +32,7 @@ const SETS = {
   "AIP-FR-ENR": k => /^FR ENR /.test(k),
   "AIP-FR-AD": k => /^FR AD /.test(k),
   "AIP-FR-GEN": k => /^FR GEN /.test(k),
+  "DE-Recht": k => k in D.rules,
 };
 const COMPLETE = (process.env.LIB_COMPLETE || readFileSync(join(ROOT, "lib", "complete.txt"), "utf8")).split(/\s+/).filter(Boolean);
 
@@ -87,4 +90,17 @@ test("AIP Frankreich: Aufbau", () => {
     assert.ok(!J.rules[k], `${k} auch in rules.json`);
   }
   for (const k of ["FR ENR 1.2.2", "FR ENR 1.2.5", "FR ENR 5.1-1", "FR ENR 2.1", "FR AD 1.1.1", "FR AD 1.7", "FR GEN 1.2.1", "FR GEN 3.5.4"]) assert.ok(A.rules[k], k);
+});
+
+// Deutsches Luftrecht: Aufbau, Schlüssel und Links auf gesetze-im-internet.de
+test("Deutsches Luftrecht: Aufbau", () => {
+  const ks = Object.keys(D.rules);
+  assert.ok(ks.length >= 48, `nur ${ks.length} Paragrafen`);
+  for (const k of ks) {
+    const r = D.rules[k];
+    assert.match(k, /^[A-Z][A-Za-z]+ § \d+[a-z]?$/);
+    assert.ok(r.t && r.x.length && r.x.every(t => typeof t == "string" && t) && r.s.includes("Stand: ") && D.toc[r.h], k);
+    assert.match(r.u, /^https:\/\/www\.gesetze-im-internet\.de\/[a-z0-9_]+\/__\d+[a-z]?\.html$/);
+    assert.ok(!J.rules[k] && !A.rules[k], k);
+  }
 });
